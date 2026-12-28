@@ -45,3 +45,17 @@ jobs:
 
       - name: Audit dependencies (high & critical)
         run: bun audit --audit-level=high
+
+  docs:
+    name: Docs Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Build Zensical documentation (strict)
+        run: uvx zensical==0.1.8 build --clean --strict
