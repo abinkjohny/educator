@@ -57,5 +57,5 @@ flowchart LR
   Branch --> PR["PR targeting development"]
   PR --> CI["CI: Quality Gates & Docs Build"]
   CI --> Merge["Rebase and merge"]
-  Merge --> Release["Release PR: development -> main"]
+  Merge --> Release["Release PR: development -> staging"]
 ```

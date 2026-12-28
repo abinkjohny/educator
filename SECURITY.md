@@ -2,12 +2,12 @@
 
 ## Supported Versions
 
-educator is currently pre-1.0 and under active development. Security fixes are applied to the active integration branch and released to `main`.
+educator is currently pre-1.0 and under active development. Security fixes are applied to the active integration branch and released to `staging`.
 
 | Version / Branch | Supported |
 |---|---|
 | `development` (active) | Yes |
-| `main` (stable) | Yes |
+| `staging` (stable) | Yes |
 
 ## Reporting a Vulnerability
 
@@ -38,4 +38,4 @@ As a single-maintainer open-source project, response times are best-effort rathe
 1. Acknowledge the report privately once received.
 2. Confirm scope, reproduce safely, and assess severity.
 3. Prepare and verify a fix on a branch, avoiding public exploit details until a fix is ready.
-4. Release the fix to `development` and `main` and credit the reporter if they wish to be acknowledged.
+4. Release the fix to `development` and `staging` and credit the reporter if they wish to be acknowledged.
