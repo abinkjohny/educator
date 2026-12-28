@@ -10,7 +10,7 @@ export function PrepAndOssSection() {
   return (
     <>
       <section id="prep" className="border-b border-border bg-background py-16 sm:py-20">
-        <div className="mx-auto max-w-6xl grid gap-6 px-4 sm:px-6 lg:grid-cols-2">
+        <div className="grid w-full gap-6 px-4 sm:px-6 lg:grid-cols-2 lg:px-10 xl:px-12">
           <div className="rounded-2xl border border-border bg-surface p-6 space-y-4">
             <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-accent-subtle text-accent-text">
               <NotebookPen className="h-5 w-5" aria-hidden="true" />
@@ -58,7 +58,7 @@ export function PrepAndOssSection() {
       </section>
 
       <section id="open-source" className="border-b border-border bg-surface py-16 sm:py-20">
-        <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 space-y-5">
+        <div className="w-full space-y-5 px-4 text-center sm:px-6 lg:px-10 xl:px-12">
           <div className="mx-auto inline-flex h-11 w-11 items-center justify-center rounded-xl border border-border bg-surface-muted text-foreground">
             <GitBranch className="h-5 w-5" aria-hidden="true" />
           </div>

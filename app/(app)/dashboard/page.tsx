@@ -16,7 +16,6 @@ export default function DashboardPage() {
   return (
     <div className="space-y-6">
       <div className="space-y-2">
-        <Badge variant="primary">Guest-First Workspace</Badge>
         <h1 className="text-3xl font-bold tracking-tight text-foreground">
           Dashboard
         </h1>
