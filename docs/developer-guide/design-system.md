@@ -1,0 +1,83 @@
+# Design System & Theme Architecture
+
+educator treats theming as a first-class architectural layer so every page, code block, formula, and algorithm laboratory stays consistent across **Light**, **Dark**, and **System** appearance modes.
+
+## Brand Identity
+
+Brand values are derived directly from the preserved SVG assets in `public/brand/`:
+
+- `public/brand/educator_icon.svg` — Rounded-square badge split diagonally in `#0F62FE` (blue) and `#0D9488` (teal) with a white terminal chevron and white 3-node rising path.
+- `public/brand/educator_logo.svg` — Full lockup pairing the badge with the `#111827` wordmark.
+
+To preserve the original SVG files byte-for-byte while supporting dark mode, `components/brand/educator-mark.tsx` renders `/brand/educator_icon.svg` beside a live `educator` wordmark styled with `text-foreground`.
+
+## Token Flow
+
+```mermaid
+flowchart LR
+  Tokens["styles/tokens.css\n(Brand, Type, Space, Motion)"] --> Globals["app/globals.css\n(@theme inline + @custom-variant dark)"]
+  Light["styles/themes/light.css\n(:root / data-theme=light)"] --> Globals
+  Dark["styles/themes/dark.css\n(data-theme=dark)"] --> Globals
+  Viz["styles/themes/visualization.css\n(11 semantic viz states)"] --> Globals
+  Globals --> Primitives["components/ui/* & components/theme/*"]
+```
+
+## Appearance Mode vs Brand Theme
+
+- **Appearance mode (`data-theme`):** `light` or `dark` (user preference can be `light`, `dark`, or `system`).
+- **Brand theme (`data-brand`):** currently `educator` only, reserving a clean CSS attribute seam if additional brand palettes are approved later.
+
+## Theme Provider Architecture (Why Not `next-themes`?)
+
+We evaluated `next-themes` against Next.js `16.5.3` and React `19.3.1`. Because `next-themes` renders an inline `<script>` inside a Client Component, React 19 emits a client-component `<script>` warning.
+
+Instead, following Next.js 16's `preventing-flash-before-hydration.md` guide, educator uses a tiny zero-dependency implementation:
+
+- `lib/theme.ts` — shared types, safe `localStorage` persistence (`educator-theme`), `prefers-color-scheme` resolution, and `THEME_PREHYDRATION_SCRIPT`.
+- `app/layout.tsx` — renders `THEME_PREHYDRATION_SCRIPT` synchronously in the Server Component `<head>` with `suppressHydrationWarning` on `<html>`, preventing flashes before first paint while preserving static prerendering under `cacheComponents: true`.
+- `components/theme/theme-provider.tsx` — single root provider using `useSyncExternalStore` for hydration-safe `mounted` state, live `matchMedia` change listener, and cross-tab `storage` event synchronization. Theme state is **not** duplicated in Zustand.
+
+## Algorithm Visualization State Contract
+
+Every future laboratory shares the same 11 semantic states defined in `styles/themes/visualization.css`, always paired with a non-colour cue:
+
+| State | Token Prefix | Non-Colour Cue |
+|---|---|---|
+| Unvisited / Default | `--ed-viz-default-*` | Solid thin border |
+| Current | `--ed-viz-current-*` | `CUR` label, bold outline |
+| Frontier / OPEN | `--ed-viz-frontier-*` | `OPEN` label, dashed border (`.ed-viz-pattern-frontier`) |
+| Visited / CLOSED | `--ed-viz-visited-*` | `CLOSED` label, dot-grid tint (`.ed-viz-pattern-visited`) |
+| Final Path | `--ed-viz-path-*` | `PATH` label, bold border |
+| Start | `--ed-viz-start-*` | `S` badge marker |
+| Goal | `--ed-viz-goal-*` | `G` badge marker |
+| Wall | `--ed-viz-wall-*` | `WALL` label, diagonal hatch (`.ed-viz-pattern-wall`) |
+| Conflict | `--ed-viz-conflict-*` | `!` marker, cross-hatch (`.ed-viz-pattern-conflict`) |
+| Success | `--ed-viz-success-*` | `✓` marker, solid border |
+| Failure | `--ed-viz-failure-*` | `✕` marker, dotted border |
+
+## Foundational UI Primitives
+
+Components in `components/ui/` consume semantic Tailwind tokens exclusively (enforced by `tests/theme/theme-tokens.test.ts` with zero hard-coded hex colours):
+
+- `Button` (`primary`, `secondary`, `outline`, `ghost`, `danger`; `sm`, `md`, `lg`)
+- `Input` & `Select` (native controls with `invalid` / `aria-invalid` styling)
+- `Card` (`CardHeader`, `CardTitle`, `CardDescription`, `CardContent`)
+- `Badge` (`neutral`, `primary`, `accent`, `success`, `warning`, `error`, `info`)
+- `Tabs` (roving `tabIndex`, ArrowLeft/ArrowRight/Home/End keyboard navigation)
+- `Table` (responsive scroll container + semantic table elements)
+- `Progress` (`role="progressbar"`, `tabular-nums`)
+- `CodeBlock` (light/dark tokens + copy button with safe clipboard fallback)
+- `Dialog` (native HTML `<dialog>` with built-in focus trapping and Escape handling)
+
+## Running Automated Tests
+
+```bash
+bun run test
+```
+
+The test suite (`vitest` + React Testing Library + `jsdom`) checks:
+
+- 1:1 token parity and WCAG AA contrast (`>= 4.5:1` text, `>= 3.0:1` UI boundaries/focus ring) across Light, Dark, and all 11 visualization states
+- Absence of hard-coded hex colours in `components/`
+- Theme resolution, blocked-storage resilience, live OS preference changes, cross-tab sync, pre-hydration script execution, and keyboard navigation
+- Core UI primitive rendering, ARIA attributes, and keyboard interactions
