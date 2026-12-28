@@ -35,10 +35,6 @@ export function HeroSection() {
                 <span>View on GitHub</span>
               </a>
             </div>
-            <p className="text-xs text-muted">
-              Active build: M0 Governance &amp; M1 Design System complete · M2
-              Homepage &amp; Application Shell
-            </p>
           </div>
 
           <div className="lg:col-span-6">
