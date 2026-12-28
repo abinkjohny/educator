@@ -33,7 +33,7 @@ uvx zensical==0.1.8 serve
 
 ## Architecture Overview
 
-See [docs/developer-guide/architecture.md](docs/developer-guide/architecture.md) for the current layout and engineering principles. In short:
+See [docs/developer-guide/architecture.md](../docs/developer-guide/architecture.md) for the current layout and engineering principles. In short:
 
 - Next.js `16.5.3` App Router (`app/` at repository root), React `19.3.1`, Tailwind CSS `4.3.3`, strict TypeScript.
 - Keep pure algorithm logic separate from visualization components.
@@ -92,4 +92,4 @@ Use **Conventional Commits**:
 
 ## Licensing
 
-By submitting a contribution to **educator**, you agree that your contribution will be licensed under the **Apache License, Version 2.0** (see [LICENSE](LICENSE) and [NOTICE](NOTICE)).
+By submitting a contribution to **educator**, you agree that your contribution will be licensed under the **Apache License, Version 2.0** (see [LICENSE](../LICENSE) and [NOTICE](../NOTICE)).

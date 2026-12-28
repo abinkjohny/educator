@@ -6,6 +6,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-28 (Pre-release)
+
+Pre-release delivering the reusable M3 Learning and Algorithm Engine, homepage Binary Search preview migration, root directory tidy-up, tests, and architecture docs.
+
+### Added
+
+- Established pure M3 algorithm engine contracts (`lib/engine/types.ts`, `metadata.ts`, `trace.ts`, `testing.ts`, `rng.ts`, `playback.ts`, `viz-states.ts`) and shared accessible UI controls (`useTracePlayback`, `PlaybackControls`, `PseudocodePanel`, `TraceTable`, `VizLegend`) (PRs `#81`, `#82`, `#70`–`#76`).
+- Added M3 engine unit and component tests (`tests/engine/`) and Developer Guide documentation with Mermaid architecture diagram (`docs/developer-guide/algorithm-engine.md`) (`#78`, `#79`).
+
+### Changed
+
+- Migrated homepage Binary Search preview (`lib/preview/binary-search.ts`, `components/marketing/interactive-preview.tsx`) onto the M3 engine (PR `#83`, `#77`).
+- Moved community health files (`CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, `SUPPORT.md`) into `.github/` and `vitest.setup.ts` into `tests/setup.ts` to keep the repository root clean.
+
 ## [1.0.0] - 2026-12-28
 
 First versioned release delivering repository governance (M0), design system and theme architecture (M1), and the public homepage and 11-route learning application shell (M2). Interactive laboratories and exam-prep modules follow in subsequent releases (M3–M12).

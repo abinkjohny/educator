@@ -24,7 +24,8 @@ nav = [
       { "Overview" = "developer-guide/index.md" },
       { "Development Setup" = "developer-guide/development-setup.md" },
       { "Architecture" = "developer-guide/architecture.md" },
-      { "Design System & Themes" = "developer-guide/design-system.md" }
+      { "Design System & Themes" = "developer-guide/design-system.md" },
+      { "Algorithm Engine" = "developer-guide/algorithm-engine.md" }
     ]
   }
 ]
