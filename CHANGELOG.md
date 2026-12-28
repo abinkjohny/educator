@@ -6,6 +6,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-12-29 (Pre-release)
+
+UI layout polish pre-release fixing wide-screen horizontal margins, removing redundant page-header badges, compacting the footer, and cleaning up stale homepage labels.
+
+### Fixed
+
+- Expanded marketing header, footer, homepage sections, and application shell `<main>` to full fluid width (`w-full`) with responsive edge padding (`px-4 sm:px-6 lg:px-10 xl:px-12`) instead of `max-w-6xl` / `max-w-5xl` / `max-w-4xl` caps.
+- Removed pill badges from page headers on the homepage hero, `/dashboard`, `/settings`, `TrackPlaceholder`, and `/dsa` workspace.
+- Removed the duplicate logo from the marketing footer and reduced footer vertical padding (`py-10` → `py-4`).
+- Removed the stale M2-era `Active build` line from the homepage hero and updated the DSA card on the homepage tracks grid from `Planned · M4` to `Ready` (`Open lab`).
+
 ## [1.2.0] - 2026-12-29
 
 Delivering the **M4 DSA Learning Lab** (`/dsa` and `/dsa/[algorithm]`) with all 5 core sorting and searching modules built on the M3 algorithm engine, Everyday/Exam narration, edge-case presets, read-only Python reference templates, interactive practice quizzes, reference correctness & workspace tests, and Zensical documentation (PRs `#100`–`#103`, closes `#32`, `#88`–`#99`).
