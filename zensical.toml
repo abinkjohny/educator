@@ -14,14 +14,16 @@ nav = [
   {
     "User Guide" = [
       { "Overview" = "user-guide/index.md" },
-      { "Getting Started" = "user-guide/getting-started.md" }
+      { "Getting Started" = "user-guide/getting-started.md" },
+      { "Appearance & Accessibility" = "user-guide/appearance.md" }
     ]
   },
   {
     "Developer Guide" = [
       { "Overview" = "developer-guide/index.md" },
       { "Development Setup" = "developer-guide/development-setup.md" },
-      { "Architecture" = "developer-guide/architecture.md" }
+      { "Architecture" = "developer-guide/architecture.md" },
+      { "Design System & Themes" = "developer-guide/design-system.md" }
     ]
   }
 ]

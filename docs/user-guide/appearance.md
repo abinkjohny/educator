@@ -1,0 +1,20 @@
+# Appearance & Accessibility
+
+educator supports three appearance modes so you can read, study, and trace algorithms comfortably in any lighting environment:
+
+- **Light** — High-contrast bright surfaces suited for daylight and classroom projectors.
+- **Dark** — Low-glare dark surfaces calibrated for extended evening study sessions.
+- **System** — Automatically matches your operating system's light or dark preference and updates live when your OS setting changes.
+
+## Switching Appearance Mode
+
+- Use the **Light / Dark / System** segmented selector (`ThemeSwitcher`) to choose your mode explicitly. With keyboard focus, use the **Arrow**, **Home**, and **End** keys to move between options.
+- Use the compact icon toggle (`ThemeToggle`) to flip directly between Light and Dark modes.
+- Your preference is saved locally in your browser and stays synchronized across open tabs where supported.
+
+## Accessibility Design
+
+- **Contrast:** Text and UI token pairs are verified automatically against WCAG AA contrast targets in both Light and Dark modes.
+- **Colour is never the only cue:** Algorithm states pair colour with text labels (`OPEN`, `CLOSED`, `PATH`, `S`, `G`, `WALL`), border styles (dashed, dotted, bold), and textures (diagonal hatch, cross-hatch, dot grid).
+- **Reduced motion:** Enabling *Reduce Motion* in your operating system automatically minimizes transitions and animations across educator.
+- **Keyboard focus:** Interactive controls provide visible high-contrast focus outlines (`:focus-visible`).
