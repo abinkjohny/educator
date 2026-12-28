@@ -10,13 +10,20 @@ educator/
 │   ├── ISSUE_TEMPLATE/    # Structured GitHub issue forms
 │   ├── PULL_REQUEST_TEMPLATE.md
 │   └── workflows/ci.yml   # Automated quality & docs gates
-├── app/                   # Next.js 16 App Router routes, layout & globals.css
+├── app/
+│   ├── (marketing)/       # Public landing page (/) with header & footer
+│   ├── (app)/             # Learning shell + 11 workspace routes
+│   ├── layout.tsx         # Shared root layout (Theme + LearningMode providers)
+│   └── globals.css        # Tailwind v4 @theme inline + token imports
 ├── components/
 │   ├── brand/             # EducatorMark lockup wrapping preserved icon SVG
+│   ├── learning/          # LearningModeProvider & LearningModeSwitcher
+│   ├── marketing/         # Public homepage sections, SiteHeader & SiteFooter
+│   ├── shell/             # AppShell & TrackPlaceholder
 │   ├── theme/             # ThemeProvider, ThemeSwitcher, ThemeToggle
 │   └── ui/                # Semantic-token UI primitives
 ├── docs/                  # Zensical User Guide & Developer Guide
-├── lib/                   # Shared helpers (theme.ts, cn.ts)
+├── lib/                   # Shared helpers (theme, learning-mode, navigation, cn, preview/)
 ├── public/brand/          # Preserved educator_icon.svg & educator_logo.svg
 ├── styles/
 │   ├── tokens.css         # Base brand, type, spacing, radii & motion tokens

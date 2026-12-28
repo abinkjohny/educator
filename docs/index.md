@@ -2,7 +2,7 @@
 
 Welcome to the official documentation for **educator**, an open-source interactive Computer Science learning and examination preparation platform.
 
-> **Current status:** **M0 (Repository Governance & Foundation)** and **M1 (Design System & Theme Management)** are complete. The public homepage and application shell are next in **M2**.
+> **Current status:** **M0 (Governance)**, **M1 (Design System & Theme Management)**, and **M2 (Homepage & Application Shell)** are complete. The reusable algorithm engine is next in **M3**.
 
 ## Sections
 

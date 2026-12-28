@@ -21,14 +21,14 @@ Rather than a static collection of notes, educator is being built incrementally 
 
 ## Project Status
 
-educator has completed **M0 — Repository Governance & Foundation** and **M1 — Design System & Theme Management**. The root route currently serves the M1 design-system verification view; the redesigned public homepage and application shell are next in **M2**.
+educator has completed **M0 — Repository Governance & Foundation**, **M1 — Design System & Theme Management**, and **M2 — Homepage & Application Shell**. The reusable learning and algorithm execution engine is next in **M3**.
 
 | Milestone | Scope | Status |
 |---|---|---|
 | M0 | Repository governance, licensing, templates, CI, Zensical docs foundation | Completed ([`#1`](https://github.com/abinkjohny/educator/issues/1)) |
 | M1 | Design system, semantic tokens, Light / Dark / System theme architecture | Completed ([`#16`](https://github.com/abinkjohny/educator/issues/16)) |
-| M2 | Public homepage and responsive application shell | Next ([`#30`](https://github.com/abinkjohny/educator/issues/30)) |
-| M3 | Reusable learning and algorithm execution engine | Planned ([`#31`](https://github.com/abinkjohny/educator/issues/31)) |
+| M2 | Public homepage and responsive application shell | Completed ([`#30`](https://github.com/abinkjohny/educator/issues/30)) |
+| M3 | Reusable learning and algorithm execution engine | Next ([`#31`](https://github.com/abinkjohny/educator/issues/31)) |
 | M4 | DSA Learning Lab (sorting and binary search) | Planned ([`#32`](https://github.com/abinkjohny/educator/issues/32)) |
 | M5 | DAA Learning Lab (asymptotics, paradigms, Master Theorem) | Planned ([`#33`](https://github.com/abinkjohny/educator/issues/33)) |
 | M6 | SMPS Path Search Lab (9 search algorithms) | Planned ([`#34`](https://github.com/abinkjohny/educator/issues/34)) |
@@ -104,7 +104,7 @@ Open [http://localhost:3000](http://localhost:3000) to view the running applicat
 
 ## Usage
 
-The root route currently serves the **M1 design-system verification view** showcasing Light, Dark, and System appearance modes, the Educator brand lockup, all 11 visualization states with non-colour cues, and foundational UI primitives. Interactive learning modules will ship incrementally starting from M2 (homepage & app shell).
+Visit `/` for the public Educator landing page featuring the interactive Binary Search preview, or click **Open Lab** (`/dashboard`) to browse the 11-route learning application shell and configure appearance and explanation-depth preferences at `/settings`. Interactive algorithm laboratories will ship incrementally from M3–M9.
 
 ## Documentation
 
