@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { LearningModeProvider } from "@/components/learning/learning-mode-provider";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import {
   DEFAULT_BRAND_THEME,
@@ -41,7 +42,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
       </head>
       <body className="min-h-full flex flex-col bg-background text-foreground">
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          <LearningModeProvider>{children}</LearningModeProvider>
+        </ThemeProvider>
       </body>
     </html>
   );
