@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-29
+
+Delivering the **M4 DSA Learning Lab** (`/dsa` and `/dsa/[algorithm]`) with all 5 core sorting and searching modules built on the M3 algorithm engine, Everyday/Exam narration, edge-case presets, read-only Python reference templates, interactive practice quizzes, reference correctness & workspace tests, and Zensical documentation (PRs `#100`–`#103`, closes `#32`, `#88`–`#99`).
+
 ### Added
 
 - Shared DSA state contracts, safe integer array/target parser, 7 edge-case presets, and algorithm registry (`lib/algorithms/dsa/{types,presets,index}.ts`) (`#88`, `#93`).
