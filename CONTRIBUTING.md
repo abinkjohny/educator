@@ -80,7 +80,8 @@ Use **Conventional Commits**:
 - Fill out `.github/PULL_REQUEST_TEMPLATE.md` completely.
 - Aim for ~1.5–2.5K LOC or smaller; split larger work into stacked or sequential PRs.
 - All automated CI checks (`Quality Gates` and `Docs Build`) must pass.
-- **Rebase and merge only** (merge commits and squash merging are disabled to maintain linear history).
+- **PRs targeting `development`:** **Rebase and merge only** (linear history is enforced on `development`).
+- **Release promotions (`development` → `staging`):** **Merge commit** (preserves commit history and avoids divergent branch SHAs between `development` and `staging`). Squash merging is disabled.
 
 ## Testing, Accessibility & Documentation
 
