@@ -32,10 +32,11 @@ First versioned release delivering repository governance (M0), design system and
 ### Changed
 
 - Renamed the stable branch from `main` to `staging` (preserving branch protection and required status checks `Quality Gates` and `Docs Build`) and updated CI triggers and documentation accordingly.
+- Enabled merge commits for release promotions (`development` → `staging`) while keeping rebase-only linear history enforced on `development`.
 
 ## Release Workflow
 
-1. All post-bootstrap changes enter `development` through pull requests using **rebase and merge only**.
+1. All post-bootstrap changes enter `development` through pull requests using **rebase and merge only** (`required_linear_history` enabled on `development`).
 2. Because `development` is the default branch during active development, `Closes #N` keywords in PRs targeting `development` close linked issues automatically on merge.
-3. Promote releases from `development` to `staging` via a release pull request after verifying all checks and updating this changelog from `[Unreleased]` to a versioned section (`## [x.y.z] - YYYY-MM-DD`).
+3. Promote releases from `development` to `staging` via a release pull request using a **merge commit** (preserving `development` commit history) after verifying all checks and updating this changelog from `[Unreleased]` to a versioned section (`## [x.y.z] - YYYY-MM-DD`).
 4. If the repository default branch changes to `staging` in the future, reassess the issue-closing workflow for PRs targeting `development`.

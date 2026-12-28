@@ -63,6 +63,6 @@ flowchart LR
   Issue["GitHub Issue (M0-M12)"] --> Branch["Feature / Chore / Docs Branch"]
   Branch --> PR["PR targeting development"]
   PR --> CI["CI: Quality Gates & Docs Build"]
-  CI --> Merge["Rebase and merge"]
-  Merge --> Release["Release PR: development -> staging"]
+  CI --> Merge["Rebase and merge into development"]
+  Merge --> Release["Release PR (merge commit): development -> staging"]
 ```

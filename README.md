@@ -121,7 +121,7 @@ educator uses an **issue-first, PR-based** workflow:
 
 - **Default branch:** `development` (active integration)
 - **Stable branch:** `staging` (release PRs from `development` → `staging`)
-- **Merge strategy:** Rebase and merge only (linear history enforced)
+- **Merge strategy:** Rebase and merge into `development` (linear history enforced); merge commit when promoting `development` → `staging`
 - **Commit style:** Conventional Commits (`<type>(<scope>): <description>`) with `Refs #N` / `Closes #N`
 
 Track open work in [GitHub Issues](https://github.com/abinkjohny/educator/issues) and [Milestones](https://github.com/abinkjohny/educator/milestones). See [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), [SUPPORT.md](SUPPORT.md), [SECURITY.md](SECURITY.md), and [CHANGELOG.md](CHANGELOG.md).
