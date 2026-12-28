@@ -1,0 +1,85 @@
+name: Feature / Engineering Task
+description: Propose or track a scoped feature, architecture task, or repository chore.
+title: "<ID or scope>: <concise summary>"
+labels: ["feature"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Follow the issue-first workflow: link parent epics and dependencies before starting implementation.
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options:
+        - P0
+        - P1
+        - P2
+        - P3
+    validations:
+      required: true
+  - type: textarea
+    id: objective
+    attributes:
+      label: Objective
+      description: What is the intended outcome?
+    validations:
+      required: true
+  - type: textarea
+    id: user_value
+    attributes:
+      label: User value
+      description: Why does this matter to learners or contributors?
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: Bullet list of what should be implemented.
+    validations:
+      required: true
+  - type: textarea
+    id: out_of_scope
+    attributes:
+      label: Out of scope
+      description: What is intentionally excluded?
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies
+      value: |
+        - Parent issue: #
+        - Blocked by: None
+        - Related issues: None
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance_criteria
+    attributes:
+      label: Acceptance criteria
+      value: |
+        - [ ]
+    validations:
+      required: true
+  - type: textarea
+    id: testing
+    attributes:
+      label: Testing
+      value: |
+        - [ ] Unit tests
+        - [ ] Component/integration tests
+        - [ ] E2E tests where appropriate
+    validations:
+      required: true
+  - type: textarea
+    id: documentation
+    attributes:
+      label: Documentation
+      value: |
+        - [ ] User guide
+        - [ ] Developer guide where necessary
+    validations:
+      required: true

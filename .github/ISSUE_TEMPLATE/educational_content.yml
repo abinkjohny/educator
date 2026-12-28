@@ -1,0 +1,65 @@
+name: Educational Content
+description: Add or improve explanations, analogies, worked examples, traces, quizzes, or flashcards.
+title: "content(<track>): <concept name>"
+labels: ["educational-content"]
+body:
+  - type: dropdown
+    id: track
+    attributes:
+      label: Learning track
+      options:
+        - DSA
+        - DAA
+        - AI: SMPS
+        - Virtual Linux Shell
+        - Exam & Interview Prep (Pen & Paper / Quiz / Flashcards / Glossary)
+    validations:
+      required: true
+  - type: textarea
+    id: objective
+    attributes:
+      label: Objective & User value
+      description: Which concept is covered and what should a learner be able to do after studying it?
+    validations:
+      required: true
+  - type: textarea
+    id: everyday
+    attributes:
+      label: Everyday explanation requirements
+      description: Plain English intuition, familiar analogy, and visual examples needed.
+    validations:
+      required: true
+  - type: textarea
+    id: exam
+    attributes:
+      label: Exam / Interview rigor requirements
+      description: Formal definitions, pseudocode, formulas, complexity, correctness assumptions, and common mistakes.
+    validations:
+      required: true
+  - type: textarea
+    id: worked_example
+    attributes:
+      label: Worked example & trace verification
+      description: Reference input(s), edge cases, and expected step-by-step output.
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies
+      value: |
+        - Parent issue: #
+        - Blocked by: None
+        - Related issues: None
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance_criteria
+    attributes:
+      label: Acceptance criteria
+      value: |
+        - [ ] Everyday explanation verified for beginner clarity
+        - [ ] Formal definitions, formulas, and complexity verified
+        - [ ] Worked example and trace match actual algorithm execution
+    validations:
+      required: true
