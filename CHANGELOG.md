@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-28 (Pre-release)
+
+Pre-release delivering the reusable M3 Learning and Algorithm Engine, homepage Binary Search preview migration, root directory tidy-up, tests, and architecture docs.
+
 ### Added
 
 - Established pure M3 algorithm engine contracts (`lib/engine/types.ts`, `metadata.ts`, `trace.ts`, `testing.ts`, `rng.ts`, `playback.ts`, `viz-states.ts`) and shared accessible UI controls (`useTracePlayback`, `PlaybackControls`, `PseudocodePanel`, `TraceTable`, `VizLegend`) (PRs `#81`, `#82`, `#70`–`#76`).
