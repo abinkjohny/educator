@@ -33,8 +33,8 @@ educator has completed **M0 — Repository Governance & Foundation**, **M1 — D
 | M0 | Repository governance, licensing, templates, CI, Zensical docs foundation | Completed ([`#1`](https://github.com/abinkjohny/educator/issues/1)) |
 | M1 | Design system, semantic tokens, Light / Dark / System theme architecture | Completed ([`#16`](https://github.com/abinkjohny/educator/issues/16)) |
 | M2 | Public homepage and responsive application shell | Completed ([`#30`](https://github.com/abinkjohny/educator/issues/30)) |
-| M3 | Reusable learning and algorithm execution engine | Next ([`#31`](https://github.com/abinkjohny/educator/issues/31)) |
-| M4 | DSA Learning Lab (sorting and binary search) | Planned ([`#32`](https://github.com/abinkjohny/educator/issues/32)) |
+| M3 | Reusable learning and algorithm execution engine | In review ([`#31`](https://github.com/abinkjohny/educator/issues/31)) |
+| M4 | DSA Learning Lab (sorting and binary search) | Next ([`#32`](https://github.com/abinkjohny/educator/issues/32)) |
 | M5 | DAA Learning Lab (asymptotics, paradigms, Master Theorem) | Planned ([`#33`](https://github.com/abinkjohny/educator/issues/33)) |
 | M6 | SMPS Path Search Lab (9 search algorithms) | Planned ([`#34`](https://github.com/abinkjohny/educator/issues/34)) |
 | M7 | SMPS Optimization Lab (TSP and local/stochastic search) | Planned ([`#35`](https://github.com/abinkjohny/educator/issues/35)) |

@@ -17,13 +17,17 @@ educator/
 │   └── globals.css        # Tailwind v4 @theme inline + token imports
 ├── components/
 │   ├── brand/             # EducatorMark lockup wrapping preserved icon SVG
+│   ├── engine/            # Playback hook, controls, pseudocode, trace table, legend
 │   ├── learning/          # LearningModeProvider & LearningModeSwitcher
 │   ├── marketing/         # Public homepage sections, SiteHeader & SiteFooter
 │   ├── shell/             # AppShell & TrackPlaceholder
 │   ├── theme/             # ThemeProvider, ThemeSwitcher, ThemeToggle
 │   └── ui/                # Semantic-token UI primitives
 ├── docs/                  # Zensical User Guide & Developer Guide
-├── lib/                   # Shared helpers (theme, learning-mode, navigation, cn, preview/)
+├── lib/
+│   ├── engine/            # Pure TS contracts, metadata, trace, validator, RNG, playback
+│   ├── preview/           # Binary Search definition dogfooding M3 engine
+│   └── ...                # theme, learning-mode, navigation, cn
 ├── public/brand/          # Preserved educator_icon.svg & educator_logo.svg
 ├── styles/
 │   ├── tokens.css         # Base brand, type, spacing, radii & motion tokens
