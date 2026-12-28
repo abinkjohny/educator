@@ -6,6 +6,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+
+- Shared DSA state contracts, safe integer array/target parser, 7 edge-case presets, and algorithm registry (`lib/algorithms/dsa/{types,presets,index}.ts`) (`#88`, `#93`).
+- Pure M3-backed DSA algorithm modules with Everyday/Exam narration, worked examples, complexity/assumptions, Python reference templates, and practice MCQs: Bubble Sort (`#89`), Insertion Sort (`#90`), Merge Sort (`#91`), Quick Sort with Lomuto last-element pivot (`#92`), and Binary Search with unsorted-input validation unified with the homepage preview (`#93`).
+- Semantic-token `ArrayBarVisualizer` (positive, zero, and negative values), `BinarySearchVisualizer` (`LO`/`MID`/`HI` pointer badges and unsorted-input quick sort action), `PracticeQuiz`, unified `DsaLabWorkspace`, and statically prerendered `/dsa` and `/dsa/[algorithm]` routes (`#94`, `#95`).
+- Reference correctness, trace invariant, input parser, and workspace component tests (`tests/dsa/algorithms.test.ts`, `tests/dsa/workspace.test.tsx`) (`#96`, `#97`).
+- Zensical guides for the DSA Learning Lab (`docs/user-guide/dsa-lab.md`) and algorithm content authoring (`docs/developer-guide/content-authoring.md`) (`#98`).
+
+### Changed
+
+- Marked `/dsa` as `ready` in `lib/navigation.ts` and aligned `README.md` tagline with the GitHub repository description (`#95`, `#99`).
+- Reused `lib/algorithms/dsa/binary-search.ts` directly from `lib/preview/binary-search.ts` to eliminate duplicated Binary Search logic (`#93`).
+
 ## [1.1.0] - 2026-12-28 (Pre-release)
 
 Pre-release delivering the reusable M3 Learning and Algorithm Engine, homepage Binary Search preview migration, root directory tidy-up, tests, and architecture docs.
