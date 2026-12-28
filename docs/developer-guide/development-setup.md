@@ -21,6 +21,8 @@ bun install --frozen-lockfile
 | `bun run dev` | Start Next.js 16 development server at `http://localhost:3000` |
 | `bun run typecheck` | Run `next typegen && tsc --noEmit` (strict mode) |
 | `bun run lint` | Run ESLint (`eslint-config-next` 16.5.3) |
+| `bun run test` | Run Vitest + React Testing Library suite once |
+| `bun run test:watch` | Run Vitest in interactive watch mode |
 | `bun run build` | Create production build via Turbopack |
 | `bun run start` | Serve the production build |
 | `bun audit --audit-level=high` | Check installed dependencies for high/critical advisories |

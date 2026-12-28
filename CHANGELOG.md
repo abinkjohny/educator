@@ -12,9 +12,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Ignored local reference prototype in `.gitignore`, moved `educator_icon.svg` and `educator_logo.svg` to `public/brand/`, and recorded `lucide-react` and `zustand` dependencies (PR `#41`, closes `#2`).
 - Added route-aware `typecheck` script (`next typegen && tsc --noEmit`), verbatim Apache License 2.0 (`LICENSE`), `NOTICE` (`Copyright 2026 BrightMinds Academy`), and `"license": "Apache-2.0"` metadata in `package.json` (PR `#42`, closes `#3`, `#4`).
 - Replaced template `README.md` with Educator overview, added structured `.github/ISSUE_TEMPLATE/` forms and `.github/PULL_REQUEST_TEMPLATE.md`, and configured repository topics (PR `#43`, closes `#5`, `#7`, `#9`).
-- Added `.github/workflows/ci.yml` quality gates workflow (`Quality Gates`: frozen install, typecheck, lint, build, `bun audit --audit-level=high`) (PR `#44`, `#10`).
-- Added Zensical documentation foundation (`zensical.toml`, initial User Guide and Developer Guide in `docs/`) and strict CI `Docs Build` job (PR `#45`, `#11`).
-- Added `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, `SUPPORT.md`, and `CHANGELOG.md` (`#12`–`#15`).
+- Added `.github/workflows/ci.yml` quality gates workflow (`Quality Gates`: frozen install, typecheck, lint, build, `bun audit --audit-level=high`) (PR `#44`, closes `#10`).
+- Added Zensical documentation foundation (`zensical.toml`, initial User Guide and Developer Guide in `docs/`) and strict CI `Docs Build` job (PR `#45`, closes `#11`).
+- Added `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, `SUPPORT.md`, and `CHANGELOG.md` (PR `#46`, closes `#12`–`#15`).
+- Enabled GitHub required status checks (`Quality Gates`, `Docs Build`) on `development` and `main`, Private Vulnerability Reporting, Dependabot vulnerability alerts/security updates, and automatic branch deletion on merge; closed M0 Epic `#1` (`#6`, `#8`).
+- Established centralised design token architecture (`styles/tokens.css`, `styles/themes/light.css`, `styles/themes/dark.css`, `styles/themes/visualization.css`), Tailwind CSS 4 `@theme inline` mapping, `@custom-variant dark`, and ESLint ignores for `site/**` and `.cache/**` (PR `#47`, closes `#17`–`#20`, `#25`, `#26`).
+- Implemented dependency-free zero-flash root `ThemeProvider`, `lib/theme.ts` (`THEME_PREHYDRATION_SCRIPT`, `matchMedia` live OS sync, `localStorage` persistence with fallback, cross-tab sync), `ThemeSwitcher`, and `ThemeToggle` (PR `#48`, closes `#21`–`#24`).
+- Added `EducatorMark`, `lib/cn.ts`, foundational semantic UI primitives (`Button`, `Input`, `Select`, `Card`, `Badge`, `Tabs`, `Table`, `Progress`, `CodeBlock`, native `Dialog`), and M1 foundation verification view in `app/page.tsx` (PR `#51`, reopening `#49`, closes `#27`).
+- Added Vitest + React Testing Library + `jsdom` test suite (`16` tests covering token parity, WCAG AA contrast, zero hard-coded hex colours, theme provider, and UI primitives), wired `bun run test` into CI `Quality Gates`, added `docs/developer-guide/design-system.md` and `docs/user-guide/appearance.md`, and closed M1 Epic `#16` (PR `#50`, closes `#28`, `#29`).
 
 ## Release Workflow
 

@@ -2,12 +2,12 @@
 
 Welcome to the official documentation for **educator**, an open-source interactive Computer Science learning and examination preparation platform.
 
-> **Current status:** Repository is in **M0 — Repository Governance & Foundation**. Interactive learning labs, the design system, and the redesigned public homepage are planned for upcoming milestones.
+> **Current status:** **M0 (Repository Governance & Foundation)** and **M1 (Design System & Theme Management)** are complete. The public homepage and application shell are next in **M2**.
 
 ## Sections
 
-- **[User Guide](user-guide/index.md)** — For students and learners exploring the Everyday vs Exam/Interview learning approach and upcoming tracks.
-- **[Developer Guide](developer-guide/index.md)** — For contributors and maintainers setting up the environment, inspecting the repository architecture, and following the issue-first workflow.
+- **[User Guide](user-guide/index.md)** — For students and learners exploring the Everyday vs Exam/Interview learning approach, appearance/accessibility controls, and upcoming tracks.
+- **[Developer Guide](developer-guide/index.md)** — For contributors and maintainers setting up the environment, working with the design system and theme tokens, running tests, and following the issue-first workflow.
 
 ## Quick Links
 
