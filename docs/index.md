@@ -2,7 +2,7 @@
 
 Welcome to the official documentation for **educator**, an open-source interactive Computer Science learning and examination preparation platform.
 
-> **Current version:** `v1.1.0` pre-release (M0–M3; `v1.0.0` stable) — **M4 (DSA Learning Lab)** is next.
+> **Current version:** `v1.2.0` (M0–M4) — **M5 (DAA Learning Lab)** is next.
 
 ## Sections
 

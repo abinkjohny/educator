@@ -18,6 +18,7 @@ educator/
 ├── components/
 │   ├── brand/             # EducatorMark lockup wrapping preserved icon SVG
 │   ├── engine/            # Playback hook, controls, pseudocode, trace table, legend
+│   ├── labs/dsa/          # Sorting bar & Binary Search visualizers, quiz, workspace
 │   ├── learning/          # LearningModeProvider & LearningModeSwitcher
 │   ├── marketing/         # Public homepage sections, SiteHeader & SiteFooter
 │   ├── shell/             # AppShell & TrackPlaceholder
@@ -25,8 +26,9 @@ educator/
 │   └── ui/                # Semantic-token UI primitives
 ├── docs/                  # Zensical User Guide & Developer Guide
 ├── lib/
+│   ├── algorithms/dsa/    # Pure DSA sorting & Binary Search modules, presets, parser
 │   ├── engine/            # Pure TS contracts, metadata, trace, validator, RNG, playback
-│   ├── preview/           # Binary Search definition dogfooding M3 engine
+│   ├── preview/           # Homepage preview delegating to shared Binary Search module
 │   └── ...                # theme, learning-mode, navigation, cn
 ├── public/brand/          # Preserved educator_icon.svg & educator_logo.svg
 ├── styles/

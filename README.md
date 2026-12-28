@@ -5,14 +5,27 @@
 <h1 align="center">educator</h1>
 
 <p align="center">
-  Open-source interactive Computer Science learning and examination preparation platform.
+  Open-Source Interactive Computer Science Learning Platform
 </p>
 
 <p align="center">
-  <strong>Latest:</strong> <a href="https://github.com/abinkjohny/educator/releases/tag/v1.1.0">v1.1.0 (pre-release)</a> ·
-  <strong>Stable:</strong> <a href="https://github.com/abinkjohny/educator/releases/tag/v1.0.0">v1.0.0</a> ·
-  <strong>License:</strong> <a href="LICENSE">Apache-2.0</a>
+  <a href="https://github.com/abinkjohny/educator/releases/tag/v1.2.0"><img src="https://img.shields.io/badge/release-v1.2.0-0d9488?style=flat-square" alt="Latest release v1.2.0" /></a>
+  <a href="#purpose"><img src="https://img.shields.io/badge/mode-Everyday%20%2B%20Exam-4b5563?style=flat-square" alt="Dual mode: Everyday and Exam" /></a>
+  <a href="#usage"><img src="https://img.shields.io/badge/guest--first-no%20sign--in-111827?style=flat-square" alt="Guest-first, no sign-in required" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-0f62fe?style=flat-square" alt="Apache-2.0 License" /></a>
 </p>
+
+<p align="center">
+  <a href="#technology-stack"><img src="https://img.shields.io/badge/Next.js-16.5.3-000000?logo=next.js&amp;logoColor=white&amp;style=flat-square" alt="Next.js 16.5.3" /></a>
+  <a href="#technology-stack"><img src="https://img.shields.io/badge/React-19.3.1-20232a?logo=react&amp;logoColor=61dafb&amp;style=flat-square" alt="React 19.3.1" /></a>
+  <a href="#technology-stack"><img src="https://img.shields.io/badge/TypeScript-5-3178c6?logo=typescript&amp;logoColor=white&amp;style=flat-square" alt="TypeScript 5" /></a>
+  <a href="#technology-stack"><img src="https://img.shields.io/badge/Tailwind%20CSS-4.3.3-06b6d4?logo=tailwindcss&amp;logoColor=white&amp;style=flat-square" alt="Tailwind CSS 4.3.3" /></a>
+  <a href="#technology-stack"><img src="https://img.shields.io/badge/Bun-1.3.14-111827?logo=bun&amp;logoColor=white&amp;style=flat-square" alt="Bun 1.3.14" /></a>
+  <a href="#technology-stack"><img src="https://img.shields.io/badge/Vitest-5.1.2-6e9f18?logo=vitest&amp;logoColor=white&amp;style=flat-square" alt="Vitest 5.1.2" /></a>
+  <a href="docs/index.md"><img src="https://img.shields.io/badge/docs-Zensical-0d9488?style=flat-square" alt="Documentation built with Zensical" /></a>
+</p>
+
+<br />
 
 ---
 
@@ -27,7 +40,7 @@ Rather than a static collection of notes, educator is being built incrementally 
 
 ## Project Status
 
-educator has completed **M0 — Repository Governance & Foundation**, **M1 — Design System & Theme Management**, and **M2 — Homepage & Application Shell**. The reusable learning and algorithm execution engine is next in **M3**.
+educator has completed **M0 — Repository Governance & Foundation**, **M1 — Design System & Theme Management**, **M2 — Homepage & Application Shell**, **M3 — Learning and Algorithm Engine**, and **M4 — DSA Learning Lab**. **M5 — DAA Learning Lab** is next.
 
 | Milestone | Scope | Status |
 |---|---|---|
@@ -35,8 +48,8 @@ educator has completed **M0 — Repository Governance & Foundation**, **M1 — D
 | M1 | Design system, semantic tokens, Light / Dark / System theme architecture | Completed ([`#16`](https://github.com/abinkjohny/educator/issues/16)) |
 | M2 | Public homepage and responsive application shell | Completed ([`#30`](https://github.com/abinkjohny/educator/issues/30)) |
 | M3 | Reusable learning and algorithm execution engine | Completed ([`#31`](https://github.com/abinkjohny/educator/issues/31)) |
-| M4 | DSA Learning Lab (sorting and binary search) | Next ([`#32`](https://github.com/abinkjohny/educator/issues/32)) |
-| M5 | DAA Learning Lab (asymptotics, paradigms, Master Theorem) | Planned ([`#33`](https://github.com/abinkjohny/educator/issues/33)) |
+| M4 | DSA Learning Lab (sorting and binary search) | Completed ([`#32`](https://github.com/abinkjohny/educator/issues/32)) |
+| M5 | DAA Learning Lab (asymptotics, paradigms, Master Theorem) | Next ([`#33`](https://github.com/abinkjohny/educator/issues/33)) |
 | M6 | SMPS Path Search Lab (9 search algorithms) | Planned ([`#34`](https://github.com/abinkjohny/educator/issues/34)) |
 | M7 | SMPS Optimization Lab (TSP and local/stochastic search) | Planned ([`#35`](https://github.com/abinkjohny/educator/issues/35)) |
 | M8 | Advanced SMPS Lab (Minimax, Alpha-Beta, AO*, Planning, CSP) | Planned ([`#36`](https://github.com/abinkjohny/educator/issues/36)) |
@@ -63,12 +76,13 @@ No product screenshots yet. Screenshots will be added once the design system (M1
 | State | Zustand `^5.1.1` (used selectively alongside React state) |
 | Package Manager | Bun `1.3.14` |
 | Linting | ESLint `^10` (`eslint-config-next@16.5.3`) |
+| Testing | Vitest `5.1.2`, React Testing Library `16.3.3`, `jsdom` `31.3.0` |
+| Documentation | Zensical `0.1.8` (`zensical.toml`, `docs/`, strict CI docs build) |
 
 ### Planned in upcoming milestones
 
-- **Documentation:** Zensical (`zensical.toml`, `docs/`, strict CI docs build)
-- **Testing:** Vitest `5.1.2`, React Testing Library `16.3.3`, `jsdom` `31.3.0` (Playwright E2E planned in M2+)
-- **Math & Visualization:** KaTeX, SVG, Canvas, D3 selectively (planned in M3+)
+- **E2E Testing:** Playwright (planned for browser E2E suite)
+- **Math & Visualization:** KaTeX, SVG, Canvas, D3 selectively (planned in M5+)
 - **Authentication:** WorkOS AuthKit (explicitly deferred; guest access remains mandatory)
 
 ## Installation
@@ -110,7 +124,7 @@ Open [http://localhost:3000](http://localhost:3000) to view the running applicat
 
 ## Usage
 
-Visit `/` for the public Educator landing page featuring the interactive Binary Search preview, or click **Open Lab** (`/dashboard`) to browse the 11-route learning application shell and configure appearance and explanation-depth preferences at `/settings`. Interactive algorithm laboratories will ship incrementally from M3–M9.
+Visit `/` for the public Educator landing page featuring the interactive Binary Search preview, click **Open Lab** (`/dashboard`) to browse the 11-route learning application shell, or open `/dsa` to explore the interactive **DSA Learning Lab** (Bubble Sort, Insertion Sort, Merge Sort, Quick Sort, and Binary Search) with presets, custom inputs, Everyday/Exam narration, Python templates, and practice quizzes. Configure appearance and explanation-depth preferences at `/settings`.
 
 ## Documentation
 
