@@ -113,7 +113,7 @@ educator uses an **issue-first, PR-based** workflow:
 - **Merge strategy:** Rebase and merge only (linear history enforced)
 - **Commit style:** Conventional Commits (`<type>(<scope>): <description>`) with `Refs #N` / `Closes #N`
 
-Track open work in [GitHub Issues](https://github.com/abinkjohny/educator/issues) and [Milestones](https://github.com/abinkjohny/educator/milestones). Dedicated root governance files (`CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, `SUPPORT.md`, and `CHANGELOG.md`) are tracked in [`#12`](https://github.com/abinkjohny/educator/issues/12)–[`#15`](https://github.com/abinkjohny/educator/issues/15).
+Track open work in [GitHub Issues](https://github.com/abinkjohny/educator/issues) and [Milestones](https://github.com/abinkjohny/educator/milestones). See [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), [SUPPORT.md](SUPPORT.md), [SECURITY.md](SECURITY.md), and [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 
