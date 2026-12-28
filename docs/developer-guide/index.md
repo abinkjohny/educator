@@ -8,6 +8,7 @@ This section documents how **educator** is structured, configured, verified, and
 - **[Architecture](architecture.md)** — Current repository layout, core engineering principles, and the milestone delivery flow.
 - **[Design System & Themes](design-system.md)** — Brand palette, CSS token flow, Light/Dark/System theme provider, visualization states, UI primitives, and test commands.
 - **[Algorithm Engine](algorithm-engine.md)** — Pure execution contracts, immutable trace builder, playback hook, shared UI controls, and contributor checklist.
+- **[Content Authoring](content-authoring.md)** — How to add algorithm modules, educational metadata, reference tests, and lab documentation.
 
 Upcoming Developer Guide topics will land alongside their milestones:
 - **M9:** Virtual Linux terminal parser and security boundary
