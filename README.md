@@ -8,6 +8,11 @@
   Open-source interactive Computer Science learning and examination preparation platform.
 </p>
 
+<p align="center">
+  <strong>Version:</strong> <a href="https://github.com/abinkjohny/educator/releases/tag/v1.0.0">v1.0.0</a> ·
+  <strong>License:</strong> <a href="LICENSE">Apache-2.0</a>
+</p>
+
 ---
 
 ## Purpose
