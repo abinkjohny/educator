@@ -4,8 +4,8 @@ Thanks for exploring **educator**. Here is where to go depending on what you nee
 
 ## Setup & Usage Help
 
-- Read the project [README](README.md) for current milestone status and setup commands.
-- Browse the Zensical documentation source in [`docs/`](docs/) (User Guide and Developer Guide).
+- Read the project [README](../README.md) for current milestone status and setup commands.
+- Browse the Zensical documentation source in [`docs/`](../docs/) (User Guide and Developer Guide).
 
 ## Bug Reports
 
