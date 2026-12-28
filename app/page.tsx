@@ -1,68 +1,93 @@
-import Image from "next/image";
+import { EducatorMark } from "@/components/brand/educator-mark";
+import { ThemeSwitcher } from "@/components/theme/theme-switcher";
+import { ThemeToggle } from "@/components/theme/theme-toggle";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { PrimitivesShowcase } from "@/components/ui/primitives-showcase";
+
+const VIZ_STATES = [
+  { key: "default", label: "Unvisited", cue: "Solid thin border", className: "border border-[var(--ed-viz-default-border)] bg-[var(--ed-viz-default-bg)] text-[var(--ed-viz-default-fg)]" },
+  { key: "current", label: "Current", cue: "CUR · Bold outline", className: "border-2 border-[var(--ed-viz-current-border)] bg-[var(--ed-viz-current-bg)] text-[var(--ed-viz-current-fg)]" },
+  { key: "frontier", label: "Frontier / OPEN", cue: "OPEN · Dashed border", className: "ed-viz-pattern-frontier border-2 border-[var(--ed-viz-frontier-border)] bg-[var(--ed-viz-frontier-bg)] text-[var(--ed-viz-frontier-fg)]" },
+  { key: "visited", label: "Visited / CLOSED", cue: "CLOSED · Dotted fill", className: "ed-viz-pattern-visited border border-[var(--ed-viz-visited-border)] bg-[var(--ed-viz-visited-bg)] text-[var(--ed-viz-visited-fg)]" },
+  { key: "path", label: "Final Path", cue: "PATH · Bold border", className: "border-2 border-[var(--ed-viz-path-border)] bg-[var(--ed-viz-path-bg)] text-[var(--ed-viz-path-fg)]" },
+  { key: "start", label: "Start", cue: "S · Badge marker", className: "border-2 border-[var(--ed-viz-start-border)] bg-[var(--ed-viz-start-bg)] text-[var(--ed-viz-start-fg)]" },
+  { key: "goal", label: "Goal", cue: "G · Badge marker", className: "border-2 border-[var(--ed-viz-goal-border)] bg-[var(--ed-viz-goal-bg)] text-[var(--ed-viz-goal-fg)]" },
+  { key: "wall", label: "Wall", cue: "WALL · Diagonal hatch", className: "ed-viz-pattern-wall border border-[var(--ed-viz-wall-border)] bg-[var(--ed-viz-wall-bg)] text-[var(--ed-viz-wall-fg)]" },
+  { key: "conflict", label: "Conflict", cue: "! · Cross-hatch", className: "ed-viz-pattern-conflict border-2 border-[var(--ed-viz-conflict-border)] bg-[var(--ed-viz-conflict-bg)] text-[var(--ed-viz-conflict-fg)]" },
+  { key: "success", label: "Success", cue: "✓ · Solid border", className: "border-2 border-[var(--ed-viz-success-border)] bg-[var(--ed-viz-success-bg)] text-[var(--ed-viz-success-fg)]" },
+  { key: "failure", label: "Failure", cue: "✕ · Dotted border", className: "border-2 border-dotted border-[var(--ed-viz-failure-border)] bg-[var(--ed-viz-failure-bg)] text-[var(--ed-viz-failure-fg)]" },
+] as const;
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <div className="min-h-screen bg-background text-foreground">
+      <header className="border-b border-border bg-surface">
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-6 py-4">
+          <EducatorMark size={32} />
+          <div className="flex items-center gap-2">
+            <ThemeSwitcher />
+            <ThemeToggle />
+          </div>
+        </div>
+      </header>
+
+      <main className="mx-auto max-w-5xl space-y-8 px-6 py-10">
+        <section className="space-y-2">
+          <p className="text-xs font-semibold uppercase tracking-wider text-primary-text">
+            Milestone M1 · Foundation Verification
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+          <h1 className="text-3xl font-bold tracking-tight text-foreground">
+            Design System &amp; Theme Architecture
+          </h1>
+          <p className="max-w-2xl text-base text-muted">
+            Temporary verification view for Light, Dark, and System appearance
+            modes, semantic tokens, visualization states, and core UI
+            primitives. The public homepage and application shell are tracked in
+            Milestone M2.
+          </p>
+        </section>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Algorithm Visualization States</CardTitle>
+            <CardDescription>
+              Globally consistent semantic states paired with non-colour cues
+              (labels, borders, and patterns).
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {VIZ_STATES.map((state) => (
+                <div
+                  key={state.key}
+                  className={`rounded-lg p-3 ${state.className}`}
+                >
+                  <div className="text-sm font-semibold">{state.label}</div>
+                  <div className="text-xs opacity-90">{state.cue}</div>
+                </div>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Foundational UI Primitives</CardTitle>
+            <CardDescription>
+              Every primitive consumes centralised semantic tokens with keyboard
+              and screen-reader support.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <PrimitivesShowcase />
+          </CardContent>
+        </Card>
       </main>
     </div>
   );
