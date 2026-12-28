@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Changed
+
+- Moved community health files (`CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, `SUPPORT.md`) into `.github/` and `vitest.setup.ts` into `tests/setup.ts` to keep the repository root clean.
+
 ## [1.0.0] - 2026-12-28
 
 First versioned release delivering repository governance (M0), design system and theme architecture (M1), and the public homepage and 11-route learning application shell (M2). Interactive laboratories and exam-prep modules follow in subsequent releases (M3–M12).
