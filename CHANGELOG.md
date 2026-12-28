@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-28
+
+First versioned release delivering repository governance (M0), design system and theme architecture (M1), and the public homepage and 11-route learning application shell (M2). Interactive laboratories and exam-prep modules follow in subsequent releases (M3–M12).
+
 ### Added
 
 - Preserved initial Next.js `16.5.3`, React `19.3.1`, TypeScript `5`, Tailwind CSS `4.3.3`, and Bun `1.3.14` scaffold (`5494f98`).
