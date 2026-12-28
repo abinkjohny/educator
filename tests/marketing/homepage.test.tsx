@@ -48,7 +48,7 @@ describe("homepage and navigation config", () => {
     ).toBeInTheDocument();
 
     expect(screen.getByText("Step 1 / 2")).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "Next Step" }));
+    await user.click(screen.getByRole("button", { name: "Next step" }));
     expect(screen.getByText("Step 2 / 2")).toBeInTheDocument();
 
     await user.click(screen.getByRole("radio", { name: "Exam" }));
