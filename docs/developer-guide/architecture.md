@@ -10,15 +10,25 @@ educator/
 │   ├── ISSUE_TEMPLATE/    # Structured GitHub issue forms
 │   ├── PULL_REQUEST_TEMPLATE.md
 │   └── workflows/ci.yml   # Automated quality & docs gates
-├── app/                   # Next.js 16 App Router routes & root layout
+├── app/                   # Next.js 16 App Router routes, layout & globals.css
+├── components/
+│   ├── brand/             # EducatorMark lockup wrapping preserved icon SVG
+│   ├── theme/             # ThemeProvider, ThemeSwitcher, ThemeToggle
+│   └── ui/                # Semantic-token UI primitives
 ├── docs/                  # Zensical User Guide & Developer Guide
+├── lib/                   # Shared helpers (theme.ts, cn.ts)
 ├── public/brand/          # Preserved educator_icon.svg & educator_logo.svg
+├── styles/
+│   ├── tokens.css         # Base brand, type, spacing, radii & motion tokens
+│   └── themes/            # light.css, dark.css, visualization.css
+├── tests/                 # Vitest + React Testing Library + WCAG contrast tests
 ├── AGENTS.md              # Next.js generated agent guidance
 ├── LICENSE                # Apache License 2.0
 ├── NOTICE                 # Copyright 2026 BrightMinds Academy
 ├── next.config.ts         # Turbopack, cacheComponents, partialPrefetching
 ├── package.json           # Scripts, Bun pin, Apache-2.0 metadata
 ├── tsconfig.json          # Strict TypeScript config (@/* -> ./*)
+├── vitest.config.ts       # Vitest + jsdom configuration
 └── zensical.toml          # Zensical documentation configuration
 ```
 

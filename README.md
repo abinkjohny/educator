@@ -21,13 +21,13 @@ Rather than a static collection of notes, educator is being built incrementally 
 
 ## Project Status
 
-educator is in **M0 — Repository Governance & Foundation**. Educational laboratories and the redesigned public homepage have not been implemented yet.
+educator has completed **M0 — Repository Governance & Foundation** and **M1 — Design System & Theme Management**. The root route currently serves the M1 design-system verification view; the redesigned public homepage and application shell are next in **M2**.
 
 | Milestone | Scope | Status |
 |---|---|---|
-| M0 | Repository governance, licensing, templates, CI, Zensical docs foundation | In progress ([`#1`](https://github.com/abinkjohny/educator/issues/1)) |
-| M1 | Design system, semantic tokens, Light / Dark / System theme architecture | Planned ([`#16`](https://github.com/abinkjohny/educator/issues/16)) |
-| M2 | Public homepage and responsive application shell | Planned ([`#30`](https://github.com/abinkjohny/educator/issues/30)) |
+| M0 | Repository governance, licensing, templates, CI, Zensical docs foundation | Completed ([`#1`](https://github.com/abinkjohny/educator/issues/1)) |
+| M1 | Design system, semantic tokens, Light / Dark / System theme architecture | Completed ([`#16`](https://github.com/abinkjohny/educator/issues/16)) |
+| M2 | Public homepage and responsive application shell | Next ([`#30`](https://github.com/abinkjohny/educator/issues/30)) |
 | M3 | Reusable learning and algorithm execution engine | Planned ([`#31`](https://github.com/abinkjohny/educator/issues/31)) |
 | M4 | DSA Learning Lab (sorting and binary search) | Planned ([`#32`](https://github.com/abinkjohny/educator/issues/32)) |
 | M5 | DAA Learning Lab (asymptotics, paradigms, Master Theorem) | Planned ([`#33`](https://github.com/abinkjohny/educator/issues/33)) |
@@ -60,9 +60,9 @@ No product screenshots yet. Screenshots will be added once the design system (M1
 
 ### Planned in upcoming milestones
 
-- **Documentation:** Zensical (M0-10, [`#11`](https://github.com/abinkjohny/educator/issues/11))
-- **Math & Visualization:** KaTeX, SVG, Canvas, D3 selectively
-- **Testing:** Vitest, React Testing Library, Playwright (M1-12, [`#28`](https://github.com/abinkjohny/educator/issues/28))
+- **Documentation:** Zensical (`zensical.toml`, `docs/`, strict CI docs build)
+- **Testing:** Vitest `5.1.2`, React Testing Library `16.3.3`, `jsdom` `31.3.0` (Playwright E2E planned in M2+)
+- **Math & Visualization:** KaTeX, SVG, Canvas, D3 selectively (planned in M3+)
 - **Authentication:** WorkOS AuthKit (explicitly deferred; guest access remains mandatory)
 
 ## Installation
@@ -87,8 +87,14 @@ bun run typecheck
 # Run ESLint
 bun run lint
 
+# Run unit and component tests
+bun run test
+
 # Build for production
 bun run build
+
+# Build Zensical documentation (strict)
+uvx zensical==0.1.8 build --clean --strict
 
 # Serve the production build locally
 bun run start
@@ -98,11 +104,11 @@ Open [http://localhost:3000](http://localhost:3000) to view the running applicat
 
 ## Usage
 
-During M0, the root route renders the preserved initial Next.js scaffold while repository governance, CI, and documentation are established. Interactive learning modules will ship incrementally starting from M1 (theme & design system) and M2 (homepage & app shell).
+The root route currently serves the **M1 design-system verification view** showcasing Light, Dark, and System appearance modes, the Educator brand lockup, all 11 visualization states with non-colour cues, and foundational UI primitives. Interactive learning modules will ship incrementally starting from M2 (homepage & app shell).
 
 ## Documentation
 
-The official documentation platform will use **Zensical** (User Guide + Developer Guide), tracked in [`#11`](https://github.com/abinkjohny/educator/issues/11). GitHub Wiki is intentionally disabled.
+The official documentation platform uses **Zensical** (User Guide + Developer Guide in `docs/`, configured in `zensical.toml`). GitHub Wiki is intentionally disabled.
 
 ## Contributing
 
