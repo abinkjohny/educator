@@ -67,7 +67,7 @@ export const APP_NAV_ITEMS: readonly AppNavItem[] = [
     issueNumber: 32,
     group: "labs",
     icon: Code2,
-    status: "planned",
+    status: "ready",
   },
   {
     href: "/daa",
