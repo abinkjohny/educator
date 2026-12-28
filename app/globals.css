@@ -97,6 +97,18 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
+.katex {
+  color: inherit;
+  font-size: 1.02em;
+}
+
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 0.25rem;
+  margin-block: 0.5rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
