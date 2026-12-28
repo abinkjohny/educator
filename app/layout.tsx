@@ -6,6 +6,7 @@ import {
   DEFAULT_BRAND_THEME,
   THEME_PREHYDRATION_SCRIPT,
 } from "@/lib/theme";
+import "katex/dist/katex.min.css";
 import "./globals.css";
 
 const geistSans = Geist({
