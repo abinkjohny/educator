@@ -115,7 +115,7 @@ The official documentation platform uses **Zensical** (User Guide + Developer Gu
 educator uses an **issue-first, PR-based** workflow:
 
 - **Default branch:** `development` (active integration)
-- **Stable branch:** `main` (release PRs from `development` → `main`)
+- **Stable branch:** `staging` (release PRs from `development` → `staging`)
 - **Merge strategy:** Rebase and merge only (linear history enforced)
 - **Commit style:** Conventional Commits (`<type>(<scope>): <description>`) with `Refs #N` / `Closes #N`
 

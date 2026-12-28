@@ -21,9 +21,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Added `EducatorMark`, `lib/cn.ts`, foundational semantic UI primitives (`Button`, `Input`, `Select`, `Card`, `Badge`, `Tabs`, `Table`, `Progress`, `CodeBlock`, native `Dialog`), and M1 foundation verification view in `app/page.tsx` (PR `#51`, reopening `#49`, closes `#27`).
 - Added Vitest + React Testing Library + `jsdom` test suite (`16` tests covering token parity, WCAG AA contrast, zero hard-coded hex colours, theme provider, and UI primitives), wired `bun run test` into CI `Quality Gates`, added `docs/developer-guide/design-system.md` and `docs/user-guide/appearance.md`, and closed M1 Epic `#16` (PR `#50`, closes `#28`, `#29`).
 
+### Changed
+
+- Renamed the stable branch from `main` to `staging` (preserving branch protection and required status checks `Quality Gates` and `Docs Build`) and updated CI triggers and documentation accordingly.
+
 ## Release Workflow
 
 1. All post-bootstrap changes enter `development` through pull requests using **rebase and merge only**.
 2. Because `development` is the default branch during active development, `Closes #N` keywords in PRs targeting `development` close linked issues automatically on merge.
-3. Promote releases from `development` to `main` via a release pull request after verifying all checks and updating this changelog from `[Unreleased]` to a versioned section (`## [x.y.z] - YYYY-MM-DD`).
-4. If the repository default branch changes to `main` in the future, reassess the issue-closing workflow for PRs targeting `development`.
+3. Promote releases from `development` to `staging` via a release pull request after verifying all checks and updating this changelog from `[Unreleased]` to a versioned section (`## [x.y.z] - YYYY-MM-DD`).
+4. If the repository default branch changes to `staging` in the future, reassess the issue-closing workflow for PRs targeting `development`.

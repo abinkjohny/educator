@@ -51,16 +51,16 @@ See [docs/developer-guide/architecture.md](docs/developer-guide/architecture.md)
 
 | Branch | Purpose |
 |---|---|
-| `main` | Stable, releasable code |
+| `staging` | Stable, releasable code |
 | `development` | Default branch and active integration target |
 | `feature/*` | New features |
 | `fix/*` | Bug fixes |
 | `docs/*` | Documentation changes |
 | `chore/*` | Governance, tooling, and maintenance |
 
-- Never push feature commits directly to `development` or `main`.
+- Never push feature commits directly to `development` or `staging`.
 - Target all feature, fix, docs, and chore pull requests to `development`.
-- Releases promote from `development` to `main` via release pull requests.
+- Releases promote from `development` to `staging` via release pull requests.
 
 ## Commit Standards
 
