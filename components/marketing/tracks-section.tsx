@@ -23,7 +23,7 @@ const TRACKS = [
     href: "/daa",
     title: "Design & Analysis of Algorithms",
     milestone: "M5",
-    status: "planned",
+    status: "ready",
     icon: TrendingUp,
     summary:
       "Asymptotic bounds (Big O, Omega, Theta), human-scale growth comparisons, Greedy, Dynamic Programming, Backtracking, and an interactive Master Theorem solver.",
