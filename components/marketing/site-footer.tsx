@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { EducatorMark } from "@/components/brand/educator-mark";
 import {
   DOCS_SOURCE_URL,
   GITHUB_CONTRIBUTING_URL,
@@ -11,14 +10,11 @@ import {
 export function SiteFooter() {
   return (
     <footer className="bg-background">
-      <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-10 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-        <div className="space-y-2">
-          <EducatorMark size={26} />
-          <p className="text-xs text-muted">
-            Copyright 2026 BrightMinds Academy · Licensed under Apache License
-            2.0.
-          </p>
-        </div>
+      <div className="flex w-full flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-10 xl:px-12">
+        <p className="text-xs text-muted">
+          Copyright 2026 BrightMinds Academy · Licensed under Apache License
+          2.0.
+        </p>
 
         <nav
           aria-label="Footer navigation"
