@@ -9,10 +9,24 @@
 </p>
 
 <p align="center">
-  <strong>Latest:</strong> <a href="https://github.com/abinkjohny/educator/releases/tag/v1.1.0">v1.1.0 (pre-release)</a> ·
-  <strong>Stable:</strong> <a href="https://github.com/abinkjohny/educator/releases/tag/v1.0.0">v1.0.0</a> ·
-  <strong>License:</strong> <a href="LICENSE">Apache-2.0</a>
+  <a href="https://github.com/abinkjohny/educator/releases/tag/v1.1.0"><img src="https://img.shields.io/badge/release-v1.1.0%20(pre--release)-0f62fe?style=flat-square" alt="Latest pre-release v1.1.0" /></a>
+  <a href="https://github.com/abinkjohny/educator/releases/tag/v1.0.0"><img src="https://img.shields.io/badge/stable-v1.0.0-0d9488?style=flat-square" alt="Stable release v1.0.0" /></a>
+  <a href="#purpose"><img src="https://img.shields.io/badge/mode-Everyday%20%2B%20Exam-4b5563?style=flat-square" alt="Dual mode: Everyday and Exam" /></a>
+  <a href="#usage"><img src="https://img.shields.io/badge/guest--first-no%20sign--in-111827?style=flat-square" alt="Guest-first, no sign-in required" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-0f62fe?style=flat-square" alt="Apache-2.0 License" /></a>
 </p>
+
+<p align="center">
+  <a href="#technology-stack"><img src="https://img.shields.io/badge/Next.js-16.5.3-000000?logo=next.js&amp;logoColor=white&amp;style=flat-square" alt="Next.js 16.5.3" /></a>
+  <a href="#technology-stack"><img src="https://img.shields.io/badge/React-19.3.1-20232a?logo=react&amp;logoColor=61dafb&amp;style=flat-square" alt="React 19.3.1" /></a>
+  <a href="#technology-stack"><img src="https://img.shields.io/badge/TypeScript-5-3178c6?logo=typescript&amp;logoColor=white&amp;style=flat-square" alt="TypeScript 5" /></a>
+  <a href="#technology-stack"><img src="https://img.shields.io/badge/Tailwind%20CSS-4.3.3-06b6d4?logo=tailwindcss&amp;logoColor=white&amp;style=flat-square" alt="Tailwind CSS 4.3.3" /></a>
+  <a href="#technology-stack"><img src="https://img.shields.io/badge/Bun-1.3.14-111827?logo=bun&amp;logoColor=white&amp;style=flat-square" alt="Bun 1.3.14" /></a>
+  <a href="#technology-stack"><img src="https://img.shields.io/badge/Vitest-5.1.2-6e9f18?logo=vitest&amp;logoColor=white&amp;style=flat-square" alt="Vitest 5.1.2" /></a>
+  <a href="docs/index.md"><img src="https://img.shields.io/badge/docs-Zensical-0d9488?style=flat-square" alt="Documentation built with Zensical" /></a>
+</p>
+
+<br />
 
 ---
 
