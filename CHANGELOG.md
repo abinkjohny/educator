@@ -1,0 +1,42 @@
+# Changelog
+
+All notable changes to **educator** will be documented in this file.
+
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and releases will adhere to [Semantic Versioning](https://semver.org/spec/v2.0.0.html) once the first tagged release is published.
+
+## [Unreleased]
+
+## [1.0.0] - 2026-12-28
+
+First versioned release delivering repository governance (M0), design system and theme architecture (M1), and the public homepage and 11-route learning application shell (M2). Interactive laboratories and exam-prep modules follow in subsequent releases (M3–M12).
+
+### Added
+
+- Preserved initial Next.js `16.5.3`, React `19.3.1`, TypeScript `5`, Tailwind CSS `4.3.3`, and Bun `1.3.14` scaffold (`5494f98`).
+- Ignored local reference prototype in `.gitignore`, moved `educator_icon.svg` and `educator_logo.svg` to `public/brand/`, and recorded `lucide-react` and `zustand` dependencies (PR `#41`, closes `#2`).
+- Added route-aware `typecheck` script (`next typegen && tsc --noEmit`), verbatim Apache License 2.0 (`LICENSE`), `NOTICE` (`Copyright 2026 BrightMinds Academy`), and `"license": "Apache-2.0"` metadata in `package.json` (PR `#42`, closes `#3`, `#4`).
+- Replaced template `README.md` with Educator overview, added structured `.github/ISSUE_TEMPLATE/` forms and `.github/PULL_REQUEST_TEMPLATE.md`, and configured repository topics (PR `#43`, closes `#5`, `#7`, `#9`).
+- Added `.github/workflows/ci.yml` quality gates workflow (`Quality Gates`: frozen install, typecheck, lint, build, `bun audit --audit-level=high`) (PR `#44`, closes `#10`).
+- Added Zensical documentation foundation (`zensical.toml`, initial User Guide and Developer Guide in `docs/`) and strict CI `Docs Build` job (PR `#45`, closes `#11`).
+- Added `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, `SUPPORT.md`, and `CHANGELOG.md` (PR `#46`, closes `#12`–`#15`).
+- Enabled GitHub required status checks (`Quality Gates`, `Docs Build`) on `development` and `main`, Private Vulnerability Reporting, Dependabot vulnerability alerts/security updates, and automatic branch deletion on merge; closed M0 Epic `#1` (`#6`, `#8`).
+- Established centralised design token architecture (`styles/tokens.css`, `styles/themes/light.css`, `styles/themes/dark.css`, `styles/themes/visualization.css`), Tailwind CSS 4 `@theme inline` mapping, `@custom-variant dark`, and ESLint ignores for `site/**` and `.cache/**` (PR `#47`, closes `#17`–`#20`, `#25`, `#26`).
+- Implemented dependency-free zero-flash root `ThemeProvider`, `lib/theme.ts` (`THEME_PREHYDRATION_SCRIPT`, `matchMedia` live OS sync, `localStorage` persistence with fallback, cross-tab sync), `ThemeSwitcher`, and `ThemeToggle` (PR `#48`, closes `#21`–`#24`).
+- Added `EducatorMark`, `lib/cn.ts`, foundational semantic UI primitives (`Button`, `Input`, `Select`, `Card`, `Badge`, `Tabs`, `Table`, `Progress`, `CodeBlock`, native `Dialog`), and M1 foundation verification view in `app/page.tsx` (PR `#51`, reopening `#49`, closes `#27`).
+- Added Vitest + React Testing Library + `jsdom` test suite (`16` tests covering token parity, WCAG AA contrast, zero hard-coded hex colours, theme provider, and UI primitives), wired `bun run test` into CI `Quality Gates`, added `docs/developer-guide/design-system.md` and `docs/user-guide/appearance.md`, and closed M1 Epic `#16` (PR `#50`, closes `#28`, `#29`).
+- Added global Everyday / Exam learning-mode provider and switcher (`#54`), shared navigation configuration (`#55`), and pure Binary Search preview trace generator (`lib/preview/binary-search.ts`) (PR `#64`).
+- Built responsive public landing page under `app/(marketing)/` with sticky header, interactive Binary Search preview, track overview, mode comparison, lab showcase, Pen & Paper / Exam Prep / OSS sections, and footer (PR `#65`, closes `#56`–`#59`).
+- Built responsive `AppShell` and scaffolded all 11 learning workspace routes under `app/(app)/` including live `/settings` (PR `#66`, closes `#60`, `#61`).
+- Added M2 Vitest + RTL tests (`tests/learning/`, `tests/marketing/`, `tests/shell/`) and updated Zensical docs (`docs/user-guide/navigation.md`, `docs/developer-guide/architecture.md`, `docs/index.md`), `README.md`, and `CHANGELOG.md` (`#62`, `#63`).
+
+### Changed
+
+- Renamed the stable branch from `main` to `staging` (preserving branch protection and required status checks `Quality Gates` and `Docs Build`) and updated CI triggers and documentation accordingly.
+- Enabled merge commits for release promotions (`development` → `staging`) while keeping rebase-only linear history enforced on `development`.
+
+## Release Workflow
+
+1. All post-bootstrap changes enter `development` through pull requests using **rebase and merge only** (`required_linear_history` enabled on `development`).
+2. Because `development` is the default branch during active development, `Closes #N` keywords in PRs targeting `development` close linked issues automatically on merge.
+3. Promote releases from `development` to `staging` via a release pull request using a **merge commit** (preserving `development` commit history) after verifying all checks and updating this changelog from `[Unreleased]` to a versioned section (`## [x.y.z] - YYYY-MM-DD`).
+4. If the repository default branch changes to `staging` in the future, reassess the issue-closing workflow for PRs targeting `development`.

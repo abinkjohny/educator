@@ -1,0 +1,153 @@
+/*
+ * Educator — Algorithm Visualization Semantic State Tokens
+ *
+ * Globally consistent across Sorting, Searching, Path Search, TSP, Local Search,
+ * Minimax/Alpha-Beta, AO* and Planning, and CSP laboratories.
+ *
+ * Non-colour encoding companion contract:
+ *   default  -> solid thin border, no pattern
+ *   current  -> bold solid outline, active scale indicator / label "CUR"
+ *   frontier -> dashed border, label "OPEN"
+ *   visited  -> dot-grid texture tint, label "CLOSED"
+ *   path     -> double-strength border / bold stroke, label "PATH"
+ *   start    -> bold badge "S"
+ *   goal     -> bold badge "G"
+ *   wall     -> diagonal hatch pattern, label "WALL"
+ *   conflict -> cross-hatch pattern + "!" glyph
+ *   success  -> check mark / bold solid border
+ *   failure  -> X mark / dotted border
+ */
+
+:root,
+[data-theme="light"] {
+  --ed-viz-default-bg: #ffffff;
+  --ed-viz-default-fg: #111827;
+  --ed-viz-default-border: #cbd5e1;
+
+  --ed-viz-current-bg: #0f62fe;
+  --ed-viz-current-fg: #ffffff;
+  --ed-viz-current-border: #0b4fd6;
+
+  --ed-viz-frontier-bg: #fef3c7;
+  --ed-viz-frontier-fg: #78350f;
+  --ed-viz-frontier-border: #b45309;
+
+  --ed-viz-visited-bg: #dbeafe;
+  --ed-viz-visited-fg: #1e3a8a;
+  --ed-viz-visited-border: #2563eb;
+
+  --ed-viz-path-bg: #047857;
+  --ed-viz-path-fg: #ffffff;
+  --ed-viz-path-border: #065f46;
+
+  --ed-viz-start-bg: #0f766e;
+  --ed-viz-start-fg: #ffffff;
+  --ed-viz-start-border: #115e59;
+
+  --ed-viz-goal-bg: #7c3aed;
+  --ed-viz-goal-fg: #ffffff;
+  --ed-viz-goal-border: #5b21b6;
+
+  --ed-viz-wall-bg: #1e293b;
+  --ed-viz-wall-fg: #f8fafc;
+  --ed-viz-wall-border: #0f172a;
+
+  --ed-viz-conflict-bg: #fee2e2;
+  --ed-viz-conflict-fg: #7f1d1d;
+  --ed-viz-conflict-border: #b91c1c;
+
+  --ed-viz-success-bg: #d1fae5;
+  --ed-viz-success-fg: #064e3b;
+  --ed-viz-success-border: #047857;
+
+  --ed-viz-failure-bg: #fee2e2;
+  --ed-viz-failure-fg: #7f1d1d;
+  --ed-viz-failure-border: #b91c1c;
+}
+
+[data-theme="dark"] {
+  --ed-viz-default-bg: #111827;
+  --ed-viz-default-fg: #e2e8f0;
+  --ed-viz-default-border: #334155;
+
+  --ed-viz-current-bg: #3b82f6;
+  --ed-viz-current-fg: #0b1120;
+  --ed-viz-current-border: #93c5fd;
+
+  --ed-viz-frontier-bg: #451a03;
+  --ed-viz-frontier-fg: #fde68a;
+  --ed-viz-frontier-border: #fbbf24;
+
+  --ed-viz-visited-bg: #172554;
+  --ed-viz-visited-fg: #bfdbfe;
+  --ed-viz-visited-border: #60a5fa;
+
+  --ed-viz-path-bg: #10b981;
+  --ed-viz-path-fg: #022c22;
+  --ed-viz-path-border: #6ee7b7;
+
+  --ed-viz-start-bg: #2dd4bf;
+  --ed-viz-start-fg: #042f2e;
+  --ed-viz-start-border: #99f6e4;
+
+  --ed-viz-goal-bg: #a78bfa;
+  --ed-viz-goal-fg: #1e1b4b;
+  --ed-viz-goal-border: #ddd6fe;
+
+  --ed-viz-wall-bg: #475569;
+  --ed-viz-wall-fg: #f8fafc;
+  --ed-viz-wall-border: #94a3b8;
+
+  --ed-viz-conflict-bg: #450a0a;
+  --ed-viz-conflict-fg: #fecaca;
+  --ed-viz-conflict-border: #f87171;
+
+  --ed-viz-success-bg: #064e3b;
+  --ed-viz-success-fg: #a7f3d0;
+  --ed-viz-success-border: #34d399;
+
+  --ed-viz-failure-bg: #450a0a;
+  --ed-viz-failure-fg: #fecaca;
+  --ed-viz-failure-border: #f87171;
+}
+
+/* Reusable non-colour pattern utilities for algorithm states */
+.ed-viz-pattern-wall {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 4px,
+    color-mix(in srgb, var(--ed-viz-wall-fg) 22%, transparent) 4px,
+    color-mix(in srgb, var(--ed-viz-wall-fg) 22%, transparent) 6px
+  );
+}
+
+.ed-viz-pattern-frontier {
+  border-style: dashed;
+}
+
+.ed-viz-pattern-visited {
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--ed-viz-visited-border) 30%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 8px 8px;
+}
+
+.ed-viz-pattern-conflict {
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 5px,
+      color-mix(in srgb, var(--ed-viz-conflict-border) 24%, transparent) 5px,
+      color-mix(in srgb, var(--ed-viz-conflict-border) 24%, transparent) 6px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 5px,
+      color-mix(in srgb, var(--ed-viz-conflict-border) 24%, transparent) 5px,
+      color-mix(in srgb, var(--ed-viz-conflict-border) 24%, transparent) 6px
+    );
+}

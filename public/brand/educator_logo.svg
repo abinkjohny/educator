@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 96" width="390" height="96" role="img" aria-label="educator logo">
+  <defs>
+    <clipPath id="badge-lock">
+      <rect x="8" y="8" width="80" height="80" rx="18" />
+    </clipPath>
+  </defs>
+  <g clip-path="url(#badge-lock)">
+    <rect x="8" y="8" width="80" height="80" fill="#0F62FE" />
+    <polygon points="8,88 88,8 88,88" fill="#0D9488" />
+    <polyline
+      points="25.5,25.5 39.25,38 25.5,50.5"
+      fill="none"
+      stroke="#FFFFFF"
+      stroke-width="6.25"
+      stroke-linecap="square"
+      stroke-linejoin="miter"
+    />
+    <polyline
+      points="31.75,69.25 51.75,61.75 68,40.5"
+      fill="none"
+      stroke="#FFFFFF"
+      stroke-width="4"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <circle cx="31.75" cy="69.25" r="6.25" fill="#FFFFFF" />
+    <circle cx="51.75" cy="61.75" r="6.25" fill="#FFFFFF" />
+    <circle cx="68" cy="40.5" r="6.9" fill="#FFFFFF" />
+  </g>
+  <text
+    x="108"
+    y="63"
+    fill="#111827"
+    font-family="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+    font-size="48"
+    font-weight="700"
+    letter-spacing="-1.6"
+  >educator</text>
+</svg>

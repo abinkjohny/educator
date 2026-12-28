@@ -1,36 +1,133 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+<p align="center">
+  <img src="public/brand/educator_icon.svg" alt="educator icon" width="72" height="72" />
+</p>
 
-## Getting Started
+<h1 align="center">educator</h1>
 
-First, run the development server:
+<p align="center">
+  Open-source interactive Computer Science learning and examination preparation platform.
+</p>
+
+<p align="center">
+  <strong>Version:</strong> <a href="https://github.com/abinkjohny/educator/releases/tag/v1.0.0">v1.0.0</a> ·
+  <strong>License:</strong> <a href="LICENSE">Apache-2.0</a>
+</p>
+
+---
+
+## Purpose
+
+**educator** bridges two levels of Computer Science understanding for students with no prior programming background through university examinations and technical interviews:
+
+1. **Everyday** — plain English, familiar analogies, visual explanations, and intuitive examples.
+2. **Exam / Interview** — formal definitions, pseudocode, algorithms, mathematical reasoning, complexity, correctness, and technical applications.
+
+Rather than a static collection of notes, educator is being built incrementally as an integrated learning environment with interactive laboratories, guided practice, revision facilities, and guest-first progress tracking.
+
+## Project Status
+
+educator has completed **M0 — Repository Governance & Foundation**, **M1 — Design System & Theme Management**, and **M2 — Homepage & Application Shell**. The reusable learning and algorithm execution engine is next in **M3**.
+
+| Milestone | Scope | Status |
+|---|---|---|
+| M0 | Repository governance, licensing, templates, CI, Zensical docs foundation | Completed ([`#1`](https://github.com/abinkjohny/educator/issues/1)) |
+| M1 | Design system, semantic tokens, Light / Dark / System theme architecture | Completed ([`#16`](https://github.com/abinkjohny/educator/issues/16)) |
+| M2 | Public homepage and responsive application shell | Completed ([`#30`](https://github.com/abinkjohny/educator/issues/30)) |
+| M3 | Reusable learning and algorithm execution engine | Next ([`#31`](https://github.com/abinkjohny/educator/issues/31)) |
+| M4 | DSA Learning Lab (sorting and binary search) | Planned ([`#32`](https://github.com/abinkjohny/educator/issues/32)) |
+| M5 | DAA Learning Lab (asymptotics, paradigms, Master Theorem) | Planned ([`#33`](https://github.com/abinkjohny/educator/issues/33)) |
+| M6 | SMPS Path Search Lab (9 search algorithms) | Planned ([`#34`](https://github.com/abinkjohny/educator/issues/34)) |
+| M7 | SMPS Optimization Lab (TSP and local/stochastic search) | Planned ([`#35`](https://github.com/abinkjohny/educator/issues/35)) |
+| M8 | Advanced SMPS Lab (Minimax, Alpha-Beta, AO*, Planning, CSP) | Planned ([`#36`](https://github.com/abinkjohny/educator/issues/36)) |
+| M9 | Safe Virtual Linux Terminal simulator | Planned ([`#37`](https://github.com/abinkjohny/educator/issues/37)) |
+| M10 | Exam & Interview Prep (Pen & Paper, quizzes, flashcards, matrix, glossary) | Planned ([`#38`](https://github.com/abinkjohny/educator/issues/38)) |
+| M11 | Guest-first local persistence (and deferred optional WorkOS boundary) | Planned ([`#39`](https://github.com/abinkjohny/educator/issues/39)) |
+| M12 | Documentation, QA audit, and public release readiness | Planned ([`#40`](https://github.com/abinkjohny/educator/issues/40)) |
+
+## Screenshots
+
+No product screenshots yet. Screenshots will be added once the design system (M1) and homepage/application shell (M2) are implemented.
+
+## Technology Stack
+
+### Currently installed
+
+| Area | Technology |
+|---|---|
+| Framework | Next.js `16.5.3` (App Router, Turbopack, Cache Components) |
+| UI | React `19.3.1` |
+| Language | TypeScript `^5` (`strict: true`) |
+| Styling | Tailwind CSS `4.3.3` (`@tailwindcss/turbopack`) |
+| Icons | Lucide React `^1.96.0` |
+| State | Zustand `^5.1.1` (used selectively alongside React state) |
+| Package Manager | Bun `1.3.14` |
+| Linting | ESLint `^10` (`eslint-config-next@16.5.3`) |
+
+### Planned in upcoming milestones
+
+- **Documentation:** Zensical (`zensical.toml`, `docs/`, strict CI docs build)
+- **Testing:** Vitest `5.1.2`, React Testing Library `16.3.3`, `jsdom` `31.3.0` (Playwright E2E planned in M2+)
+- **Math & Visualization:** KaTeX, SVG, Canvas, D3 selectively (planned in M3+)
+- **Authentication:** WorkOS AuthKit (explicitly deferred; guest access remains mandatory)
+
+## Installation
+
+Prerequisites: [Bun](https://bun.sh/) `1.3.14` (or compatible) and Git.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/abinkjohny/educator.git
+cd educator
+bun install --frozen-lockfile
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Development
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+# Start the local development server
+bun run dev
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+# Generate Next.js route types and run strict TypeScript checking
+bun run typecheck
 
-## Learn More
+# Run ESLint
+bun run lint
 
-To learn more about Next.js, take a look at the following resources:
+# Run unit and component tests
+bun run test
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+# Build for production
+bun run build
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+# Build Zensical documentation (strict)
+uvx zensical==0.1.8 build --clean --strict
 
-## Deploy on Vercel
+# Serve the production build locally
+bun run start
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Open [http://localhost:3000](http://localhost:3000) to view the running application.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Usage
+
+Visit `/` for the public Educator landing page featuring the interactive Binary Search preview, or click **Open Lab** (`/dashboard`) to browse the 11-route learning application shell and configure appearance and explanation-depth preferences at `/settings`. Interactive algorithm laboratories will ship incrementally from M3–M9.
+
+## Documentation
+
+The official documentation platform uses **Zensical** (User Guide + Developer Guide in `docs/`, configured in `zensical.toml`). GitHub Wiki is intentionally disabled.
+
+## Contributing
+
+educator uses an **issue-first, PR-based** workflow:
+
+- **Default branch:** `development` (active integration)
+- **Stable branch:** `staging` (release PRs from `development` → `staging`)
+- **Merge strategy:** Rebase and merge into `development` (linear history enforced); merge commit when promoting `development` → `staging`
+- **Commit style:** Conventional Commits (`<type>(<scope>): <description>`) with `Refs #N` / `Closes #N`
+
+Track open work in [GitHub Issues](https://github.com/abinkjohny/educator/issues) and [Milestones](https://github.com/abinkjohny/educator/milestones). See [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), [SUPPORT.md](SUPPORT.md), [SECURITY.md](SECURITY.md), and [CHANGELOG.md](CHANGELOG.md).
+
+## License
+
+Copyright 2026 BrightMinds Academy.
+
+Licensed under the **Apache License, Version 2.0**. See [LICENSE](LICENSE) and [NOTICE](NOTICE) for details.

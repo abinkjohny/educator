@@ -39,3 +39,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local reference files
+/algoshell_full_prototype.html
+
+# zensical documentation build output
+/site/
+/.cache/
