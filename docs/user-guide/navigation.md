@@ -1,0 +1,32 @@
+# Navigation & Workspace
+
+educator is split into two seamless areas sharing the same appearance mode (`Light` / `Dark` / `System`) and explanation depth (`Everyday` / `Exam / Interview`) preferences:
+
+## Public Homepage (`/`)
+
+- Sticky responsive header with brand mark, section links, Docs/GitHub links, theme switcher, and **Open Lab** CTA.
+- Live **Binary Search Preview** driven by real trace execution — click **Next Step** / **Prev** / **Reset**, pick a target (including missing value `31`), and switch between **Everyday** and **Exam** narration.
+- Overview sections covering tracks, dual-level learning, laboratory state conventions, Pen & Paper / Exam Prep, and Apache-2.0 open-source contribution links.
+
+## Learning Application Shell
+
+All 11 workspace routes share a collapsible desktop sidebar, responsive tablet/mobile drawer, skip-to-content link, and consistent top-bar controls:
+
+| Route | Purpose | Milestone |
+|---|---|---|
+| `/dashboard` | Hub linking every track, prep tool, and settings | M2 (Ready) |
+| `/dsa` | Sorting algorithms & Binary Search | M4 (Planned) |
+| `/daa` | Complexity, Greedy, DP, Backtracking & Master Theorem | M5 (Planned) |
+| `/smps` | Path search (9 algos), TSP, local search, Minimax, AO*, planning & CSP | M6–M8 (Planned) |
+| `/shell` | Safe virtual Linux terminal simulator | M9 (Planned) |
+| `/pen-and-paper` | Hand-solved trace tables & reveal-next-step practice | M10 (Planned) |
+| `/practice` | Quizzes, revision matrix & Python templates | M10 (Planned) |
+| `/flashcards` | Active-recall flashcards | M10 (Planned) |
+| `/glossary` | Paired formal & beginner CS definitions | M10 (Planned) |
+| `/progress` | Guest-first local persistence overview | M11 (Planned) |
+| `/settings` | Live Appearance Mode, Explanation Depth & Design System preview | M2 (Ready) |
+
+## Keyboard Shortcuts & Controls
+
+- **Appearance Mode** (`Light` / `Dark` / `System`) and **Explanation Depth** (`Everyday` / `Exam / Interview`) radio groups support **Arrow**, **Home**, and **End** keys.
+- Mobile drawers and menus close cleanly with **Escape**.

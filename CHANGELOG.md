@@ -20,6 +20,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Implemented dependency-free zero-flash root `ThemeProvider`, `lib/theme.ts` (`THEME_PREHYDRATION_SCRIPT`, `matchMedia` live OS sync, `localStorage` persistence with fallback, cross-tab sync), `ThemeSwitcher`, and `ThemeToggle` (PR `#48`, closes `#21`–`#24`).
 - Added `EducatorMark`, `lib/cn.ts`, foundational semantic UI primitives (`Button`, `Input`, `Select`, `Card`, `Badge`, `Tabs`, `Table`, `Progress`, `CodeBlock`, native `Dialog`), and M1 foundation verification view in `app/page.tsx` (PR `#51`, reopening `#49`, closes `#27`).
 - Added Vitest + React Testing Library + `jsdom` test suite (`16` tests covering token parity, WCAG AA contrast, zero hard-coded hex colours, theme provider, and UI primitives), wired `bun run test` into CI `Quality Gates`, added `docs/developer-guide/design-system.md` and `docs/user-guide/appearance.md`, and closed M1 Epic `#16` (PR `#50`, closes `#28`, `#29`).
+- Added global Everyday / Exam learning-mode provider and switcher (`#54`), shared navigation configuration (`#55`), and pure Binary Search preview trace generator (`lib/preview/binary-search.ts`) (PR `#64`).
+- Built responsive public landing page under `app/(marketing)/` with sticky header, interactive Binary Search preview, track overview, mode comparison, lab showcase, Pen & Paper / Exam Prep / OSS sections, and footer (PR `#65`, closes `#56`–`#59`).
+- Built responsive `AppShell` and scaffolded all 11 learning workspace routes under `app/(app)/` including live `/settings` (PR `#66`, closes `#60`, `#61`).
+- Added M2 Vitest + RTL tests (`tests/learning/`, `tests/marketing/`, `tests/shell/`) and updated Zensical docs (`docs/user-guide/navigation.md`, `docs/developer-guide/architecture.md`, `docs/index.md`), `README.md`, and `CHANGELOG.md` (`#62`, `#63`).
 
 ### Changed
 
