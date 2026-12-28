@@ -1,0 +1,44 @@
+name: Documentation
+description: Add or update Zensical User Guide, Developer Guide, or root governance documentation.
+title: "docs(<scope>): <concise summary>"
+labels: ["documentation"]
+body:
+  - type: dropdown
+    id: audience
+    attributes:
+      label: Target audience / section
+      options:
+        - User Guide (students and learners)
+        - Developer Guide (contributors and maintainers)
+        - Root governance / repository docs
+    validations:
+      required: true
+  - type: textarea
+    id: objective
+    attributes:
+      label: Objective
+      description: What should be documented or corrected?
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope & Out of scope
+      value: |
+        ### Scope
+        -
+
+        ### Out of scope
+        -
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance_criteria
+    attributes:
+      label: Acceptance criteria
+      value: |
+        - [ ] Accurate for current repository state (no fabricated links or unbuilt claims)
+        - [ ] Internal links verified
+        - [ ] Zensical docs build passes
+    validations:
+      required: true

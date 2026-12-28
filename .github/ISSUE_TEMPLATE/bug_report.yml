@@ -1,0 +1,54 @@
+name: Bug Report
+description: Report incorrect behaviour, regressions, accessibility defects, or algorithm errors.
+title: "bug(<area>): <concise summary>"
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: Briefly describe what went wrong.
+    validations:
+      required: true
+  - type: textarea
+    id: expected_actual
+    attributes:
+      label: Expected vs Actual behaviour
+      description: State what should happen and what actually happened.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Go to ...
+        2. Run / click ...
+        3. Observe ...
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      value: |
+        - Branch / Commit:
+        - OS / Browser:
+        - Appearance mode (Light / Dark / System):
+        - Learning mode (Everyday / Exam & Interview):
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Screenshots, trace output, or logs
+      description: Attach relevant error logs, failing inputs, or screenshots.
+  - type: textarea
+    id: acceptance_criteria
+    attributes:
+      label: Acceptance criteria
+      value: |
+        - [ ] Root cause fixed
+        - [ ] Regression test added
+    validations:
+      required: true
