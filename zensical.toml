@@ -1,0 +1,57 @@
+[project]
+site_name = "educator"
+site_description = "Open-source interactive Computer Science learning and examination preparation platform."
+site_author = "BrightMinds Academy"
+repo_url = "https://github.com/abinkjohny/educator"
+repo_name = "abinkjohny/educator"
+copyright = "Copyright &copy; 2026 BrightMinds Academy"
+
+docs_dir = "docs"
+site_dir = "site"
+
+nav = [
+  { "Home" = "index.md" },
+  {
+    "User Guide" = [
+      { "Overview" = "user-guide/index.md" },
+      { "Getting Started" = "user-guide/getting-started.md" }
+    ]
+  },
+  {
+    "Developer Guide" = [
+      { "Overview" = "developer-guide/index.md" },
+      { "Development Setup" = "developer-guide/development-setup.md" },
+      { "Architecture" = "developer-guide/architecture.md" }
+    ]
+  }
+]
+
+[project.theme]
+variant = "modern"
+features = [
+  "navigation.footer",
+  "navigation.indexes",
+  "content.code.copy",
+  "search.highlight"
+]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme)"
+toggle.icon = "lucide/sun-moon"
+toggle.name = "Switch to light mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+primary = "blue"
+accent = "teal"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+primary = "blue"
+accent = "teal"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to system preference"
