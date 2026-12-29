@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Fixed
+
+- Play now runs algorithm traces to the final step in labs and the homepage preview. Manual navigation still stops playback (#246).
+
 ## [1.8.0] - 2026-12-29
 
 Delivering **M10 Exam & Interview Preparation** (`/pen-and-paper`, `/practice`, `/flashcards`, `/glossary`) — engine-aligned Pen & Paper worked examples, a unified Practice Quiz bank with explanations on every right and wrong option, a live 33-algorithm Revision Matrix with read-only Python templates, active-recall Flashcards with missed-card queueing, and a paired Everyday/Exam CS Glossary (stack `#240`, PRs `#236`–`#239`, closes `#38`, `#206`–`#217`).

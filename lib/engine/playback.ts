@@ -20,6 +20,7 @@ export interface PlaybackState {
 export type PlaybackAction =
   | { readonly type: "PLAY" }
   | { readonly type: "PAUSE" }
+  | { readonly type: "TICK" }
   | { readonly type: "STEP_FORWARD" }
   | { readonly type: "STEP_BACK" }
   | { readonly type: "SEEK"; readonly index: number }
@@ -67,7 +68,11 @@ export function playbackReducer(
       }
       return { ...state, status: "paused" };
     }
+    case "TICK":
     case "STEP_FORWARD": {
+      if (action.type === "TICK" && state.status !== "playing") {
+        return state;
+      }
       if (state.totalSteps <= 0) {
         return state;
       }
@@ -76,7 +81,7 @@ export function playbackReducer(
       return {
         ...state,
         stepIndex: nextIndex,
-        status: isAtEnd ? "complete" : "paused",
+        status: isAtEnd ? "complete" : action.type === "TICK" ? "playing" : "paused",
       };
     }
     case "STEP_BACK": {
