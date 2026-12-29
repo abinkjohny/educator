@@ -6,6 +6,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+
+- Shared SMPS path-search grid contracts, deterministic N/E/S/W expansion order, 4 admissible heuristics (`manhattan`, `euclidean`, `chebyshev`, `zero`), 6 curated presets (incl. Weighted Terrain Trap and Unreachable Goal), and 9-algorithm registry (`lib/algorithms/smps/path-search/`) (`#126`, `#131`).
+- Nine pure M3-traced search algorithms with Everyday/Exam narration, explicit completeness/optimality assumptions, read-only Python templates, and MCQs: BFS, DFS, DB-DFS, DFID (`#127`), Branch & Bound / Dijkstra (`#128`), Greedy Best-First (`#129`), A* & Weighted A* (`#130`), and IDA* with safety step cap (`#131`).
+- Editable semantic-token `SearchGridVisualizer` (walls, weight-3 mud, start/goal, non-colour markers, optional `f`-scores), live `AlgorithmRacePanel`, unified full-width `PathSearchWorkspace`, and 11 statically prerendered `/smps` routes (`#132`–`#134`).
+- Unit tests verifying optimality, weighted costs (Dijkstra/A*/IDA* 10 vs BFS 16), DB-DFS cutoff, Weighted A* `w`-admissibility, and `validateTraceInvariants` across all 9 algorithms, plus workspace component tests (`tests/smps/`) (`#135`, `#136`).
+- Zensical guides for SMPS Path Search (`docs/user-guide/smps-path-search.md`) and trace contracts (`docs/developer-guide/smps-search-contracts.md`) (`#137`).
+
+### Changed
+
+- Marked `/smps` as `ready` in `lib/navigation.ts` and on the homepage tracks grid (`#134`).
+- Synced `README.md` and `docs/index.md` for M6 (`#138`).
+
 ## [1.3.0] - 2026-12-29
 
 Delivering the **M5 DAA Learning Lab** (`/daa` and `/daa/[topic]`) with KaTeX math rendering (`MathFormula`), Asymptotic Complexity explorer (Big O / Ω / Θ and 8 growth classes), M3-traced Greedy (Activity Selection), Dynamic Programming (0/1 Knapsack), and Backtracking (N-Queens) modules, and the verified Master Theorem solver (`T(n) = aT(n/b) + Θ(n^d log^k n)`) (PRs `#120`–`#123`, closes `#33`, `#104`–`#115`).
