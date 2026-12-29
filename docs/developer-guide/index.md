@@ -12,6 +12,7 @@ This section documents how **educator** is structured, configured, verified, and
 - **[Math Rendering (KaTeX)](math-rendering.md)** — Theme-aware KaTeX rendering, MathML accessibility, and trust boundaries.
 - **[SMPS Search Contracts](smps-search-contracts.md)** — Shared `SearchGrid`, deterministic tie-breaking, safety step caps, and Algorithm Race reuse.
 - **[SMPS Optimization Contracts](smps-optimization-contracts.md)** — Seeded `createSeededRng` determinism, TSP `orderCrossoverOX` invariant, exact oracle cap, and 1D/2D landscape traps.
+- **[Advanced SMPS Contracts](smps-advanced-contracts.md)** — Alpha-Beta equivalence, AO\* exact-cost oracle, STRIPS precondition verification, and CSP coloring checks.
 
 Upcoming Developer Guide topics will land alongside their milestones:
 - **M9:** Virtual Linux terminal parser and security boundary
