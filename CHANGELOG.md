@@ -6,6 +6,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+
+- Sandboxed browser-only Virtual Filesystem (`lib/shell/vfs.ts`), restricted tokenizer/parser rejecting shell injection/chaining/expansion/control chars (`lib/shell/parser.ts`), and explicit allowlisted execution engine supporting `pwd`, `ls`, `ls -la`, `cd`, `tree`, `cat`, `mkdir`, `touch`, `echo`, literal ReDoS-safe `grep`/`grep -n`, `wc -l`, `clear`, `help`, `|`, `>`, and `>>` (`#187`–`#189`).
+- Six progressive guided missions (`lib/shell/missions.ts`), click-to-build composer block catalog (`lib/shell/composer.ts`), and unit/security/injection tests (`tests/shell/shell-engine.test.ts`) (`#190`–`#192`).
+- Semantic-token `VfsTreeViewer` (with safe plain-text editor), `CommandComposer`, `TerminalPanel` (with `ArrowUp`/`ArrowDown` history & Everyday/Exam feedback), `MissionPanel`, full-width `ShellWorkspace`, and `/shell` route activation (`#193`–`#195`).
+- RTL workspace component tests (`tests/shell/shell-workspace.test.tsx`), Zensical User Guide (`docs/user-guide/linux-terminal.md`), and Developer Security Boundary doc (`docs/developer-guide/shell-security.md`) (`#196`–`#198`).
+
+### Changed
+
+- Marked `/shell` as `ready` in `lib/navigation.ts` and on the homepage tracks grid (`#195`).
+
 ## [1.6.0] - 2026-12-29
 
 Delivering the **M8 Advanced SMPS Lab** (`/smps/advanced`) covering Adversarial Search (**Minimax**, **Alpha-Beta Pruning**), Decomposition & Planning (**AO\***, **Goal Stack Planning / Blocks World**), and Map Coloring CSP (**Backtracking**, **Forward Checking**, **MRV**) (stack `#184`, PRs `#180`–`#183`, closes `#36`, `#167`–`#179`).

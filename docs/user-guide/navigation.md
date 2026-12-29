@@ -18,7 +18,7 @@ All 11 workspace routes share a collapsible desktop sidebar, responsive tablet/m
 | `/dsa` | Sorting algorithms & Binary Search (`/dsa/[algorithm]`) | M4 (Ready) |
 | `/daa` | Complexity, Greedy, DP, Backtracking & Master Theorem (`/daa/[topic]`) | M5 (Ready) |
 | `/smps` | Path search (9 algos, M6), TSP & Local Search (`/smps/optimization/**`, M7), and Minimax, Alpha-Beta, AO*, Blocks World & CSP (`/smps/advanced/**`, M8) | M6–M8 (Ready) |
-| `/shell` | Safe virtual Linux terminal simulator | M9 (Planned) |
+| `/shell` | Safe virtual Linux terminal simulator (composer, tree viewer, 6 guided missions) | M9 (Ready) |
 | `/pen-and-paper` | Hand-solved trace tables & reveal-next-step practice | M10 (Planned) |
 | `/practice` | Quizzes, revision matrix & Python templates | M10 (Planned) |
 | `/flashcards` | Active-recall flashcards | M10 (Planned) |
