@@ -18,14 +18,17 @@ educator/
 ├── components/
 │   ├── brand/             # EducatorMark lockup wrapping preserved icon SVG
 │   ├── engine/            # Playback hook, controls, pseudocode, trace table, legend
+│   ├── labs/daa/          # Complexity SVG, Activity, Knapsack, N-Queens, Master Theorem UI
 │   ├── labs/dsa/          # Sorting bar & Binary Search visualizers, quiz, workspace
 │   ├── learning/          # LearningModeProvider & LearningModeSwitcher
 │   ├── marketing/         # Public homepage sections, SiteHeader & SiteFooter
+│   ├── math/              # Theme-aware KaTeX MathFormula renderer
 │   ├── shell/             # AppShell & TrackPlaceholder
 │   ├── theme/             # ThemeProvider, ThemeSwitcher, ThemeToggle
 │   └── ui/                # Semantic-token UI primitives
 ├── docs/                  # Zensical User Guide & Developer Guide
 ├── lib/
+│   ├── algorithms/daa/    # Complexity, Greedy, DP, Backtracking, Master Theorem
 │   ├── algorithms/dsa/    # Pure DSA sorting & Binary Search modules, presets, parser
 │   ├── engine/            # Pure TS contracts, metadata, trace, validator, RNG, playback
 │   ├── preview/           # Homepage preview delegating to shared Binary Search module
