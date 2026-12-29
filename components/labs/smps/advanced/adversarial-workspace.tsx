@@ -109,7 +109,7 @@ export function AdversarialWorkspace({ slug }: AdversarialWorkspaceProps) {
       id: "overview",
       label: "Everyday vs Exam",
       content: (
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <div className="space-y-2 rounded-lg border border-border bg-surface-muted p-4">
             <Badge variant="primary">Everyday</Badge>
             <p className="text-sm text-foreground">{metadata.everyday.summary}</p>
@@ -255,7 +255,7 @@ export function AdversarialWorkspace({ slug }: AdversarialWorkspaceProps) {
         </CardContent>
       </Card>
 
-      <div className="grid gap-6 xl:grid-cols-12">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
         <div className="space-y-4 xl:col-span-7">
           <Card>
             <CardHeader>

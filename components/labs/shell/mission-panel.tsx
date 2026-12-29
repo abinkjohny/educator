@@ -50,7 +50,7 @@ export function MissionPanel({
           </Badge>
         </div>
       </CardHeader>
-      <CardContent className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+      <CardContent className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
         {SHELL_MISSIONS.map((mission) => {
           const done = evaluateMission(mission, vfs, history);
           const showHint = hintsOpen[mission.id] === true;

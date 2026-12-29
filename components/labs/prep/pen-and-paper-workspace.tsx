@@ -85,7 +85,7 @@ export function PenAndPaperWorkspace() {
         })}
       </nav>
 
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <Card>
           <CardHeader>
             <div className="flex items-center justify-between gap-2">

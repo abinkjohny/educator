@@ -51,7 +51,7 @@ export function BlocksWorldVisualizer({ blocks, state }: BlocksWorldVisualizerPr
   const { towers, holding } = extractTowers(blocks, state.worldState);
 
   return (
-    <div className="grid gap-4 md:grid-cols-12">
+    <div className="grid grid-cols-1 gap-4 md:grid-cols-12">
       {/* Blocks World SVG */}
       <div className="space-y-2 md:col-span-7">
         <div className="overflow-hidden rounded-xl border border-border bg-surface-muted p-2">

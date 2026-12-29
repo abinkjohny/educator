@@ -141,7 +141,7 @@ export function PathSearchWorkspace({ slug }: PathSearchWorkspaceProps) {
       id: "overview",
       label: "Everyday vs Exam",
       content: (
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <div
             className={cn(
               "space-y-2 rounded-lg border p-4",
@@ -238,7 +238,7 @@ export function PathSearchWorkspace({ slug }: PathSearchWorkspaceProps) {
               </TableRow>
             </TableBody>
           </Table>
-          <div className="grid gap-3 md:grid-cols-2 text-xs text-foreground-secondary">
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2 text-xs text-foreground-secondary">
             <div className="rounded-lg border border-border bg-surface-muted p-3 space-y-1">
               <p className="font-semibold text-foreground">Completeness Assumption</p>
               <p>{metadata.completeness?.assumptions}</p>
@@ -354,7 +354,7 @@ export function PathSearchWorkspace({ slug }: PathSearchWorkspaceProps) {
             ))}
           </div>
 
-          <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-4">
             <div className="space-y-1.5">
               <span className="text-xs font-medium text-foreground-secondary">
                 Grid Edit Tool
@@ -457,7 +457,7 @@ export function PathSearchWorkspace({ slug }: PathSearchWorkspaceProps) {
         </CardContent>
       </Card>
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
         <div className="rounded-lg border border-border bg-surface p-3">
           <p className="text-[11px] text-muted">Outcome</p>
           <p className="font-mono text-sm font-semibold text-foreground">
@@ -510,7 +510,7 @@ export function PathSearchWorkspace({ slug }: PathSearchWorkspaceProps) {
         </div>
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
         <div className="space-y-4">
           <SearchGridVisualizer
             grid={grid}
