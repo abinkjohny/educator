@@ -97,7 +97,7 @@ export const APP_NAV_ITEMS: readonly AppNavItem[] = [
     issueNumber: 37,
     group: "labs",
     icon: Terminal,
-    status: "planned",
+    status: "ready",
   },
   {
     href: "/pen-and-paper",
