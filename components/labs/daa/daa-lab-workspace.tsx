@@ -67,7 +67,7 @@ function ParadigmStudyTabs({
       label: "Everyday vs Exam",
       content: (
         <div className="space-y-4">
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <div
               className={cn(
                 "space-y-2 rounded-lg border p-4",
@@ -304,7 +304,7 @@ function GreedyLabPanel() {
         </CardContent>
       </Card>
 
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
         <div className="space-y-4">
           <ActivityTimelineVisualizer state={currentStep.state} />
           <Card>
@@ -413,7 +413,7 @@ function KnapsackLabPanel() {
         </CardContent>
       </Card>
 
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
         <div className="space-y-4">
           <KnapsackTableVisualizer state={currentStep.state} />
           <Card>
@@ -512,7 +512,7 @@ function NQueensLabPanel() {
         </CardContent>
       </Card>
 
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
         <div className="space-y-4">
           <NQueensBoardVisualizer
             state={currentStep.state}

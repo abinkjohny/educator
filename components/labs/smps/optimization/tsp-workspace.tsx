@@ -153,7 +153,7 @@ export function TspWorkspace({ slug }: TspWorkspaceProps) {
       id: "overview",
       label: "Everyday vs Exam",
       content: (
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <div
             className={cn(
               "space-y-2 rounded-lg border p-4",
@@ -329,7 +329,7 @@ export function TspWorkspace({ slug }: TspWorkspaceProps) {
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-          <div className="grid gap-3 md:grid-cols-4">
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-4">
             <label className="space-y-1 text-xs font-medium text-foreground">
               Map Preset
               <Select
@@ -425,7 +425,7 @@ export function TspWorkspace({ slug }: TspWorkspaceProps) {
           </div>
 
           {metadata.slug === "simulated-annealing" ? (
-            <div className="grid gap-3 rounded-lg border border-border bg-surface-muted p-3 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-3 rounded-lg border border-border bg-surface-muted p-3 sm:grid-cols-2">
               <label className="space-y-1 text-xs font-medium text-foreground">
                 Initial Temp T0: <span className="font-mono">{initialTemp}</span>
                 <input
@@ -503,7 +503,7 @@ export function TspWorkspace({ slug }: TspWorkspaceProps) {
         </CardContent>
       </Card>
 
-      <div className="grid gap-6 xl:grid-cols-12">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
         <div className="space-y-4 xl:col-span-7">
           <Card>
             <CardHeader>

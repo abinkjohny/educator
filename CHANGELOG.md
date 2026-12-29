@@ -11,6 +11,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Play now runs algorithm traces to the final step in labs and the homepage preview. Manual navigation still stops playback (#246).
 - **Save file** in the terminal lab saves exactly what the editor shows. It no longer empties an unedited file or restores old text after a terminal write, unsaved edits are kept when switching files, and a failed save is reported (`#247`).
 - Keyboard shortcuts no longer take keys from a focused control: `Space` on **Next** steps once, `Space` on **Mark known** marks the card, and arrow keys on filters and switches stay there. Flashcard shortcuts work as soon as the page opens (`#248`).
+- Pages no longer scroll sideways on phones. Wide grids, tables, and trees scroll inside their own panels, from 320 px up (`#249`).
 
 ## [1.8.0] - 2026-12-29
 

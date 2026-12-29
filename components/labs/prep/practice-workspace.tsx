@@ -238,7 +238,7 @@ export function PracticeWorkspace() {
           <p className="text-xs text-muted">
             Read-only Python reference implementations sourced directly from the lab modules. Educator never executes arbitrary user-submitted Python code.
           </p>
-          <div className="grid gap-4 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             {REVISION_MATRIX.map((row) => (
               <Card key={row.id}>
                 <CardHeader className="pb-2">

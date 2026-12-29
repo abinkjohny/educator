@@ -105,7 +105,7 @@ export function MasterTheoremSolver() {
 
           <form
             onSubmit={handleApply}
-            className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5 lg:items-end"
+            className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5 lg:items-end"
           >
             <label className="space-y-1 text-xs font-medium text-foreground-secondary">
               <span>a (subproblems, ≥ 1)</span>
@@ -158,7 +158,7 @@ export function MasterTheoremSolver() {
               </span>
             </div>
 
-            <div className="grid gap-3 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
               <div className="rounded-lg border border-border bg-surface p-3 text-center">
                 <p className="mb-1 text-[11px] font-semibold uppercase tracking-wide text-muted">
                   Recurrence
@@ -199,7 +199,7 @@ export function MasterTheoremSolver() {
         </CardContent>
       </Card>
 
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <Card>
           <CardHeader>
             <CardTitle>Conditions &amp; Limitations</CardTitle>

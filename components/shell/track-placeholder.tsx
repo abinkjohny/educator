@@ -39,7 +39,7 @@ export function TrackPlaceholder({
         </p>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <Card>
           <CardHeader>
             <CardTitle>Everyday Perspective</CardTitle>
@@ -70,7 +70,7 @@ export function TrackPlaceholder({
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-          <ul className="grid gap-2 text-sm text-foreground-secondary sm:grid-cols-2">
+          <ul className="grid grid-cols-1 gap-2 text-sm text-foreground-secondary sm:grid-cols-2">
             {plannedTopics.map((topic) => (
               <li
                 key={topic}
