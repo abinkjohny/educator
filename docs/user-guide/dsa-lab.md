@@ -16,7 +16,7 @@ The **DSA Learning Lab** (`/dsa`) covers core sorting and searching algorithms w
 
 1. **Edge-case presets:** Try *Classic*, *Nearly Sorted*, *Reverse Sorted*, *Duplicates*, *Negatives*, *Single*, and *Empty* inputs with one click. Presets automatically sort ascending in Binary Search.
 2. **Custom inputs:** Enter up to 16 whole numbers between `-999` and `999` separated by commas or spaces. Binary Search explicitly rejects unsorted arrays and offers a **Sort input ascending** action so you can see why ordering is mandatory.
-3. **Playback & keyboard controls:** Use **Play/Pause**, **Prev**, **Next**, **Reset**, the trace scrubber, and speed selector (`0.5x`–`4x`). Focus the playback region to press `Space`, `←`, `→`, `Home`, and `End`.
+3. **Playback & keyboard controls:** **Play** runs to the final step at the selected speed. **Pause**, **Prev**, **Next**, **Reset**, and dragging the trace scrubber stop playback. Focus the playback region to press `Space`, `←`, `→`, `Home`, and `End`.
 4. **Synchronized pseudocode & trace table:** Every step highlights its matching pseudocode line and row in the execution trace table.
 5. **Visual cues beyond colour:** Bars and cells pair M1 semantic theme colours with text markers (`CUR`, `SWAP`, `OK`, `PIV`, `KEY`, `RNG`, `LO`, `MID`, `HI`) and CSS border/fill patterns. Positive, zero, and negative values render cleanly around a `0` baseline.
 6. **Study tabs:**

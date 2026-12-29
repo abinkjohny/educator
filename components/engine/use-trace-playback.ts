@@ -74,7 +74,7 @@ export function useTracePlayback<TState>(
       ? Math.max(getStepIntervalMs(state.speed), 350)
       : getStepIntervalMs(state.speed);
     const id = window.setInterval(() => {
-      dispatch({ type: "STEP_FORWARD" });
+      dispatch({ type: "TICK" });
     }, intervalMs);
     return () => window.clearInterval(id);
   }, [state.status, state.speed, prefersReducedMotion]);
