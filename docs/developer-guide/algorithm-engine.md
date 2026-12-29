@@ -29,7 +29,7 @@ flowchart LR
 | `trace.ts` | `createTraceBuilder<TInput, TState, TResult>()` — deep-clones and freezes every step snapshot |
 | `testing.ts` | `validateTraceInvariants(trace, pseudocode)` — checks step order, snapshot links, explanations, pseudocode line bounds, highlight keys, and completion flag |
 | `rng.ts` | Deterministic Mulberry32 `createSeededRng(seed)` for stochastic optimization labs (M7) and tests |
-| `playback.ts` | Pure playback reducer (`idle` / `playing` / `paused` / `complete`), clamping, and speed presets |
+| `playback.ts` | Pure playback reducer (`idle` / `playing` / `paused` / `complete`), clamping, and speed presets. The timer sends `TICK`, which keeps playing until the last step; `STEP_FORWARD` is a manual step, so it pauses |
 | `viz-states.ts` | Single mapping from all 11 `VizStateKey` values to labels, non-colour cues, and M1 CSS classes |
 
 ### Reusable UI (`components/engine/` — Semantic Tokens Only)

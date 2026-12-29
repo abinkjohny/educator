@@ -68,6 +68,8 @@ export function playbackReducer(
       }
       return { ...state, status: "paused" };
     }
+    // The timer sends TICK, which keeps playing until the last step.
+    // STEP_FORWARD is a manual step, so it pauses.
     case "TICK":
     case "STEP_FORWARD": {
       if (action.type === "TICK" && state.status !== "playing") {
