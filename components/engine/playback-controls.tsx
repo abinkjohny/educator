@@ -128,14 +128,20 @@ export function PlaybackControls<TState>({
           aria-label="Previous step"
         >
           <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>Prev</span>
+          <span>Previous</span>
         </Button>
 
         <Button
           size="sm"
           onClick={togglePlay}
           disabled={state.totalSteps <= 1}
-          aria-label={isPlaying ? "Pause playback" : "Play playback"}
+          aria-label={
+            isPlaying
+              ? "Pause playback"
+              : state.status === "complete"
+                ? "Replay playback"
+                : "Play playback"
+          }
         >
           {isPlaying ? (
             <Pause className="h-3.5 w-3.5" aria-hidden="true" />

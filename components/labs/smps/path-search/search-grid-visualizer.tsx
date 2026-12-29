@@ -70,108 +70,112 @@ export function SearchGridVisualizer({
 
       <div className="overflow-x-auto pb-1">
         <div
-          role="grid"
+          role="table"
           aria-label={`${grid.rows} by ${grid.cols} search grid`}
           className="inline-grid gap-1"
           style={{
             gridTemplateColumns: `repeat(${grid.cols}, minmax(2.75rem, 3.5rem))`,
           }}
         >
-          {rows.map((r) =>
-            cols.map((c) => {
-              const coord: GridCoord = { row: r, col: c };
-              const key = coordKey(coord);
-              const isStart = sameCoord(coord, grid.start);
-              const isGoal = sameCoord(coord, grid.goal);
-              const isWallCell = !isStart && !isGoal && wallSet.has(key);
-              const isCurrent =
-                state.current !== null && sameCoord(coord, state.current);
-              const isOnPath = pathSet.has(key);
-              const isOpen = openSet.has(key);
-              const isClosed = closedSet.has(key);
-              const cost = cellCost(grid, coord);
-              const score = state.scores[key];
+          {rows.map((r) => (
+            <div key={r} role="row" className="contents">
+              {cols.map((c) => {
+                const coord: GridCoord = { row: r, col: c };
+                const key = coordKey(coord);
+                const isStart = sameCoord(coord, grid.start);
+                const isGoal = sameCoord(coord, grid.goal);
+                const isWallCell = !isStart && !isGoal && wallSet.has(key);
+                const isCurrent =
+                  state.current !== null && sameCoord(coord, state.current);
+                const isOnPath = pathSet.has(key);
+                const isOpen = openSet.has(key);
+                const isClosed = closedSet.has(key);
+                const cost = cellCost(grid, coord);
+                const score = state.scores[key];
 
-              const vizKey = isStart
-                ? "start"
-                : isGoal
-                  ? "goal"
-                  : isWallCell
-                    ? "wall"
-                    : isOnPath
-                      ? "path"
-                      : isCurrent
-                        ? "current"
-                        : isOpen
-                          ? "frontier"
-                          : isClosed
-                            ? "visited"
-                            : "default";
+                const vizKey = isStart
+                  ? "start"
+                  : isGoal
+                    ? "goal"
+                    : isWallCell
+                      ? "wall"
+                      : isOnPath
+                        ? "path"
+                        : isCurrent
+                          ? "current"
+                          : isOpen
+                            ? "frontier"
+                            : isClosed
+                              ? "visited"
+                              : "default";
 
-              const meta = VIZ_STATE_META[vizKey];
-              const marker = isStart
-                ? "S"
-                : isGoal
-                  ? "G"
-                  : isWallCell
-                    ? "WALL"
-                    : isOnPath
-                      ? "PATH"
-                      : isCurrent
-                        ? "CUR"
-                        : isOpen
-                          ? "OPEN"
-                          : isClosed
-                            ? "CLSD"
-                            : cost > 1
-                              ? `w=${cost}`
-                              : "";
+                const meta = VIZ_STATE_META[vizKey];
+                const marker = isStart
+                  ? "S"
+                  : isGoal
+                    ? "G"
+                    : isWallCell
+                      ? "WALL"
+                      : isOnPath
+                        ? "PATH"
+                        : isCurrent
+                          ? "CUR"
+                          : isOpen
+                            ? "OPEN"
+                            : isClosed
+                              ? "CLSD"
+                              : cost > 1
+                                ? `w=${cost}`
+                                : "";
 
-              const ariaState = isStart
-                ? "start"
-                : isGoal
-                  ? "goal"
-                  : isWallCell
-                    ? "wall"
-                    : isOnPath
-                      ? "final path"
-                      : isCurrent
-                        ? "current"
-                        : isOpen
-                          ? "open frontier"
-                          : isClosed
-                            ? "closed visited"
-                            : "open cell";
+                const ariaState = isStart
+                  ? "start"
+                  : isGoal
+                    ? "goal"
+                    : isWallCell
+                      ? "wall"
+                      : isOnPath
+                        ? "final path"
+                        : isCurrent
+                          ? "current"
+                          : isOpen
+                            ? "open frontier"
+                            : isClosed
+                              ? "closed visited"
+                              : "open cell";
 
-              return (
-                <button
-                  key={key}
-                  type="button"
-                  role="gridcell"
-                  onClick={() => onCellClick(coord)}
-                  aria-label={`Row ${r}, column ${c}, ${ariaState}, cost ${cost}`}
-                  className={cn(
-                    "flex aspect-square cursor-pointer flex-col items-center justify-center rounded-md px-0.5 py-1 text-center font-mono transition-colors focus-visible:outline-2 focus-visible:outline-offset-1",
-                    meta.className,
-                    cost > 1 && !isWallCell && !isStart && !isGoal && "border-2 border-dashed",
-                  )}
-                >
-                  <span className="text-[10px] font-bold leading-none">
-                    {marker || `${r},${c}`}
-                  </span>
-                  {showScores && score && !isWallCell ? (
-                    <span className="mt-0.5 tabular-nums text-[8px] leading-none opacity-85">
-                      f:{score.f}
-                    </span>
-                  ) : cost > 1 && !isWallCell && !isStart && !isGoal ? (
-                    <span className="mt-0.5 text-[8px] leading-none opacity-85">
-                      w={cost}
-                    </span>
-                  ) : null}
-                </button>
-              );
-            }),
-          )}
+                const text = marker || `${r},${c}`;
+                const detail =
+                  showScores && score && !isWallCell
+                    ? `f:${score.f}`
+                    : cost > 1 && !isWallCell && !isStart && !isGoal && text !== `w=${cost}`
+                      ? `w=${cost}`
+                      : "";
+
+                return (
+                  <div key={key} role="cell" className="contents">
+                    <button
+                      type="button"
+                      onClick={() => onCellClick(coord)}
+                      aria-label={`${text}${detail && ` ${detail}`}, ${ariaState}, row ${r}, column ${c}, cost ${cost}`}
+                      className={cn(
+                        "flex aspect-square cursor-pointer flex-col items-center justify-center rounded-md px-0.5 py-1 text-center font-mono transition-colors focus-visible:outline-2 focus-visible:outline-offset-1",
+                        meta.className,
+                        cost > 1 && !isWallCell && !isStart && !isGoal && "border-2 border-dashed",
+                      )}
+                    >
+                      <span className="text-[10px] font-bold leading-none">{text}</span>{" "}
+                      {detail ? (
+                        <span className="mt-0.5 tabular-nums text-[8px] leading-none opacity-85">
+                          {detail}
+                        </span>
+                      ) : null}
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
+          ))}
         </div>
       </div>
     </div>
