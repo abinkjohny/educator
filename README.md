@@ -41,7 +41,7 @@ Rather than a static collection of notes, educator is being built incrementally 
 
 ## Project Status
 
-educator has completed **M0 — Repository Governance & Foundation**, **M1 — Design System & Theme Management**, **M2 — Homepage & Application Shell**, **M3 — Learning and Algorithm Engine**, and **M4 — DSA Learning Lab**. **M5 — DAA Learning Lab** is next.
+educator has completed **M0 — Repository Governance & Foundation**, **M1 — Design System & Theme Management**, **M2 — Homepage & Application Shell**, **M3 — Learning and Algorithm Engine**, **M4 — DSA Learning Lab**, and **M5 — DAA Learning Lab**. **M6 — SMPS Path Search Lab** is next.
 
 | Milestone | Scope | Status |
 |---|---|---|
@@ -50,8 +50,8 @@ educator has completed **M0 — Repository Governance & Foundation**, **M1 — D
 | M2 | Public homepage and responsive application shell | Completed ([`#30`](https://github.com/abinkjohny/educator/issues/30)) |
 | M3 | Reusable learning and algorithm execution engine | Completed ([`#31`](https://github.com/abinkjohny/educator/issues/31)) |
 | M4 | DSA Learning Lab (sorting and binary search) | Completed ([`#32`](https://github.com/abinkjohny/educator/issues/32)) |
-| M5 | DAA Learning Lab (asymptotics, paradigms, Master Theorem) | Next ([`#33`](https://github.com/abinkjohny/educator/issues/33)) |
-| M6 | SMPS Path Search Lab (9 search algorithms) | Planned ([`#34`](https://github.com/abinkjohny/educator/issues/34)) |
+| M5 | DAA Learning Lab (asymptotics, paradigms, Master Theorem) | Completed ([`#33`](https://github.com/abinkjohny/educator/issues/33)) |
+| M6 | SMPS Path Search Lab (9 search algorithms) | Next ([`#34`](https://github.com/abinkjohny/educator/issues/34)) |
 | M7 | SMPS Optimization Lab (TSP and local/stochastic search) | Planned ([`#35`](https://github.com/abinkjohny/educator/issues/35)) |
 | M8 | Advanced SMPS Lab (Minimax, Alpha-Beta, AO*, Planning, CSP) | Planned ([`#36`](https://github.com/abinkjohny/educator/issues/36)) |
 | M9 | Safe Virtual Linux Terminal simulator | Planned ([`#37`](https://github.com/abinkjohny/educator/issues/37)) |
@@ -79,11 +79,12 @@ No product screenshots yet. Screenshots will be added once the design system (M1
 | Linting | ESLint `^10` (`eslint-config-next@16.5.3`) |
 | Testing | Vitest `5.1.2`, React Testing Library `16.3.3`, `jsdom` `31.3.0` |
 | Documentation | Zensical `0.1.8` (`zensical.toml`, `docs/`, strict CI docs build) |
+| Math Typesetting | KaTeX `0.19.4` (theme-aware `MathFormula` component, `trust: false`) |
 
 ### Planned in upcoming milestones
 
 - **E2E Testing:** Playwright (planned for browser E2E suite)
-- **Math & Visualization:** KaTeX, SVG, Canvas, D3 selectively (planned in M5+)
+- **Additional Visualization:** Canvas, D3 selectively (planned in M6+)
 - **Authentication:** WorkOS AuthKit (explicitly deferred; guest access remains mandatory)
 
 ## Installation
@@ -125,7 +126,7 @@ Open [http://localhost:3000](http://localhost:3000) to view the running applicat
 
 ## Usage
 
-Visit `/` for the public Educator landing page featuring the interactive Binary Search preview, click **Open Lab** (`/dashboard`) to browse the 11-route learning application shell, or open `/dsa` to explore the interactive **DSA Learning Lab** (Bubble Sort, Insertion Sort, Merge Sort, Quick Sort, and Binary Search) with presets, custom inputs, Everyday/Exam narration, Python templates, and practice quizzes. Configure appearance and explanation-depth preferences at `/settings`.
+Visit `/` for the public Educator landing page featuring the interactive Binary Search preview, `/dashboard` for the 11-route learning shell, `/dsa` for the **DSA Learning Lab** (sorting & Binary Search), or `/daa` for the **DAA Learning Lab** (Asymptotic Complexity, Greedy Activity Selection, DP 0/1 Knapsack, Backtracking N-Queens, and the KaTeX-powered Master Theorem solver). Configure appearance and explanation-depth preferences at `/settings`.
 
 ## Documentation
 

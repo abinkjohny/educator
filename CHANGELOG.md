@@ -6,6 +6,21 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+
+- Integrated `katex@0.19.4` and `@types/katex@0.16.8` with a Light/Dark-compatible, SSR/client-safe `MathFormula` renderer enforcing `trust: false` (`components/math/math-formula.tsx`) (`#104`).
+- Added pure DAA contracts, presets, bounded numeric/interval parsers, and topic registry (`lib/algorithms/daa/{types,presets,index}.ts`) (`#105`, `#110`).
+- Added Asymptotic Complexity engine (Big O / Ω / Θ, best/avg/worst cases, 8 growth classes with overflow-safe `log10` and Stirling duration formatting) (`lib/algorithms/daa/complexity.ts`) (`#106`).
+- Added pure M3-traced DAA paradigm modules: Greedy Activity Selection with coin-change counterexample (`#107`), DP 0/1 Knapsack with traceback & pseudo-polynomial note (`#108`), and Backtracking N-Queens (`n=1..6`, exact counts) (`#109`).
+- Added verified Master Theorem solver (`T(n) = aT(n/b) + Θ(n^d log^k n)`, Cases 1–3, extended Case 2, regularity check, non-applicable gap example) (`#110`).
+- Added interactive DAA visualizers, Master Theorem UI, full-width `DaaLabWorkspace`, and statically prerendered `/daa` and `/daa/[topic]` routes (`#111`).
+- Added M5 mathematical verification tests (incl. brute-force oracles & `validateTraceInvariants`), `MathFormula`/workspace component tests, and Zensical guides (`docs/user-guide/daa-lab.md`, `docs/developer-guide/math-rendering.md`) (`#112`–`#114`).
+
+### Changed
+
+- Marked `/daa` as `ready` in `lib/navigation.ts` and on the homepage tracks grid (`#111`).
+- Synced `README.md` (KaTeX installed, M5 completed / M6 next) and `docs/index.md` (`#115`).
+
 ## [1.2.1] - 2026-12-29 (Pre-release)
 
 UI layout polish pre-release fixing wide-screen horizontal margins, removing redundant page-header badges, compacting the footer, and cleaning up stale homepage labels.
