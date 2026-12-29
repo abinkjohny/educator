@@ -28,5 +28,6 @@ Supported operators:
 
 - **Click-to-Build Composer:** Click commands, flags, operators, and dynamic current-folder paths to assemble commands safely before running.
 - **Virtual Directory Tree:** Expand/collapse folders, toggle hidden files (`.bashrc`), and inspect or edit plain-text files inside browser memory.
+- **Editing Files:** The editor always shows the file's current content, including changes made in the terminal. **Save file** is available once you have unsaved changes, and unsaved changes are kept while you look at other files. If the terminal changes a file you are editing, choose **Keep my edits** or **Load terminal version**.
 - **6 Guided Missions:** Progress from `pwd`/`ls -la` and `tree` through `mkdir`/`touch`, `echo` redirection (`>`/`>>`), `grep -n`, and `grep INFO logs/study.log | wc -l > info_count.txt`.
 - **Keyboard Shortcuts:** Use `ArrowUp` and `ArrowDown` inside the prompt to recall previously entered commands.

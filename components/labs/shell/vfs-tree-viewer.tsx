@@ -10,14 +10,21 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { VFS_QUOTAS, resolveNode, type VfsDir, type VfsState } from "@/lib/shell";
+import { resolveNode, type VfsDir, type VfsState } from "@/lib/shell";
 import { cn } from "@/lib/cn";
 
 export interface VfsTreeViewerProps {
   vfs: VfsState;
   selectedPath: string | null;
   onSelectFile: (path: string) => void;
-  onSaveFile: (path: string, content: string) => void;
+  /** Writes the file and returns an error message, or null when it was saved. */
+  onSaveFile: (path: string, content: string) => string | null;
+}
+
+/** An edit in progress, and the file content it started from. */
+interface FileDraft {
+  base: string;
+  text: string;
 }
 
 export function VfsTreeViewer({
@@ -28,21 +35,50 @@ export function VfsTreeViewer({
 }: VfsTreeViewerProps) {
   const [showHidden, setShowHidden] = useState(false);
   const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
-  const [draft, setDraft] = useState<string>("");
-  const [editingPath, setEditingPath] = useState<string | null>(null);
-  const [saveNote, setSaveNote] = useState<string | null>(null);
+  const [drafts, setDrafts] = useState<Record<string, FileDraft>>({});
+  const [lastSave, setLastSave] = useState<{ path: string; content: string } | null>(null);
+  const [saveError, setSaveError] = useState<string | null>(null);
 
   const activeNode = selectedPath ? resolveNode(vfs.root, selectedPath) : null;
   const activeFile = activeNode?.kind === "file" ? activeNode : null;
 
+  // Without unsaved edits the editor shows the file itself, so terminal
+  // writes appear straight away.
+  const draft = selectedPath ? drafts[selectedPath] : undefined;
+  const fileContent = activeFile?.content ?? "";
+  const editorText = draft?.text ?? fileContent;
+  const hasUnsavedEdits = draft !== undefined && draft.text !== fileContent;
+  const hasConflict = hasUnsavedEdits && draft.base !== fileContent;
+  const isSaved =
+    !hasUnsavedEdits &&
+    lastSave?.path === selectedPath &&
+    lastSave?.content === fileContent;
+
   const openFile = (path: string) => {
     onSelectFile(path);
-    const node = resolveNode(vfs.root, path);
-    if (node?.kind === "file") {
-      setEditingPath(path);
-      setDraft(node.content);
-      setSaveNote(null);
+    setSaveError(null);
+  };
+
+  const discardDraft = (path: string) => {
+    setDrafts((prev) => {
+      const next = { ...prev };
+      delete next[path];
+      return next;
+    });
+    setSaveError(null);
+  };
+
+  const editDraft = (path: string, text: string) => {
+    setSaveError(null);
+    setLastSave(null);
+    if (text === fileContent) {
+      discardDraft(path);
+      return;
     }
+    setDrafts((prev) => ({
+      ...prev,
+      [path]: { base: prev[path]?.base ?? fileContent, text },
+    }));
   };
 
   const renderDir = (dir: VfsDir, path: string, depth: number) => {
@@ -126,16 +162,15 @@ export function VfsTreeViewer({
   };
 
   const handleSave = () => {
-    if (!selectedPath || !activeFile) return;
-    if (draft.length > VFS_QUOTAS.MAX_FILE_BYTES) {
-      setSaveNote(`Exceeds sandbox limit (${VFS_QUOTAS.MAX_FILE_BYTES} bytes).`);
+    if (!selectedPath || !hasUnsavedEdits) return;
+    const error = onSaveFile(selectedPath, editorText);
+    if (error) {
+      setSaveError(error);
       return;
     }
-    onSaveFile(selectedPath, draft);
-    setSaveNote("Saved inside browser virtual filesystem.");
+    discardDraft(selectedPath);
+    setLastSave({ path: selectedPath, content: editorText });
   };
-
-  const currentEditorText = editingPath === selectedPath ? draft : activeFile?.content ?? "";
 
   return (
     <Card>
@@ -174,23 +209,53 @@ export function VfsTreeViewer({
                 size="sm"
                 variant="outline"
                 onClick={handleSave}
+                disabled={!hasUnsavedEdits || hasConflict}
               >
                 Save file
               </Button>
             </div>
             <textarea
               aria-label={`Edit ${selectedPath}`}
-              value={currentEditorText}
-              onChange={(e) => {
-                setEditingPath(selectedPath);
-                setDraft(e.target.value);
-                setSaveNote(null);
-              }}
+              value={editorText}
+              onChange={(e) => editDraft(selectedPath, e.target.value)}
               rows={5}
               className="w-full rounded-md border border-border-strong bg-surface p-2 font-mono text-xs text-foreground"
             />
-            {saveNote ? (
-              <p className="text-xs text-muted">{saveNote}</p>
+            <div role="status" className="text-xs text-muted">
+              {hasConflict ? (
+                <p className="font-medium text-foreground">
+                  This file changed in the terminal while you were editing. Which version do you want?
+                </p>
+              ) : saveError ? (
+                <p className="font-medium text-error-text">{saveError}</p>
+              ) : hasUnsavedEdits ? (
+                <p>Unsaved changes.</p>
+              ) : isSaved ? (
+                <p>Saved inside browser virtual filesystem.</p>
+              ) : null}
+            </div>
+            {hasConflict ? (
+              <div className="flex flex-wrap gap-2">
+                <Button
+                  size="sm"
+                  variant="outline"
+                  onClick={() =>
+                    setDrafts((prev) => ({
+                      ...prev,
+                      [selectedPath]: { base: fileContent, text: editorText },
+                    }))
+                  }
+                >
+                  Keep my edits
+                </Button>
+                <Button
+                  size="sm"
+                  variant="outline"
+                  onClick={() => discardDraft(selectedPath)}
+                >
+                  Load terminal version
+                </Button>
+              </div>
             ) : null}
           </div>
         ) : (

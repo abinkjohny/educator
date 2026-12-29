@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it } from "vitest";
 import { ShellWorkspace } from "@/components/labs/shell/shell-workspace";
@@ -58,5 +58,100 @@ describe("Safe Virtual Linux Terminal workspace", () => {
     await user.type(editor, "Updated virtual note");
     await user.click(screen.getByRole("button", { name: "Save file" }));
     expect(screen.getByText("Saved inside browser virtual filesystem.")).toBeInTheDocument();
+  });
+
+  describe("file editor", () => {
+    const WELCOME = "/home/student/welcome.txt";
+    const editor = () => screen.getByLabelText<HTMLTextAreaElement>(`Edit ${WELCOME}`);
+    const saveButton = () => screen.getByRole("button", { name: "Save file" });
+    const treeFile = (name: RegExp) =>
+      within(screen.getByLabelText("Virtual filesystem tree")).getByRole("button", { name });
+
+    async function run(command: string) {
+      const user = userEvent.setup();
+      fireEvent.change(screen.getByLabelText("Shell command input"), {
+        target: { value: command },
+      });
+      await user.click(screen.getByRole("button", { name: "Run" }));
+    }
+
+    it("cannot erase a file that was never edited", async () => {
+      renderShell();
+      const original = editor().value;
+      expect(original).toContain("Welcome");
+      expect(saveButton()).toBeDisabled();
+
+      fireEvent.change(editor(), { target: { value: `${original}!` } });
+      expect(saveButton()).toBeEnabled();
+      fireEvent.change(editor(), { target: { value: original } });
+      expect(saveButton()).toBeDisabled();
+    });
+
+    it("saves exactly what the editor shows", async () => {
+      const user = userEvent.setup();
+      renderShell();
+
+      fireEvent.change(editor(), { target: { value: "my notes" } });
+      expect(screen.getByText("Unsaved changes.")).toBeInTheDocument();
+      await user.click(saveButton());
+      await run("cat welcome.txt");
+      const log = screen.getByRole("log", { name: "Terminal output" });
+      expect(within(log).getByText("my notes")).toBeInTheDocument();
+    });
+
+    it("shows terminal writes to the open file", async () => {
+      const user = userEvent.setup();
+      renderShell();
+      await user.click(treeFile(/welcome\.txt/));
+
+      await run("echo FRESH > welcome.txt");
+      expect(editor().value.trim()).toBe("FRESH");
+      expect(saveButton()).toBeDisabled();
+    });
+
+    it("asks which version to keep when both have changed", async () => {
+      const user = userEvent.setup();
+      renderShell();
+
+      fireEvent.change(editor(), { target: { value: "mine" } });
+      await run("echo theirs > welcome.txt");
+      expect(editor()).toHaveValue("mine");
+      expect(screen.getByText(/changed in the terminal while you were editing/i)).toBeInTheDocument();
+      expect(saveButton()).toBeDisabled();
+
+      await user.click(screen.getByRole("button", { name: "Keep my edits" }));
+      expect(editor()).toHaveValue("mine");
+      expect(saveButton()).toBeEnabled();
+
+      await run("echo newer > welcome.txt");
+      await user.click(screen.getByRole("button", { name: "Load terminal version" }));
+      expect(editor().value.trim()).toBe("newer");
+    });
+
+    it("keeps unsaved edits when another file is opened, until the workspace is reset", async () => {
+      const user = userEvent.setup();
+      renderShell();
+      await run("touch other.txt");
+
+      fireEvent.change(editor(), { target: { value: "half finished" } });
+      await user.click(treeFile(/other\.txt/));
+      await user.click(treeFile(/welcome\.txt/));
+      expect(editor()).toHaveValue("half finished");
+
+      await user.click(screen.getByRole("button", { name: "Reset workspace" }));
+      expect(editor().value).toContain("Welcome");
+    });
+
+    it("reports a failed save and keeps the text", async () => {
+      const user = userEvent.setup();
+      renderShell();
+      const tooLong = "x".repeat(16_385);
+
+      fireEvent.change(editor(), { target: { value: tooLong } });
+      await user.click(saveButton());
+      expect(screen.getByText(/exceeds sandbox limit/i)).toBeInTheDocument();
+      expect(screen.queryByText(/^Saved/)).not.toBeInTheDocument();
+      expect(editor()).toHaveValue(tooLong);
+    });
   });
 });
