@@ -1,6 +1,6 @@
-import { render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import HomePage from "@/app/(marketing)/page";
 import { LearningModeProvider } from "@/components/learning/learning-mode-provider";
 import { SiteHeader } from "@/components/marketing/site-header";
@@ -18,6 +18,10 @@ function renderWithProviders(node: React.ReactElement) {
 describe("homepage and navigation config", () => {
   beforeEach(() => {
     window.localStorage.clear();
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
   });
 
   it("defines 11 unique application shell routes", () => {
@@ -56,5 +60,19 @@ describe("homepage and navigation config", () => {
 
     await user.click(screen.getByRole("button", { name: "31" }));
     expect(screen.getByText("Step 1 / 5")).toBeInTheDocument();
+  });
+
+  it("plays the homepage preview to its last step", () => {
+    vi.useFakeTimers();
+    renderWithProviders(<HomePage />);
+
+    fireEvent.click(screen.getByRole("button", { name: "31" }));
+    fireEvent.click(screen.getByRole("button", { name: "Play playback" }));
+    for (const step of [2, 3, 4, 5]) {
+      act(() => {
+        vi.advanceTimersByTime(700);
+      });
+      expect(screen.getByText(`Step ${step} / 5`)).toBeInTheDocument();
+    }
   });
 });
