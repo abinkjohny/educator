@@ -143,6 +143,42 @@ describe("M3 engine UI components", () => {
     expect(screen.getByText(expected)).toBeInTheDocument();
   });
 
+  it("lets a focused button keep Space, while arrow keys still step", async () => {
+    const user = userEvent.setup();
+    render(
+      <LearningModeProvider>
+        <Harness />
+      </LearningModeProvider>,
+    );
+
+    screen.getByRole("button", { name: "Next step" }).focus();
+    await user.keyboard(" ");
+    expect(screen.getByText("Step 2 / 5")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Play playback" })).toBeInTheDocument();
+
+    await user.keyboard("{Enter}");
+    expect(screen.getByText("Step 3 / 5")).toBeInTheDocument();
+    await user.keyboard("{ArrowLeft}");
+    expect(screen.getByText("Step 2 / 5")).toBeInTheDocument();
+    await user.keyboard("{End}");
+    expect(screen.getByText("Step 5 / 5")).toBeInTheDocument();
+  });
+
+  it("plays and pauses with Space once the playback region has been clicked", async () => {
+    const user = userEvent.setup();
+    render(
+      <LearningModeProvider>
+        <Harness />
+      </LearningModeProvider>,
+    );
+
+    await user.click(screen.getByText("Step 1 / 5"));
+    await user.keyboard(" ");
+    expect(screen.getByRole("button", { name: "Pause playback" })).toBeInTheDocument();
+    await user.keyboard(" ");
+    expect(screen.getByRole("button", { name: "Play playback" })).toBeInTheDocument();
+  });
+
   it("highlights active pseudocode line and respects TraceTable revealedCount", () => {
     render(
       <LearningModeProvider>

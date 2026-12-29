@@ -13,6 +13,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Select } from "@/components/ui/select";
 import { cn } from "@/lib/cn";
+import { canUseShortcut } from "@/lib/keyboard";
 import {
   PLAYBACK_SPEEDS,
   type PlaybackSpeed,
@@ -55,14 +56,7 @@ export function PlaybackControls<TState>({
   const canStepForward = state.stepIndex < maxIndex;
 
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    const target = event.target as HTMLElement | null;
-    if (
-      target &&
-      (target.tagName === "INPUT" ||
-        target.tagName === "SELECT" ||
-        target.tagName === "TEXTAREA" ||
-        target.isContentEditable)
-    ) {
+    if (!canUseShortcut(event)) {
       return;
     }
 
@@ -88,6 +82,8 @@ export function PlaybackControls<TState>({
     <div
       role="region"
       aria-label={ariaLabel}
+      // Focusable by click, so the shortcuts work without adding a tab stop.
+      tabIndex={-1}
       onKeyDown={handleKeyDown}
       className={cn("space-y-3", className)}
     >

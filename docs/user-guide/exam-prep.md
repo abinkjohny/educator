@@ -17,7 +17,7 @@ The **Exam & Interview Preparation Suite** (M10) unites four dedicated study wor
 ## Active-Recall Flashcards (`/flashcards`)
 
 - 20 focused cards spanning DSA, DAA, AI: SMPS, and Linux Shell with paired Everyday/Exam answers.
-- Track filter, **Missed / Review Again** revision queue, **Mark known**, **Review again**, mastery progress bar, and keyboard shortcuts (`Space` to reveal, `ArrowLeft` / `ArrowRight` to navigate).
+- Track filter, **Missed / Review Again** revision queue, **Mark known**, **Review again**, mastery progress bar, and keyboard shortcuts (`Space` to reveal, `ArrowLeft` / `ArrowRight` to navigate). The shortcuts work as soon as the page opens. A focused button, filter, or mode switch keeps its own keys.
 
 ## Paired CS Glossary (`/glossary`)
 
