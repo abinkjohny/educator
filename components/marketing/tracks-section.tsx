@@ -32,7 +32,7 @@ const TRACKS = [
     href: "/smps",
     title: "AI: SMPS Laboratories",
     milestone: "M6–M8",
-    status: "planned",
+    status: "ready",
     icon: Brain,
     summary:
       "Nine path-search algorithms, TSP Arena, local/stochastic search, Minimax & Alpha-Beta pruning, AO*, Blocks World planning, and CSP Map Coloring.",
