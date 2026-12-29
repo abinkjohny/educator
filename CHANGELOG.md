@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-29
+
+Delivering the **M6 SMPS Path Search Lab** (`/smps`, `/smps/path-search`, and 9 statically prerendered `/smps/path-search/[algorithm]` routes) with all nine uninformed, cost-optimal, and heuristic search algorithms on a shared editable 2D grid with live Algorithm Race comparison (stack `#143`, PRs `#139`–`#142`, closes `#34`, `#126`–`#138`).
+
 ### Added
 
 - Shared SMPS path-search grid contracts, deterministic N/E/S/W expansion order, 4 admissible heuristics (`manhattan`, `euclidean`, `chebyshev`, `zero`), 6 curated presets (incl. Weighted Terrain Trap and Unreachable Goal), and 9-algorithm registry (`lib/algorithms/smps/path-search/`) (`#126`, `#131`).
