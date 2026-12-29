@@ -40,7 +40,7 @@ Rather than a static collection of notes, educator is being built incrementally 
 
 ## Project Status
 
-educator has completed **M0 — Repository Governance & Foundation**, **M1 — Design System & Theme Management**, **M2 — Homepage & Application Shell**, **M3 — Learning and Algorithm Engine**, **M4 — DSA Learning Lab**, and **M5 — DAA Learning Lab**. **M6 — SMPS Path Search Lab** is next.
+educator has completed **M0 — Repository Governance & Foundation**, **M1 — Design System & Theme Management**, **M2 — Homepage & Application Shell**, **M3 — Learning and Algorithm Engine**, **M4 — DSA Learning Lab**, **M5 — DAA Learning Lab**, and **M6 — SMPS Path Search Lab**. **M7 — SMPS Optimization Lab** is next.
 
 | Milestone | Scope | Status |
 |---|---|---|
@@ -50,8 +50,8 @@ educator has completed **M0 — Repository Governance & Foundation**, **M1 — D
 | M3 | Reusable learning and algorithm execution engine | Completed ([`#31`](https://github.com/abinkjohny/educator/issues/31)) |
 | M4 | DSA Learning Lab (sorting and binary search) | Completed ([`#32`](https://github.com/abinkjohny/educator/issues/32)) |
 | M5 | DAA Learning Lab (asymptotics, paradigms, Master Theorem) | Completed ([`#33`](https://github.com/abinkjohny/educator/issues/33)) |
-| M6 | SMPS Path Search Lab (9 search algorithms) | Next ([`#34`](https://github.com/abinkjohny/educator/issues/34)) |
-| M7 | SMPS Optimization Lab (TSP and local/stochastic search) | Planned ([`#35`](https://github.com/abinkjohny/educator/issues/35)) |
+| M6 | SMPS Path Search Lab (9 search algorithms) | Completed ([`#34`](https://github.com/abinkjohny/educator/issues/34)) |
+| M7 | SMPS Optimization Lab (TSP and local/stochastic search) | Next ([`#35`](https://github.com/abinkjohny/educator/issues/35)) |
 | M8 | Advanced SMPS Lab (Minimax, Alpha-Beta, AO*, Planning, CSP) | Planned ([`#36`](https://github.com/abinkjohny/educator/issues/36)) |
 | M9 | Safe Virtual Linux Terminal simulator | Planned ([`#37`](https://github.com/abinkjohny/educator/issues/37)) |
 | M10 | Exam & Interview Prep (Pen & Paper, quizzes, flashcards, matrix, glossary) | Planned ([`#38`](https://github.com/abinkjohny/educator/issues/38)) |
@@ -125,7 +125,7 @@ Open [http://localhost:3000](http://localhost:3000) to view the running applicat
 
 ## Usage
 
-Visit `/` for the public Educator landing page featuring the interactive Binary Search preview, `/dashboard` for the 11-route learning shell, `/dsa` for the **DSA Learning Lab** (sorting & Binary Search), or `/daa` for the **DAA Learning Lab** (Asymptotic Complexity, Greedy Activity Selection, DP 0/1 Knapsack, Backtracking N-Queens, and the KaTeX-powered Master Theorem solver). Configure appearance and explanation-depth preferences at `/settings`.
+Visit `/` for the public Educator landing page featuring the interactive Binary Search preview, `/dashboard` for the 11-route learning shell, `/dsa` for the **DSA Learning Lab** (sorting & Binary Search), `/daa` for the **DAA Learning Lab** (Asymptotic Complexity, Greedy Activity Selection, DP 0/1 Knapsack, Backtracking N-Queens, and the KaTeX-powered Master Theorem solver), or `/smps` for the **SMPS Path Search Lab** (all 9 search algorithms on an editable grid with Algorithm Race comparison). Configure appearance and explanation-depth preferences at `/settings`.
 
 ## Documentation
 
