@@ -9,7 +9,7 @@
 ## Clone & Install
 
 ```bash
-git clone https://github.com/abinkjohny/educator.git
+git clone --branch development https://github.com/abinkjohny/educator.git
 cd educator
 bun install --frozen-lockfile
 ```

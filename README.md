@@ -91,7 +91,7 @@ No product screenshots yet. Screenshots will be added once the design system (M1
 Prerequisites: [Bun](https://bun.sh/) `1.3.14` (or compatible) and Git.
 
 ```bash
-git clone https://github.com/abinkjohny/educator.git
+git clone --branch development https://github.com/abinkjohny/educator.git
 cd educator
 bun install --frozen-lockfile
 ```
@@ -135,8 +135,8 @@ The official documentation platform uses **Zensical** (User Guide + Developer Gu
 
 educator uses an **issue-first, PR-based** workflow:
 
-- **Default branch:** `development` (active integration)
-- **Stable branch:** `staging` (release PRs from `development` → `staging`)
+- **Default branch:** `staging` (stable; release PRs from `development` → `staging`)
+- **Integration branch:** `development` (target for all other PRs)
 - **Merge strategy:** Rebase and merge into `development` (linear history enforced); merge commit when promoting `development` → `staging`
 - **Commit style:** Conventional Commits (`<type>(<scope>): <description>`) with `Refs #N` / `Closes #N`
 

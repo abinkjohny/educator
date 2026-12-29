@@ -172,6 +172,5 @@ First versioned release delivering repository governance (M0), design system and
 ## Release Workflow
 
 1. All post-bootstrap changes enter `development` through pull requests using **rebase and merge only** (`required_linear_history` enabled on `development`).
-2. Because `development` is the default branch during active development, `Closes #N` keywords in PRs targeting `development` close linked issues automatically on merge.
+2. `staging` is the default branch, so `Closes #N` in a PR targeting `development` does not close the issue. List `Closes #N` for every finished issue in the release pull request, which closes them when it is merged.
 3. Promote releases from `development` to `staging` via a release pull request using a **merge commit** (preserving `development` commit history) after verifying all checks and updating this changelog from `[Unreleased]` to a versioned section (`## [x.y.z] - YYYY-MM-DD`).
-4. If the repository default branch changes to `staging` in the future, reassess the issue-closing workflow for PRs targeting `development`.

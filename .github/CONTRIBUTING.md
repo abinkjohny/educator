@@ -9,7 +9,7 @@ Thank you for your interest in contributing to **educator**. The project follows
 - **uv** (optional, for local Zensical docs builds)
 
 ```bash
-git clone https://github.com/abinkjohny/educator.git
+git clone --branch development https://github.com/abinkjohny/educator.git
 cd educator
 bun install --frozen-lockfile
 ```
@@ -51,15 +51,15 @@ See [docs/developer-guide/architecture.md](../docs/developer-guide/architecture.
 
 | Branch | Purpose |
 |---|---|
-| `staging` | Stable, releasable code |
-| `development` | Default branch and active integration target |
+| `staging` | Default branch: stable, released code |
+| `development` | Active integration target for all pull requests |
 | `feature/*` | New features |
 | `fix/*` | Bug fixes |
 | `docs/*` | Documentation changes |
 | `chore/*` | Governance, tooling, and maintenance |
 
 - Never push feature commits directly to `development` or `staging`.
-- Target all feature, fix, docs, and chore pull requests to `development`.
+- Target all feature, fix, docs, and chore pull requests to `development`. GitHub suggests `staging` for new pull requests, so change the base branch before you open one.
 - Releases promote from `development` to `staging` via release pull requests.
 
 ## Commit Standards
@@ -71,7 +71,7 @@ Use **Conventional Commits**:
 ```
 
 - Use `Refs #N` while an issue is in progress.
-- Use `Closes #N` in the PR description (or completing commit) only when **all** acceptance criteria are satisfied.
+- Use `Closes #N` in the PR description only when **all** acceptance criteria are satisfied. GitHub closes issues only from the default branch, so they stay open until the release pull request into `staging` is merged. List `Closes #N` there for every finished issue.
 - Use genuine author identity only; do not fabricate identities, backdate commits, or add unrequested co-author trailers.
 - Keep commits small, logically separated, and reviewable.
 
