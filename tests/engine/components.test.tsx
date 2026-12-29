@@ -94,6 +94,55 @@ describe("M3 engine UI components", () => {
     expect(screen.getByText("Replay")).toBeInTheDocument();
   });
 
+  it("resumes at one step per interval after a pause", () => {
+    vi.useFakeTimers();
+    render(
+      <LearningModeProvider>
+        <Harness />
+      </LearningModeProvider>,
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "Play playback" }));
+    act(() => {
+      vi.advanceTimersByTime(700);
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Pause playback" }));
+    fireEvent.click(screen.getByRole("button", { name: "Play playback" }));
+    act(() => {
+      vi.advanceTimersByTime(700);
+    });
+    expect(screen.getByText("Step 3 / 5")).toBeInTheDocument();
+  });
+
+  it.each([
+    ["Pause playback", "Step 3 / 5"],
+    ["Next step", "Step 4 / 5"],
+    ["Previous step", "Step 2 / 5"],
+    ["Reset playback", "Step 1 / 5"],
+  ])("stops the timer when %s is pressed", (name, expected) => {
+    vi.useFakeTimers();
+    render(
+      <LearningModeProvider>
+        <Harness />
+      </LearningModeProvider>,
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "Play playback" }));
+    for (let tick = 0; tick < 2; tick++) {
+      act(() => {
+        vi.advanceTimersByTime(700);
+      });
+    }
+    fireEvent.click(screen.getByRole("button", { name }));
+    expect(screen.getByText(expected)).toBeInTheDocument();
+    for (let tick = 0; tick < 2; tick++) {
+      act(() => {
+        vi.advanceTimersByTime(700);
+      });
+    }
+    expect(screen.getByText(expected)).toBeInTheDocument();
+  });
+
   it("highlights active pseudocode line and respects TraceTable revealedCount", () => {
     render(
       <LearningModeProvider>
