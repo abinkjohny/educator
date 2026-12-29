@@ -21,7 +21,8 @@ nav = [
       { "DAA Learning Lab" = "user-guide/daa-lab.md" },
       { "SMPS Path Search Lab" = "user-guide/smps-path-search.md" },
       { "SMPS Optimization Lab" = "user-guide/smps-optimization.md" },
-      { "Advanced SMPS Lab" = "user-guide/smps-advanced.md" }
+      { "Advanced SMPS Lab" = "user-guide/smps-advanced.md" },
+      { "Safe Virtual Linux Terminal" = "user-guide/linux-terminal.md" }
     ]
   },
   {
@@ -35,7 +36,8 @@ nav = [
       { "Math Rendering (KaTeX)" = "developer-guide/math-rendering.md" },
       { "SMPS Search Contracts" = "developer-guide/smps-search-contracts.md" },
       { "SMPS Optimization Contracts" = "developer-guide/smps-optimization-contracts.md" },
-      { "Advanced SMPS Contracts" = "developer-guide/smps-advanced-contracts.md" }
+      { "Advanced SMPS Contracts" = "developer-guide/smps-advanced-contracts.md" },
+      { "Shell Security Boundary" = "developer-guide/shell-security.md" }
     ]
   }
 ]

@@ -2,7 +2,7 @@
 
 Welcome to the official documentation for **educator**, an open-source interactive Computer Science learning and examination preparation platform.
 
-> **Current version:** `v1.6.0` (M0–M8) — **M9 (Virtual Linux Terminal)** is next.
+> **Current version:** `v1.6.0` (M0–M8 released; **M9 Safe Virtual Linux Terminal** implemented on `development` — **M10 Exam & Interview Prep** is next).
 
 ## Sections
 
