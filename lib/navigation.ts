@@ -107,7 +107,7 @@ export const APP_NAV_ITEMS: readonly AppNavItem[] = [
     issueNumber: 38,
     group: "preparation",
     icon: NotebookPen,
-    status: "planned",
+    status: "ready",
   },
   {
     href: "/practice",
@@ -117,7 +117,7 @@ export const APP_NAV_ITEMS: readonly AppNavItem[] = [
     issueNumber: 38,
     group: "preparation",
     icon: ClipboardList,
-    status: "planned",
+    status: "ready",
   },
   {
     href: "/flashcards",
@@ -127,7 +127,7 @@ export const APP_NAV_ITEMS: readonly AppNavItem[] = [
     issueNumber: 38,
     group: "preparation",
     icon: Layers,
-    status: "planned",
+    status: "ready",
   },
   {
     href: "/glossary",
@@ -137,7 +137,7 @@ export const APP_NAV_ITEMS: readonly AppNavItem[] = [
     issueNumber: 38,
     group: "preparation",
     icon: BookA,
-    status: "planned",
+    status: "ready",
   },
   {
     href: "/progress",
