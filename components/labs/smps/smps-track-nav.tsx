@@ -1,7 +1,13 @@
 import Link from "next/link";
 import { cn } from "@/lib/cn";
 
-export type SmpsTrackId = "path-search" | "tsp" | "local-search";
+export type SmpsTrackId =
+  | "path-search"
+  | "tsp"
+  | "local-search"
+  | "adversarial"
+  | "planning"
+  | "csp";
 
 const SMPS_TRACKS: readonly {
   readonly id: SmpsTrackId;
@@ -15,6 +21,9 @@ const SMPS_TRACKS: readonly {
     label: "Local & Stochastic (4)",
     href: "/smps/optimization/local-search/hill-climbing",
   },
+  { id: "adversarial", label: "Adversarial (2)", href: "/smps/advanced/adversarial/minimax" },
+  { id: "planning", label: "AO* & Planning (2)", href: "/smps/advanced/planning/ao-star" },
+  { id: "csp", label: "CSP Coloring (3)", href: "/smps/advanced/csp/backtracking" },
 ];
 
 export interface SmpsTrackNavProps {

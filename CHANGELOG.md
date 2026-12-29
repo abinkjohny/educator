@@ -6,6 +6,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-29
+
+Delivering the **M8 Advanced SMPS Lab** (`/smps/advanced`) covering Adversarial Search (**Minimax**, **Alpha-Beta Pruning**), Decomposition & Planning (**AO\***, **Goal Stack Planning / Blocks World**), and Map Coloring CSP (**Backtracking**, **Forward Checking**, **MRV**) (stack `#184`, PRs `#180`–`#183`, closes `#36`, `#167`–`#179`).
+
+### Added
+
+- Adversarial Search engine (`lib/algorithms/smps/advanced/adversarial/`): 3 textbook zero-sum game-tree presets with immutable leaf editing, M3-traced **Minimax** and **Alpha-Beta Pruning** with live `α`/`β` bounds, cutoff tracking, and equivalence comparison (`#167`–`#169`).
+- Decomposition & Planning engine (`lib/algorithms/smps/advanced/planning/`): **AO\*** with Cost-Flipping Revision preset and exact recursive cost oracle, plus STRIPS **Goal Stack Planning** on Blocks World with precondition checks and `verifyBlocksWorldPlan` (`#170`, `#171`).
+- Map Coloring CSP engine (`lib/algorithms/smps/advanced/csp/`): Australia, Hub & Rim, Diamond, and Triangle UNSAT presets, `isValidColoring`, and M3-traced **Backtracking**, **Forward Checking**, and **MRV** (`#172`, `#173`).
+- Semantic-token SVG visualizers, full-width workspaces, extended 6-section `SmpsTrackNav`, and 8 statically prerendered `/smps/advanced/**` routes (`#174`–`#176`).
+- Independent correctness unit tests, RTL workspace tests (`tests/smps/advanced-*.test.*`), and Zensical guides (`docs/user-guide/smps-advanced.md`, `docs/developer-guide/smps-advanced-contracts.md`) (`#177`–`#179`).
+
 ## [1.5.0] - 2026-12-29
 
 Delivering the **M7 SMPS Optimization Lab** (`/smps/optimization`, 5 TSP Arena solvers, and 4 Local & Stochastic Search solvers on 1D/2D trap landscapes) with deterministic seeded execution (`createSeededRng`) and exact branch-and-bound optimality baselines (`n <= 9`) (stack `#164`, PRs `#160`–`#163`, closes `#35`, `#146`–`#159`).
