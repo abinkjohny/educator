@@ -30,3 +30,6 @@ All 11 workspace routes share a collapsible desktop sidebar, responsive tablet/m
 
 - **Appearance Mode** (`Light` / `Dark` / `System`) and **Explanation Depth** (`Everyday` / `Exam / Interview`) radio groups support **Arrow**, **Home**, and **End** keys.
 - Mobile drawers and menus close cleanly with **Escape**.
+- **Playback** in every lab: `←` and `→` step, `Home` and `End` jump to the first and last step, and `Space` plays or pauses.
+- **Flashcards**: `Space` reveals the answer, and `←` and `→` change card.
+- A focused button, link, field, or switch always keeps its own keys, so `Space` on **Next** presses **Next**.

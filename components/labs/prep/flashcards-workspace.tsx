@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState, type KeyboardEvent } from "react";
+import { useEffect, useEffectEvent, useMemo, useState } from "react";
 import { useLearningMode } from "@/components/learning/learning-mode-provider";
 import { LearningModeSwitcher } from "@/components/learning/learning-mode-switcher";
 import { Badge } from "@/components/ui/badge";
@@ -24,6 +24,7 @@ import {
   resetFlashcardDeck,
   type FlashcardDeckState,
 } from "@/lib/prep";
+import { canUseShortcut } from "@/lib/keyboard";
 
 export function FlashcardsWorkspace() {
   const { mode } = useLearningMode();
@@ -58,7 +59,10 @@ export function FlashcardsWorkspace() {
     }
   };
 
-  const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+  const handleKeyDown = useEffectEvent((event: KeyboardEvent) => {
+    if (!canUseShortcut(event)) {
+      return;
+    }
     if (event.key === " ") {
       event.preventDefault();
       setRevealed((r) => !r);
@@ -69,10 +73,17 @@ export function FlashcardsWorkspace() {
       event.preventDefault();
       advance(-1);
     }
-  };
+  });
+
+  // Listen on the document so the shortcuts work as soon as the page opens.
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => handleKeyDown(event);
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, []);
 
   return (
-    <div className="space-y-6" onKeyDown={handleKeyDown}>
+    <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="space-y-2">
           <h1 className="text-3xl font-bold tracking-tight text-foreground">
