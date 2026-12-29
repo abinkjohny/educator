@@ -71,7 +71,7 @@ describe("M3 engine UI components", () => {
     expect(screen.getByText("Step 1 / 5")).toBeInTheDocument();
   });
 
-  it("auto-advances cleanly when playing and stops at completion", () => {
+  it.each([0.25, 0.5, 1, 2, 4])("plays through to completion at %sx", (speed) => {
     vi.useFakeTimers();
     render(
       <LearningModeProvider>
@@ -79,11 +79,19 @@ describe("M3 engine UI components", () => {
       </LearningModeProvider>,
     );
 
-    fireEvent.click(screen.getByRole("button", { name: "Play playback" }));
-    act(() => {
-      vi.advanceTimersByTime(700 * 5);
+    fireEvent.change(screen.getByRole("combobox", { name: "Playback speed" }), {
+      target: { value: String(speed) },
     });
-    expect(screen.getByText("Step 5 / 5")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Play playback" }));
+
+    // Let React render and clean up effects between timer callbacks.
+    for (let step = 2; step <= 5; step++) {
+      act(() => {
+        vi.advanceTimersByTime(700 / speed);
+      });
+      expect(screen.getByText(`Step ${step} / 5`)).toBeInTheDocument();
+    }
+    expect(screen.getByText("Replay")).toBeInTheDocument();
   });
 
   it("highlights active pseudocode line and respects TraceTable revealedCount", () => {
