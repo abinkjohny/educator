@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.8.0] - 2026-12-29
+
+Delivering **M10 Exam & Interview Preparation** (`/pen-and-paper`, `/practice`, `/flashcards`, `/glossary`) — engine-aligned Pen & Paper worked examples, a unified Practice Quiz bank with explanations on every right and wrong option, a live 33-algorithm Revision Matrix with read-only Python templates, active-recall Flashcards with missed-card queueing, and a paired Everyday/Exam CS Glossary (stack `#240`, PRs `#236`–`#239`, closes `#38`, `#206`–`#217`).
+
 ### Added
 
 - Engine-aligned **Pen & Paper** worked-example catalog (`lib/prep/pen-and-paper.ts`), unified **Practice Quiz** bank & scoring engine (`lib/prep/quizzes.ts`), live 33-algorithm **Revision Matrix** & read-only Python template catalog (`lib/prep/matrix.ts`), active-recall **Flashcard** reducer (`lib/prep/flashcards.ts`), and paired CS **Glossary** (`lib/prep/glossary.ts`) (`#206`–`#208`).
