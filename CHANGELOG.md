@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-12-29
+
+Delivering the **M9 Safe Virtual Linux Terminal** (`/shell`) — a fail-closed, browser-only virtual filesystem simulator with restricted parsing, allowlisted commands, pipes (`|`), output redirection (`>`, `>>`), click-to-build command composer, plain-text VFS tree viewer/editor, and 6 progressive guided missions (stack `#203`, PRs `#199`–`#202`, closes `#37`, `#187`–`#198`).
+
 ### Added
 
 - Sandboxed browser-only Virtual Filesystem (`lib/shell/vfs.ts`), restricted tokenizer/parser rejecting shell injection/chaining/expansion/control chars (`lib/shell/parser.ts`), and explicit allowlisted execution engine supporting `pwd`, `ls`, `ls -la`, `cd`, `tree`, `cat`, `mkdir`, `touch`, `echo`, literal ReDoS-safe `grep`/`grep -n`, `wc -l`, `clear`, `help`, `|`, `>`, and `>>` (`#187`–`#189`).
