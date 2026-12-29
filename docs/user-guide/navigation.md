@@ -5,7 +5,7 @@ educator is split into two seamless areas sharing the same appearance mode (`Lig
 ## Public Homepage (`/`)
 
 - Sticky responsive header with brand mark, section links, Docs/GitHub links, theme switcher, and **Open Lab** CTA.
-- Live **Binary Search Preview** driven by real trace execution — click **Next Step** / **Prev** / **Reset**, pick a target (including missing value `31`), and switch between **Everyday** and **Exam** narration.
+- Live **Binary Search Preview** driven by real trace execution — click **Next Step** / **Previous** / **Reset**, pick a target (including missing value `31`), and switch between **Everyday** and **Exam** narration.
 - Overview sections covering tracks, dual-level learning, laboratory state conventions, Pen & Paper / Exam Prep, and Apache-2.0 open-source contribution links.
 
 ## Learning Application Shell

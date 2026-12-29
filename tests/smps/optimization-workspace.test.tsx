@@ -96,7 +96,7 @@ describe("SMPS Optimization workspaces", () => {
       "diagonal-ridge",
     );
     expect(
-      screen.getByRole("grid", { name: /Diagonal Ridge \(2D\) elevation grid/i }),
+      screen.getByRole("table", { name: /Diagonal Ridge \(2D\) elevation grid/i }),
     ).toBeInTheDocument();
 
     const compTable = screen.getByRole("table", {

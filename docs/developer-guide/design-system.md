@@ -76,6 +76,13 @@ Pages must fit from 320 px wide without scrolling sideways.
 - Give every grid a base column: `grid grid-cols-1 xl:grid-cols-12`, not `grid xl:grid-cols-12`. Without it, the grid grows to its widest child on phones (enforced by `tests/ui/responsive-grids.test.ts`).
 - Put wide content such as tables, trees, and search grids in its own `overflow-x-auto` container.
 
+## Boards and Grids for Screen Readers
+
+- Use `role="table"` with `role="row"` and `role="cell"` for boards and search grids. `role="grid"` promises arrow-key movement between cells, so use it only if you add that.
+- Add `className="contents"` to row and cell wrappers to keep the CSS grid layout.
+- Put a real `<button>` inside a cell that can be clicked.
+- Start the accessible name with the text shown in the cell, then its meaning and position: `WALL, wall, row 0, column 0, cost 1`.
+
 ## Running Automated Tests
 
 ```bash
