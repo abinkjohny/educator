@@ -6,6 +6,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+
+- Engine-aligned **Pen & Paper** worked-example catalog (`lib/prep/pen-and-paper.ts`), unified **Practice Quiz** bank & scoring engine (`lib/prep/quizzes.ts`), live 33-algorithm **Revision Matrix** & read-only Python template catalog (`lib/prep/matrix.ts`), active-recall **Flashcard** reducer (`lib/prep/flashcards.ts`), and paired CS **Glossary** (`lib/prep/glossary.ts`) (`#206`–`#208`).
+- Unit tests verifying trace alignment, complete quiz option explanations, scoring, matrix coverage, flashcard missed-card filtering, and glossary uniqueness (`tests/prep/prep-engines.test.ts`) (`#209`).
+- Four activated interactive workspaces (`/pen-and-paper`, `/practice`, `/flashcards`, `/glossary`), RTL component tests (`tests/prep/prep-workspaces.test.tsx`), and Zensical User Guide (`docs/user-guide/exam-prep.md`) (`#210`–`#217`).
+
+### Changed
+
+- Marked `/pen-and-paper`, `/practice`, `/flashcards`, and `/glossary` as `ready` in `lib/navigation.ts` (only `/progress` remains `planned` for M11) (`#214`).
+
 ## [1.7.0] - 2026-12-29
 
 Delivering the **M9 Safe Virtual Linux Terminal** (`/shell`) — a fail-closed, browser-only virtual filesystem simulator with restricted parsing, allowlisted commands, pipes (`|`), output redirection (`>`, `>>`), click-to-build command composer, plain-text VFS tree viewer/editor, and 6 progressive guided missions (stack `#203`, PRs `#199`–`#202`, closes `#37`, `#187`–`#198`).

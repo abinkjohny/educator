@@ -40,7 +40,7 @@ Rather than a static collection of notes, educator is being built incrementally 
 
 ## Project Status
 
-educator has completed **M0 — Repository Governance & Foundation**, **M1 — Design System & Theme Management**, **M2 — Homepage & Application Shell**, **M3 — Learning and Algorithm Engine**, **M4 — DSA Learning Lab**, **M5 — DAA Learning Lab**, **M6 — SMPS Path Search Lab**, **M7 — SMPS Optimization Lab**, **M8 — Advanced SMPS Lab**, and **M9 — Safe Virtual Linux Terminal**. **M10 — Exam & Interview Preparation** is next.
+educator has completed **M0 — Repository Governance & Foundation**, **M1 — Design System & Theme Management**, **M2 — Homepage & Application Shell**, **M3 — Learning and Algorithm Engine**, **M4 — DSA Learning Lab**, **M5 — DAA Learning Lab**, **M6 — SMPS Path Search Lab**, **M7 — SMPS Optimization Lab**, **M8 — Advanced SMPS Lab**, **M9 — Safe Virtual Linux Terminal**, and **M10 — Exam & Interview Preparation** (`development`). **M11 — Progress & Identity** is next.
 
 | Milestone | Scope | Status |
 |---|---|---|
@@ -54,8 +54,8 @@ educator has completed **M0 — Repository Governance & Foundation**, **M1 — D
 | M7 | SMPS Optimization Lab (TSP and local/stochastic search) | Completed ([`#35`](https://github.com/abinkjohny/educator/issues/35)) |
 | M8 | Advanced SMPS Lab (Minimax, Alpha-Beta, AO*, Planning, CSP) | Completed ([`#36`](https://github.com/abinkjohny/educator/issues/36)) |
 | M9 | Safe Virtual Linux Terminal simulator | Completed ([`#37`](https://github.com/abinkjohny/educator/issues/37)) |
-| M10 | Exam & Interview Prep (Pen & Paper, quizzes, flashcards, matrix, glossary) | Next ([`#38`](https://github.com/abinkjohny/educator/issues/38)) |
-| M11 | Guest-first local persistence (and deferred optional WorkOS boundary) | Planned ([`#39`](https://github.com/abinkjohny/educator/issues/39)) |
+| M10 | Exam & Interview Prep (Pen & Paper, quizzes, flashcards, matrix, glossary) | Completed on `development` ([`#38`](https://github.com/abinkjohny/educator/issues/38)) |
+| M11 | Guest-first local persistence (and deferred optional WorkOS boundary) | Next ([`#39`](https://github.com/abinkjohny/educator/issues/39)) |
 | M12 | Documentation, QA audit, and public release readiness | Planned ([`#40`](https://github.com/abinkjohny/educator/issues/40)) |
 
 ## Screenshots
