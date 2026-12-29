@@ -44,9 +44,9 @@ describe("SMPS Path Search workspace", () => {
     const user = userEvent.setup();
     renderWorkspace("bfs");
 
-    const cell = screen.getByRole("gridcell", { name: /Row 0, column 0/i });
+    const cell = screen.getByRole("button", { name: /row 0, column 0,/ });
     await user.click(cell);
-    expect(cell).toHaveAttribute("aria-label", expect.stringContaining("wall"));
+    expect(cell).toHaveAccessibleName(/^WALL, wall, row 0, column 0/);
 
     await user.click(screen.getByRole("button", { name: "Unreachable Goal" }));
     const raceTable = screen.getByRole("table", {

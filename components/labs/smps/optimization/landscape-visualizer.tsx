@@ -186,75 +186,78 @@ export function LandscapeVisualizer({
   return (
     <div className="space-y-2">
       <div
-        role="grid"
+        role="table"
         aria-label={`${landscape.name} elevation grid`}
         className="grid gap-1.5 rounded-xl border border-border bg-surface-muted p-3"
         style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}
       >
-        {landscape.grid.map((rowValues, row) =>
-          rowValues.map((val, col) => {
-            const coord = { row, col };
-            const key = coordKey(coord);
-            const isCurrent = key === currentKey;
-            const isGlobal = key === globalKey;
-            const isBest = key === bestKey;
-            const isVisited = visitedSet.has(key);
-            const isTabu = tabuSet.has(key);
-            const isRidgeDiag = row === col;
+        {landscape.grid.map((rowValues, row) => (
+          <div key={row} role="row" className="contents">
+            {rowValues.map((val, col) => {
+              const coord = { row, col };
+              const key = coordKey(coord);
+              const isCurrent = key === currentKey;
+              const isGlobal = key === globalKey;
+              const isBest = key === bestKey;
+              const isVisited = visitedSet.has(key);
+              const isTabu = tabuSet.has(key);
+              const isRidgeDiag = row === col;
+              const marker = isGlobal ? "G" : isCurrent ? "CUR" : isTabu ? "T" : "";
 
-            return (
-              <button
-                key={key}
-                type="button"
-                role="gridcell"
-                aria-label={`Row ${row}, Col ${col}, elevation ${val}${isGlobal ? ", global max" : ""}${isCurrent ? ", current" : ""}${isTabu ? ", tabu" : ""}`}
-                onClick={() => onSelectStart?.(coord)}
-                className={cn(
-                  "relative flex h-12 cursor-pointer flex-col items-center justify-center rounded-md border text-xs font-mono transition-colors",
-                  isCurrent
-                    ? "border-2 font-bold"
-                    : isTabu
-                      ? "border-2 border-dashed"
-                      : "border",
-                )}
-                style={{
-                  backgroundColor: isCurrent
-                    ? "var(--ed-viz-current-bg)"
-                    : isGlobal
-                      ? "var(--ed-viz-goal-bg)"
-                      : isBest
-                        ? "var(--ed-viz-path-bg)"
-                        : isVisited
-                          ? "var(--ed-viz-frontier-bg)"
-                          : isRidgeDiag
-                            ? "var(--ed-viz-visited-bg)"
-                            : "var(--ed-viz-default-bg)",
-                  color: isCurrent
-                    ? "var(--ed-viz-current-fg)"
-                    : isGlobal
-                      ? "var(--ed-viz-goal-fg)"
-                      : isBest
-                        ? "var(--ed-viz-path-fg)"
-                        : isVisited
-                          ? "var(--ed-viz-frontier-fg)"
-                          : isRidgeDiag
-                            ? "var(--ed-viz-visited-fg)"
-                            : "var(--ed-viz-default-fg)",
-                  borderColor: isTabu
-                    ? "var(--ed-viz-conflict-border)"
-                    : isCurrent
-                      ? "var(--ed-viz-current-border)"
-                      : "var(--ed-viz-default-border)",
-                }}
-              >
-                <span>{val}</span>
-                <span className="text-[10px] leading-none opacity-80">
-                  {isGlobal ? "G" : isCurrent ? "CUR" : isTabu ? "T" : ""}
-                </span>
-              </button>
-            );
-          }),
-        )}
+              return (
+                <div key={key} role="cell" className="contents">
+                  <button
+                    type="button"
+                    aria-label={`${val}${marker && ` ${marker}`}, elevation ${val}, row ${row}, column ${col}${isGlobal ? ", global max" : ""}${isCurrent ? ", current" : ""}${isTabu ? ", tabu" : ""}`}
+                    onClick={() => onSelectStart?.(coord)}
+                    className={cn(
+                      "relative flex h-12 cursor-pointer flex-col items-center justify-center rounded-md border text-xs font-mono transition-colors",
+                      isCurrent
+                        ? "border-2 font-bold"
+                        : isTabu
+                          ? "border-2 border-dashed"
+                          : "border",
+                    )}
+                    style={{
+                      backgroundColor: isCurrent
+                        ? "var(--ed-viz-current-bg)"
+                        : isGlobal
+                          ? "var(--ed-viz-goal-bg)"
+                          : isBest
+                            ? "var(--ed-viz-path-bg)"
+                            : isVisited
+                              ? "var(--ed-viz-frontier-bg)"
+                              : isRidgeDiag
+                                ? "var(--ed-viz-visited-bg)"
+                                : "var(--ed-viz-default-bg)",
+                      color: isCurrent
+                        ? "var(--ed-viz-current-fg)"
+                        : isGlobal
+                          ? "var(--ed-viz-goal-fg)"
+                          : isBest
+                            ? "var(--ed-viz-path-fg)"
+                            : isVisited
+                              ? "var(--ed-viz-frontier-fg)"
+                              : isRidgeDiag
+                                ? "var(--ed-viz-visited-fg)"
+                                : "var(--ed-viz-default-fg)",
+                      borderColor: isTabu
+                        ? "var(--ed-viz-conflict-border)"
+                        : isCurrent
+                          ? "var(--ed-viz-current-border)"
+                          : "var(--ed-viz-default-border)",
+                    }}
+                  >
+                    <span>{val}</span>{" "}
+                    <span className="text-[10px] leading-none opacity-80">
+                      {marker}
+                    </span>
+                  </button>
+                </div>
+              );
+            })}
+          </div>
+        ))}
       </div>
       <Legend />
     </div>

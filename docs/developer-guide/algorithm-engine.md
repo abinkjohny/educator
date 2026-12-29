@@ -37,7 +37,7 @@ flowchart LR
 | File | Responsibility |
 |---|---|
 | `use-trace-playback.ts` | `useReducer` + leak-free timer cleanup + `prefers-reduced-motion` awareness |
-| `playback-controls.tsx` | Reset, Prev, Play/Pause/Replay, Next, scrubber, speed selector, Everyday/Exam narration, scoped keyboard shortcuts (`Space`, `ArrowLeft`/`Right`, `Home`/`End`). Check `canUseShortcut(event)` from `lib/keyboard.ts` before handling any page-level key |
+| `playback-controls.tsx` | Reset, Previous, Play/Pause/Replay, Next, scrubber, speed selector, Everyday/Exam narration, scoped keyboard shortcuts (`Space`, `ArrowLeft`/`Right`, `Home`/`End`). Check `canUseShortcut(event)` from `lib/keyboard.ts` before handling any page-level key |
 | `pseudocode-panel.tsx` | Numbered lines with active highlight, `▸` non-colour marker, and `aria-current="step"` |
 | `trace-table.tsx` | Generic column trace table supporting optional `revealedCount` for M10 Pen & Paper |
 | `viz-legend.tsx` | Renders full or filtered legends for all 11 semantic visualization states |
