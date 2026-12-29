@@ -6,6 +6,22 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-29
+
+Delivering the **M7 SMPS Optimization Lab** (`/smps/optimization`, 5 TSP Arena solvers, and 4 Local & Stochastic Search solvers on 1D/2D trap landscapes) with deterministic seeded execution (`createSeededRng`) and exact branch-and-bound optimality baselines (`n <= 9`) (stack `#164`, PRs `#160`–`#163`, closes `#35`, `#146`–`#159`).
+
+### Added
+
+- Shared SMPS TSP geometry/distance/tour helpers, 5 curated presets (incl. Crossing Trap, Classic 6, Clustered 10), and exact branch-and-bound oracle capped at `n <= 9` (`lib/algorithms/smps/optimization/tsp/`) (`#146`).
+- Five pure M3-traced TSP solvers using deterministic `createSeededRng`: Nearest Neighbor, 2-Opt, Simulated Annealing, Genetic Algorithm with exported `orderCrossoverOX`, and Ant Colony Optimization with pheromone overlay (`#147`–`#150`).
+- Local & Stochastic Search contracts, 4 trap landscapes (Local Maximum Trap, Flat Plateau, 2D Diagonal Ridge, Multi-Modal Rugged), and 4 traced solvers: Hill Climbing, Random-Restart, Simulated Annealing, and Tabu Search with aspiration criterion (`lib/algorithms/smps/optimization/local-search/`) (`#151`, `#152`).
+- Semantic-token editable `TspCanvas` (drag/add/remove cities), `ConvergenceChart`, `TspArenaPanel`, 1D/2D `LandscapeVisualizer`, unified workspaces, shared `SmpsTrackNav`, and 11 statically prerendered `/smps/optimization/**` routes (`#153`–`#156`).
+- Deterministic unit tests (incl. independent permutation oracle, OX invariants, trap proofs, `validateTraceInvariants`), workspace RTL component tests (`tests/smps/optimization-*.test.tsx`), and Zensical guides (`docs/user-guide/smps-optimization.md`, `docs/developer-guide/smps-optimization-contracts.md`) (`#157`–`#159`).
+
+### Changed
+
+- Added `SmpsTrackNav` across `/smps/path-search/**` and `/smps/optimization/**` pages and synced `README.md` / `docs/index.md` for M7 (`#156`, `#159`).
+
 ## [1.4.0] - 2026-12-29
 
 Delivering the **M6 SMPS Path Search Lab** (`/smps`, `/smps/path-search`, and 9 statically prerendered `/smps/path-search/[algorithm]` routes) with all nine uninformed, cost-optimal, and heuristic search algorithms on a shared editable 2D grid with live Algorithm Race comparison (stack `#143`, PRs `#139`–`#142`, closes `#34`, `#126`–`#138`).

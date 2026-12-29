@@ -8,6 +8,7 @@ import { TraceTable, type TraceTableColumn } from "@/components/engine/trace-tab
 import { useTracePlayback } from "@/components/engine/use-trace-playback";
 import { PracticeQuiz } from "@/components/labs/dsa/practice-quiz";
 import { AlgorithmRacePanel } from "@/components/labs/smps/path-search/algorithm-race-panel";
+import { SmpsTrackNav } from "@/components/labs/smps/smps-track-nav";
 import {
   SearchGridVisualizer,
   type GridEditTool,
@@ -305,6 +306,8 @@ export function PathSearchWorkspace({ slug }: PathSearchWorkspaceProps) {
         </div>
         <LearningModeSwitcher />
       </div>
+
+      <SmpsTrackNav active="path-search" />
 
       <nav
         aria-label="SMPS path search algorithms"

@@ -20,7 +20,7 @@ educator/
 │   ├── engine/            # Playback hook, controls, pseudocode, trace table, legend
 │   ├── labs/daa/          # Complexity SVG, Activity, Knapsack, N-Queens, Master Theorem UI
 │   ├── labs/dsa/          # Sorting bar & Binary Search visualizers, quiz, workspace
-│   ├── labs/smps/         # Editable search grid, Algorithm Race, 9-algo workspace
+│   ├── labs/smps/         # Path Search grid/race + TSP Arena & Local Search studio
 │   ├── learning/          # LearningModeProvider & LearningModeSwitcher
 │   ├── marketing/         # Public homepage sections, SiteHeader & SiteFooter
 │   ├── math/              # Theme-aware KaTeX MathFormula renderer
@@ -31,7 +31,7 @@ educator/
 ├── lib/
 │   ├── algorithms/daa/    # Complexity, Greedy, DP, Backtracking, Master Theorem
 │   ├── algorithms/dsa/    # Pure DSA sorting & Binary Search modules, presets, parser
-│   ├── algorithms/smps/   # 9 path-search modules, grid, heuristics, registry
+│   ├── algorithms/smps/   # Path Search (9), TSP Arena (5), Local & Stochastic (4)
 │   ├── engine/            # Pure TS contracts, metadata, trace, validator, RNG, playback
 │   ├── preview/           # Homepage preview delegating to shared Binary Search module
 │   └── ...                # theme, learning-mode, navigation, cn

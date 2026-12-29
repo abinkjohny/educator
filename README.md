@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/abinkjohny/educator/releases/tag/v1.4.0"><img src="https://img.shields.io/badge/release-v1.4.0-0d9488?style=flat-square" alt="Latest release v1.4.0" /></a>
+  <a href="https://github.com/abinkjohny/educator/releases/tag/v1.5.0"><img src="https://img.shields.io/badge/release-v1.5.0-0d9488?style=flat-square" alt="Latest release v1.5.0" /></a>
   <a href="#purpose"><img src="https://img.shields.io/badge/mode-Everyday%20%2B%20Exam-4b5563?style=flat-square" alt="Dual mode: Everyday and Exam" /></a>
   <a href="#usage"><img src="https://img.shields.io/badge/guest--first-no%20sign--in-111827?style=flat-square" alt="Guest-first, no sign-in required" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-0f62fe?style=flat-square" alt="Apache-2.0 License" /></a>
@@ -40,7 +40,7 @@ Rather than a static collection of notes, educator is being built incrementally 
 
 ## Project Status
 
-educator has completed **M0 — Repository Governance & Foundation**, **M1 — Design System & Theme Management**, **M2 — Homepage & Application Shell**, **M3 — Learning and Algorithm Engine**, **M4 — DSA Learning Lab**, **M5 — DAA Learning Lab**, and **M6 — SMPS Path Search Lab**. **M7 — SMPS Optimization Lab** is next.
+educator has completed **M0 — Repository Governance & Foundation**, **M1 — Design System & Theme Management**, **M2 — Homepage & Application Shell**, **M3 — Learning and Algorithm Engine**, **M4 — DSA Learning Lab**, **M5 — DAA Learning Lab**, **M6 — SMPS Path Search Lab**, and **M7 — SMPS Optimization Lab**. **M8 — Advanced SMPS Lab** is next.
 
 | Milestone | Scope | Status |
 |---|---|---|
@@ -51,8 +51,8 @@ educator has completed **M0 — Repository Governance & Foundation**, **M1 — D
 | M4 | DSA Learning Lab (sorting and binary search) | Completed ([`#32`](https://github.com/abinkjohny/educator/issues/32)) |
 | M5 | DAA Learning Lab (asymptotics, paradigms, Master Theorem) | Completed ([`#33`](https://github.com/abinkjohny/educator/issues/33)) |
 | M6 | SMPS Path Search Lab (9 search algorithms) | Completed ([`#34`](https://github.com/abinkjohny/educator/issues/34)) |
-| M7 | SMPS Optimization Lab (TSP and local/stochastic search) | Next ([`#35`](https://github.com/abinkjohny/educator/issues/35)) |
-| M8 | Advanced SMPS Lab (Minimax, Alpha-Beta, AO*, Planning, CSP) | Planned ([`#36`](https://github.com/abinkjohny/educator/issues/36)) |
+| M7 | SMPS Optimization Lab (TSP and local/stochastic search) | Completed ([`#35`](https://github.com/abinkjohny/educator/issues/35)) |
+| M8 | Advanced SMPS Lab (Minimax, Alpha-Beta, AO*, Planning, CSP) | Next ([`#36`](https://github.com/abinkjohny/educator/issues/36)) |
 | M9 | Safe Virtual Linux Terminal simulator | Planned ([`#37`](https://github.com/abinkjohny/educator/issues/37)) |
 | M10 | Exam & Interview Prep (Pen & Paper, quizzes, flashcards, matrix, glossary) | Planned ([`#38`](https://github.com/abinkjohny/educator/issues/38)) |
 | M11 | Guest-first local persistence (and deferred optional WorkOS boundary) | Planned ([`#39`](https://github.com/abinkjohny/educator/issues/39)) |
