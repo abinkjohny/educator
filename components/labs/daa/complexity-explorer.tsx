@@ -92,7 +92,7 @@ export function ComplexityExplorer() {
 
   return (
     <div className="space-y-6">
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         {ASYMPTOTIC_NOTATIONS.map((item) => (
           <Card key={item.id}>
             <CardHeader>
@@ -292,7 +292,7 @@ export function ComplexityExplorer() {
         </CardContent>
       </Card>
 
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         {COMPLEXITY_CASE_COMPARISON.map((item) => (
           <Card key={item.caseName}>
             <CardHeader>

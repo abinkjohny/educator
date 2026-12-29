@@ -19,7 +19,7 @@ export function VizLegend({
       className={cn(
         compact
           ? "flex flex-wrap items-center gap-2 text-xs"
-          : "grid gap-2 sm:grid-cols-2 lg:grid-cols-3",
+          : "grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3",
         className,
       )}
     >

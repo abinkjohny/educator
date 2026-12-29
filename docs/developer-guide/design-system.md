@@ -69,6 +69,13 @@ Components in `components/ui/` consume semantic Tailwind tokens exclusively (enf
 - `CodeBlock` (light/dark tokens + copy button with safe clipboard fallback)
 - `Dialog` (native HTML `<dialog>` with built-in focus trapping and Escape handling)
 
+## Responsive Layout
+
+Pages must fit from 320 px wide without scrolling sideways.
+
+- Give every grid a base column: `grid grid-cols-1 xl:grid-cols-12`, not `grid xl:grid-cols-12`. Without it, the grid grows to its widest child on phones (enforced by `tests/ui/responsive-grids.test.ts`).
+- Put wide content such as tables, trees, and search grids in its own `overflow-x-auto` container.
+
 ## Running Automated Tests
 
 ```bash

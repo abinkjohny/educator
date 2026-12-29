@@ -86,7 +86,7 @@ export function GlossaryWorkspace() {
           </CardContent>
         </Card>
       ) : (
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
           {filtered.map((item) => (
             <Card key={item.id} className="flex flex-col">
               <CardHeader className="pb-2">

@@ -107,7 +107,7 @@ function SortingLabPanel({
 
   return (
     <div className="space-y-4">
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
         <div className="space-y-4">
           <ArrayBarVisualizer
             state={currentStep.state}
@@ -201,7 +201,7 @@ function BinarySearchLabPanel({
 
   return (
     <div className="space-y-4">
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
         <div className="space-y-4">
           <BinarySearchVisualizer
             values={values}
@@ -257,7 +257,7 @@ function MetadataTabs({ metadata }: { metadata: DsaAlgorithmMetadata }) {
       id: "overview",
       label: "Everyday vs Exam",
       content: (
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <div
             className={cn(
               "space-y-2 rounded-lg border p-4",
@@ -360,7 +360,7 @@ function MetadataTabs({ metadata }: { metadata: DsaAlgorithmMetadata }) {
             <strong>Assumptions:</strong> {metadata.complexity.assumptions}
           </p>
 
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <div className="space-y-2 rounded-lg border border-border bg-surface-muted p-3">
               <h4 className="text-xs font-semibold uppercase tracking-wide text-foreground">
                 Common Exam Mistakes

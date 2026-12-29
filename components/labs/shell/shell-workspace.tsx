@@ -87,7 +87,7 @@ export function ShellWorkspace() {
         </div>
       </div>
 
-      <div className="grid gap-6 xl:grid-cols-12">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
         <div className="space-y-4 xl:col-span-8">
           <TerminalPanel
             cwd={vfs.cwd}
