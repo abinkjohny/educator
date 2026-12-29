@@ -41,7 +41,7 @@ const TRACKS = [
     href: "/shell",
     title: "Safe Virtual Linux Terminal",
     milestone: "M9",
-    status: "planned",
+    status: "ready",
     icon: Terminal,
     summary:
       "Sandboxed browser-only filesystem simulator supporting pipes, redirection, click-to-build command composer, tree view, and guided missions.",
