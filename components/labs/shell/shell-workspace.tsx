@@ -23,6 +23,7 @@ export function ShellWorkspace() {
   const [transcript, setTranscript] = useState<ShellHistoryEntry[]>([]);
   const [allHistory, setAllHistory] = useState<ShellHistoryEntry[]>([]);
   const [selectedFile, setSelectedFile] = useState<string | null>("/home/student/welcome.txt");
+  const [resetCount, setResetCount] = useState(0);
 
   const runCommand = (raw: string) => {
     const trimmed = raw.trim();
@@ -51,7 +52,9 @@ export function ShellWorkspace() {
 
   const handleSaveFile = (path: string, content: string) => {
     const res = writeFile(vfs, path, content);
-    if (res.ok) setVfs(res.vfs);
+    if (!res.ok) return res.error;
+    setVfs(res.vfs);
+    return null;
   };
 
   const handleReset = () => {
@@ -60,6 +63,7 @@ export function ShellWorkspace() {
     setAllHistory([]);
     setDraft("");
     setSelectedFile("/home/student/welcome.txt");
+    setResetCount((count) => count + 1);
   };
 
   return (
@@ -106,6 +110,7 @@ export function ShellWorkspace() {
 
         <div className="xl:col-span-4">
           <VfsTreeViewer
+            key={resetCount}
             vfs={vfs}
             selectedPath={selectedFile}
             onSelectFile={setSelectedFile}
