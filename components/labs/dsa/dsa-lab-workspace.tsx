@@ -512,12 +512,6 @@ export function DsaLabWorkspace({ slug }: DsaLabWorkspaceProps) {
     <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="space-y-2">
-          <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="success">DSA Lab · M4</Badge>
-            <Badge variant="neutral">
-              {isSearch ? "Searching" : "Sorting"}
-            </Badge>
-          </div>
           <h1 className="text-3xl font-bold tracking-tight text-foreground">
             {metadata.name}
           </h1>

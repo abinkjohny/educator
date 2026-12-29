@@ -2,7 +2,7 @@
 
 Welcome to the official documentation for **educator**, an open-source interactive Computer Science learning and examination preparation platform.
 
-> **Current version:** `v1.2.0` (M0–M4) — **M5 (DAA Learning Lab)** is next.
+> **Current version:** `v1.3.0` (M0–M5) — **M6 (SMPS Path Search)** is next.
 
 ## Sections
 

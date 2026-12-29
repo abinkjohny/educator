@@ -1,16 +1,14 @@
 import Link from "next/link";
 import { ArrowRight, BookOpen } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import { GITHUB_REPO_URL } from "@/lib/navigation";
 import { InteractivePreview } from "@/components/marketing/interactive-preview";
 
 export function HeroSection() {
   return (
     <section className="relative border-b border-border bg-background">
-      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
+      <div className="w-full px-4 py-16 sm:px-6 sm:py-24 lg:px-10 xl:px-12">
         <div className="grid items-center gap-12 lg:grid-cols-12">
           <div className="space-y-6 lg:col-span-6">
-            <Badge variant="primary">Open Source · Apache-2.0 · Guest-First</Badge>
             <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
               Computer Science from first intuition to exam mastery.
             </h1>
@@ -37,10 +35,6 @@ export function HeroSection() {
                 <span>View on GitHub</span>
               </a>
             </div>
-            <p className="text-xs text-muted">
-              Active build: M0 Governance &amp; M1 Design System complete · M2
-              Homepage &amp; Application Shell
-            </p>
           </div>
 
           <div className="lg:col-span-6">

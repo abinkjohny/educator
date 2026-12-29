@@ -39,7 +39,7 @@ const STATE_LEGEND = [
 export function LabShowcaseSection() {
   return (
     <section id="labs" className="border-b border-border bg-surface py-16 sm:py-20">
-      <div className="mx-auto max-w-6xl space-y-10 px-4 sm:px-6">
+      <div className="w-full space-y-10 px-4 sm:px-6 lg:px-10 xl:px-12">
         <div className="max-w-2xl space-y-2">
           <p className="text-xs font-semibold uppercase tracking-wider text-primary-text">
             Interactive Laboratories

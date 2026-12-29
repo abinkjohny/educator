@@ -1,7 +1,6 @@
 import { LearningModeSwitcher } from "@/components/learning/learning-mode-switcher";
 import { ThemeSwitcher } from "@/components/theme/theme-switcher";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
-import { Badge } from "@/components/ui/badge";
 import {
   Card,
   CardContent,
@@ -15,7 +14,6 @@ export default function SettingsPage() {
   return (
     <div className="space-y-6">
       <div className="space-y-2">
-        <Badge variant="success">Live Preferences</Badge>
         <h1 className="text-3xl font-bold tracking-tight text-foreground">
           Settings
         </h1>

@@ -6,6 +6,36 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-29
+
+Delivering the **M5 DAA Learning Lab** (`/daa` and `/daa/[topic]`) with KaTeX math rendering (`MathFormula`), Asymptotic Complexity explorer (Big O / Ω / Θ and 8 growth classes), M3-traced Greedy (Activity Selection), Dynamic Programming (0/1 Knapsack), and Backtracking (N-Queens) modules, and the verified Master Theorem solver (`T(n) = aT(n/b) + Θ(n^d log^k n)`) (PRs `#120`–`#123`, closes `#33`, `#104`–`#115`).
+
+### Added
+
+- Integrated `katex@0.19.4` and `@types/katex@0.16.8` with a Light/Dark-compatible, SSR/client-safe `MathFormula` renderer enforcing `trust: false` (`components/math/math-formula.tsx`) (`#104`).
+- Added pure DAA contracts, presets, bounded numeric/interval parsers, and topic registry (`lib/algorithms/daa/{types,presets,index}.ts`) (`#105`, `#110`).
+- Added Asymptotic Complexity engine (Big O / Ω / Θ, best/avg/worst cases, 8 growth classes with overflow-safe `log10` and Stirling duration formatting) (`lib/algorithms/daa/complexity.ts`) (`#106`).
+- Added pure M3-traced DAA paradigm modules: Greedy Activity Selection with coin-change counterexample (`#107`), DP 0/1 Knapsack with traceback & pseudo-polynomial note (`#108`), and Backtracking N-Queens (`n=1..6`, exact counts) (`#109`).
+- Added verified Master Theorem solver (`T(n) = aT(n/b) + Θ(n^d log^k n)`, Cases 1–3, extended Case 2, regularity check, non-applicable gap example) (`#110`).
+- Added interactive DAA visualizers, Master Theorem UI, full-width `DaaLabWorkspace`, and statically prerendered `/daa` and `/daa/[topic]` routes (`#111`).
+- Added M5 mathematical verification tests (incl. brute-force oracles & `validateTraceInvariants`), `MathFormula`/workspace component tests, and Zensical guides (`docs/user-guide/daa-lab.md`, `docs/developer-guide/math-rendering.md`) (`#112`–`#114`).
+
+### Changed
+
+- Marked `/daa` as `ready` in `lib/navigation.ts` and on the homepage tracks grid (`#111`).
+- Synced `README.md` (KaTeX installed, M5 completed / M6 next) and `docs/index.md` (`#115`).
+
+## [1.2.1] - 2026-12-29 (Pre-release)
+
+UI layout polish pre-release fixing wide-screen horizontal margins, removing redundant page-header badges, compacting the footer, and cleaning up stale homepage labels.
+
+### Fixed
+
+- Expanded marketing header, footer, homepage sections, and application shell `<main>` to full fluid width (`w-full`) with responsive edge padding (`px-4 sm:px-6 lg:px-10 xl:px-12`) instead of `max-w-6xl` / `max-w-5xl` / `max-w-4xl` caps.
+- Removed pill badges from page headers on the homepage hero, `/dashboard`, `/settings`, `TrackPlaceholder`, and `/dsa` workspace.
+- Removed the duplicate logo from the marketing footer and reduced footer vertical padding (`py-10` → `py-4`).
+- Removed the stale M2-era `Active build` line from the homepage hero and updated the DSA card on the homepage tracks grid from `Planned · M4` to `Ready` (`Open lab`).
+
 ## [1.2.0] - 2026-12-29
 
 Delivering the **M4 DSA Learning Lab** (`/dsa` and `/dsa/[algorithm]`) with all 5 core sorting and searching modules built on the M3 algorithm engine, Everyday/Exam narration, edge-case presets, read-only Python reference templates, interactive practice quizzes, reference correctness & workspace tests, and Zensical documentation (PRs `#100`–`#103`, closes `#32`, `#88`–`#99`).

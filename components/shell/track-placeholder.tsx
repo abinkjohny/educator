@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { ArrowLeft, ExternalLink } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import {
   Card,
   CardContent,
@@ -32,7 +31,6 @@ export function TrackPlaceholder({
   return (
     <div className="space-y-6">
       <div className="space-y-2">
-        <Badge variant="info">Planned · Milestone {milestone}</Badge>
         <h1 className="text-3xl font-bold tracking-tight text-foreground">
           {title}
         </h1>
@@ -67,7 +65,8 @@ export function TrackPlaceholder({
         <CardHeader>
           <CardTitle>Planned Scope</CardTitle>
           <CardDescription>
-            Tracked openly on GitHub under issue #{issueNumber}.
+            Planned for Milestone {milestone} and tracked openly on GitHub under
+            issue #{issueNumber}.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
