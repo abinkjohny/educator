@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-29
+
+Delivering the **M8 Advanced SMPS Lab** (`/smps/advanced`) covering Adversarial Search (**Minimax**, **Alpha-Beta Pruning**), Decomposition & Planning (**AO\***, **Goal Stack Planning / Blocks World**), and Map Coloring CSP (**Backtracking**, **Forward Checking**, **MRV**) (stack `#184`, PRs `#180`–`#183`, closes `#36`, `#167`–`#179`).
+
 ### Added
 
 - Adversarial Search engine (`lib/algorithms/smps/advanced/adversarial/`): 3 textbook zero-sum game-tree presets with immutable leaf editing, M3-traced **Minimax** and **Alpha-Beta Pruning** with live `α`/`β` bounds, cutoff tracking, and equivalence comparison (`#167`–`#169`).

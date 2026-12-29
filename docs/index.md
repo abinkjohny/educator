@@ -2,7 +2,7 @@
 
 Welcome to the official documentation for **educator**, an open-source interactive Computer Science learning and examination preparation platform.
 
-> **Current version:** `v1.5.0` (M0–M7 released; **M8 Advanced SMPS** implemented on `development` — **M9 Virtual Linux Terminal** is next).
+> **Current version:** `v1.6.0` (M0–M8) — **M9 (Virtual Linux Terminal)** is next.
 
 ## Sections
 
