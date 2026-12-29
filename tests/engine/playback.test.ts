@@ -51,4 +51,25 @@ describe("M3 playback reducer", () => {
     expect(state.totalSteps).toBe(1);
     expect(state.status).toBe("complete");
   });
+
+  it("keeps playing on each timer tick until the last step", () => {
+    let state = playbackReducer(createInitialPlaybackState(4), { type: "PLAY" });
+
+    state = playbackReducer(state, { type: "TICK" });
+    expect(state).toMatchObject({ status: "playing", stepIndex: 1 });
+    state = playbackReducer(state, { type: "TICK" });
+    expect(state).toMatchObject({ status: "playing", stepIndex: 2 });
+    state = playbackReducer(state, { type: "TICK" });
+    expect(state).toMatchObject({ status: "complete", stepIndex: 3 });
+  });
+
+  it("ignores ticks unless playing, and pauses when stepped by hand", () => {
+    const idle = createInitialPlaybackState(4);
+    expect(playbackReducer(idle, { type: "TICK" })).toBe(idle);
+
+    const playing = playbackReducer(idle, { type: "PLAY" });
+    const stepped = playbackReducer(playing, { type: "STEP_FORWARD" });
+    expect(stepped).toMatchObject({ status: "paused", stepIndex: 1 });
+    expect(playbackReducer(stepped, { type: "TICK" })).toBe(stepped);
+  });
 });

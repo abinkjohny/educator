@@ -71,7 +71,44 @@ describe("M3 engine UI components", () => {
     expect(screen.getByText("Step 1 / 5")).toBeInTheDocument();
   });
 
-  it("auto-advances cleanly when playing and stops at completion", () => {
+  // Each tick needs its own act() so React re-renders between ticks, as it
+  // does in a browser. One large advance hides a timer that stops too early.
+  const tick = (ms: number) => act(() => vi.advanceTimersByTime(ms));
+
+  it.each([
+    ["0.5", 1400],
+    ["1", 700],
+    ["2", 350],
+    ["4", 175],
+  ])("plays one step per tick to the end at %sx", (speed, intervalMs) => {
+    vi.useFakeTimers();
+    render(
+      <LearningModeProvider>
+        <Harness />
+      </LearningModeProvider>,
+    );
+
+    fireEvent.change(screen.getByRole("combobox", { name: "Playback speed" }), {
+      target: { value: speed },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Play playback" }));
+
+    for (const step of [2, 3, 4]) {
+      tick(intervalMs);
+      expect(screen.getByText(`Step ${step} / 5`)).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "Pause playback" })).toBeInTheDocument();
+    }
+    tick(intervalMs);
+    expect(screen.getByText("Step 5 / 5")).toBeInTheDocument();
+    expect(screen.getByText("Replay")).toBeInTheDocument();
+  });
+
+  it.each([
+    ["Pause playback", "Step 3 / 5"],
+    ["Next step", "Step 4 / 5"],
+    ["Previous step", "Step 2 / 5"],
+    ["Reset playback", "Step 1 / 5"],
+  ])("stops the timer when %s is pressed", (name, expected) => {
     vi.useFakeTimers();
     render(
       <LearningModeProvider>
@@ -80,10 +117,13 @@ describe("M3 engine UI components", () => {
     );
 
     fireEvent.click(screen.getByRole("button", { name: "Play playback" }));
-    act(() => {
-      vi.advanceTimersByTime(700 * 5);
-    });
-    expect(screen.getByText("Step 5 / 5")).toBeInTheDocument();
+    tick(700);
+    tick(700);
+    fireEvent.click(screen.getByRole("button", { name }));
+    expect(screen.getByText(expected)).toBeInTheDocument();
+    tick(700);
+    tick(700);
+    expect(screen.getByText(expected)).toBeInTheDocument();
   });
 
   it("highlights active pseudocode line and respects TraceTable revealedCount", () => {
