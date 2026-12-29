@@ -9,8 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/abinkjohny/educator/releases/tag/v1.2.1"><img src="https://img.shields.io/badge/release-v1.2.1%20(pre--release)-0f62fe?style=flat-square" alt="Latest pre-release v1.2.1" /></a>
-  <a href="https://github.com/abinkjohny/educator/releases/tag/v1.2.0"><img src="https://img.shields.io/badge/stable-v1.2.0-0d9488?style=flat-square" alt="Stable release v1.2.0" /></a>
+  <a href="https://github.com/abinkjohny/educator/releases/tag/v1.3.0"><img src="https://img.shields.io/badge/release-v1.3.0-0d9488?style=flat-square" alt="Latest release v1.3.0" /></a>
   <a href="#purpose"><img src="https://img.shields.io/badge/mode-Everyday%20%2B%20Exam-4b5563?style=flat-square" alt="Dual mode: Everyday and Exam" /></a>
   <a href="#usage"><img src="https://img.shields.io/badge/guest--first-no%20sign--in-111827?style=flat-square" alt="Guest-first, no sign-in required" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-0f62fe?style=flat-square" alt="Apache-2.0 License" /></a>

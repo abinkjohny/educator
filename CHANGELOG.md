@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-29
+
+Delivering the **M5 DAA Learning Lab** (`/daa` and `/daa/[topic]`) with KaTeX math rendering (`MathFormula`), Asymptotic Complexity explorer (Big O / Ω / Θ and 8 growth classes), M3-traced Greedy (Activity Selection), Dynamic Programming (0/1 Knapsack), and Backtracking (N-Queens) modules, and the verified Master Theorem solver (`T(n) = aT(n/b) + Θ(n^d log^k n)`) (PRs `#120`–`#123`, closes `#33`, `#104`–`#115`).
+
 ### Added
 
 - Integrated `katex@0.19.4` and `@types/katex@0.16.8` with a Light/Dark-compatible, SSR/client-safe `MathFormula` renderer enforcing `trust: false` (`components/math/math-formula.tsx`) (`#104`).
