@@ -20,6 +20,7 @@ educator/
 │   ├── engine/            # Playback hook, controls, pseudocode, trace table, legend
 │   ├── labs/daa/          # Complexity SVG, Activity, Knapsack, N-Queens, Master Theorem UI
 │   ├── labs/dsa/          # Sorting bar & Binary Search visualizers, quiz, workspace
+│   ├── labs/prep/         # Pen & Paper, Practice/Matrix, Flashcards, Glossary UI
 │   ├── labs/shell/        # Sandboxed terminal, composer, VFS tree viewer, missions
 │   ├── labs/smps/         # Path Search, TSP/Local Search, Adversarial, AO*/Planning, CSP
 │   ├── learning/          # LearningModeProvider & LearningModeSwitcher
@@ -34,6 +35,7 @@ educator/
 │   ├── algorithms/dsa/    # Pure DSA sorting & Binary Search modules, presets, parser
 │   ├── algorithms/smps/   # Path Search (9), Optimization (9), Advanced SMPS (7)
 │   ├── engine/            # Pure TS contracts, metadata, trace, validator, RNG, playback
+│   ├── prep/              # Pen & Paper, Quizzes, Revision Matrix, Flashcards, Glossary
 │   ├── preview/           # Homepage preview delegating to shared Binary Search module
 │   ├── shell/             # Sandboxed VFS, parser, allowlist executor, missions, composer
 │   └── ...                # theme, learning-mode, navigation, cn

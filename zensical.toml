@@ -22,7 +22,8 @@ nav = [
       { "SMPS Path Search Lab" = "user-guide/smps-path-search.md" },
       { "SMPS Optimization Lab" = "user-guide/smps-optimization.md" },
       { "Advanced SMPS Lab" = "user-guide/smps-advanced.md" },
-      { "Safe Virtual Linux Terminal" = "user-guide/linux-terminal.md" }
+      { "Safe Virtual Linux Terminal" = "user-guide/linux-terminal.md" },
+      { "Exam & Interview Preparation" = "user-guide/exam-prep.md" }
     ]
   },
   {
