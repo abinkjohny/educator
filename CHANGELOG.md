@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-29
+
+Delivering the **M7 SMPS Optimization Lab** (`/smps/optimization`, 5 TSP Arena solvers, and 4 Local & Stochastic Search solvers on 1D/2D trap landscapes) with deterministic seeded execution (`createSeededRng`) and exact branch-and-bound optimality baselines (`n <= 9`) (stack `#164`, PRs `#160`–`#163`, closes `#35`, `#146`–`#159`).
+
 ### Added
 
 - Shared SMPS TSP geometry/distance/tour helpers, 5 curated presets (incl. Crossing Trap, Classic 6, Clustered 10), and exact branch-and-bound oracle capped at `n <= 9` (`lib/algorithms/smps/optimization/tsp/`) (`#146`).
