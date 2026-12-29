@@ -11,6 +11,7 @@ This section documents how **educator** is structured, configured, verified, and
 - **[Content Authoring](content-authoring.md)** — How to add algorithm modules, educational metadata, reference tests, and lab documentation.
 - **[Math Rendering (KaTeX)](math-rendering.md)** — Theme-aware KaTeX rendering, MathML accessibility, and trust boundaries.
 - **[SMPS Search Contracts](smps-search-contracts.md)** — Shared `SearchGrid`, deterministic tie-breaking, safety step caps, and Algorithm Race reuse.
+- **[SMPS Optimization Contracts](smps-optimization-contracts.md)** — Seeded `createSeededRng` determinism, TSP `orderCrossoverOX` invariant, exact oracle cap, and 1D/2D landscape traps.
 
 Upcoming Developer Guide topics will land alongside their milestones:
 - **M9:** Virtual Linux terminal parser and security boundary
