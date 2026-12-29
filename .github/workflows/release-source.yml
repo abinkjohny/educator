@@ -1,0 +1,30 @@
+name: Release Source
+
+# `staging` only takes release pull requests from this repository's
+# `development` branch. GitHub has no branch rule for that, so this job is a
+# required status check on `staging`.
+on:
+  pull_request:
+    branches:
+      - staging
+    # `edited` covers a pull request whose base is changed to `staging`.
+    types: [opened, synchronize, reopened, edited]
+
+permissions: {}
+
+jobs:
+  release-source:
+    name: Release Source
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Require development as the source branch
+        env:
+          SOURCE_REPOSITORY: ${{ github.event.pull_request.head.repo.full_name }}
+          SOURCE_BRANCH: ${{ github.event.pull_request.head.ref }}
+        run: |
+          if [ "$SOURCE_REPOSITORY" != "$GITHUB_REPOSITORY" ] || [ "$SOURCE_BRANCH" != "development" ]; then
+            echo "::error::staging only takes pull requests from development. Target development instead."
+            exit 1
+          fi
+          echo "Release pull request from development."
