@@ -18,7 +18,8 @@ nav = [
       { "Navigation & Workspace" = "user-guide/navigation.md" },
       { "Appearance & Accessibility" = "user-guide/appearance.md" },
       { "DSA Learning Lab" = "user-guide/dsa-lab.md" },
-      { "DAA Learning Lab" = "user-guide/daa-lab.md" }
+      { "DAA Learning Lab" = "user-guide/daa-lab.md" },
+      { "SMPS Path Search Lab" = "user-guide/smps-path-search.md" }
     ]
   },
   {
@@ -29,7 +30,8 @@ nav = [
       { "Design System & Themes" = "developer-guide/design-system.md" },
       { "Algorithm Engine" = "developer-guide/algorithm-engine.md" },
       { "Content Authoring" = "developer-guide/content-authoring.md" },
-      { "Math Rendering (KaTeX)" = "developer-guide/math-rendering.md" }
+      { "Math Rendering (KaTeX)" = "developer-guide/math-rendering.md" },
+      { "SMPS Search Contracts" = "developer-guide/smps-search-contracts.md" }
     ]
   }
 ]
