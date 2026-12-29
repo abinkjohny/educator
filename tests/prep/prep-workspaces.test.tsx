@@ -69,6 +69,32 @@ describe("M10 Exam & Interview Preparation workspaces", () => {
     expect(screen.getByText(/Card 1 \/ 1/i)).toBeInTheDocument();
   });
 
+  it("uses flashcard shortcuts without a click, but never takes keys from a focused control", async () => {
+    const user = userEvent.setup();
+    wrap(<FlashcardsWorkspace />);
+
+    await user.keyboard(" ");
+    expect(screen.getByRole("button", { name: "Hide answer" })).toBeInTheDocument();
+    await user.keyboard("{ArrowRight}");
+    expect(screen.getByText(/Card 2 \//)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Reveal answer" })).toBeInTheDocument();
+
+    screen.getByRole("button", { name: "Mark known" }).focus();
+    await user.keyboard(" ");
+    expect(screen.getByText("Known: 1")).toBeInTheDocument();
+    expect(screen.getByText(/Card 3 \//)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Reveal answer" })).toBeInTheDocument();
+
+    screen.getByRole("combobox", { name: "Flashcard track filter" }).focus();
+    await user.keyboard("{ArrowRight}");
+    expect(screen.getByText(/Card 3 \//)).toBeInTheDocument();
+
+    screen.getByRole("radio", { name: "Everyday" }).focus();
+    await user.keyboard("{ArrowRight}");
+    expect(screen.getByRole("radio", { name: "Exam / Interview" })).toBeChecked();
+    expect(screen.getByText(/Card 3 \//)).toBeInTheDocument();
+  });
+
   it("filters Glossary live by search query and track", async () => {
     const user = userEvent.setup();
     wrap(<GlossaryWorkspace />);
