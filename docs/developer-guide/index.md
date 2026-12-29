@@ -9,6 +9,7 @@ This section documents how **educator** is structured, configured, verified, and
 - **[Design System & Themes](design-system.md)** — Brand palette, CSS token flow, Light/Dark/System theme provider, visualization states, UI primitives, and test commands.
 - **[Algorithm Engine](algorithm-engine.md)** — Pure execution contracts, immutable trace builder, playback hook, shared UI controls, and contributor checklist.
 - **[Content Authoring](content-authoring.md)** — How to add algorithm modules, educational metadata, reference tests, and lab documentation.
+- **[Math Rendering (KaTeX)](math-rendering.md)** — Theme-aware KaTeX rendering, MathML accessibility, and trust boundaries.
 
 Upcoming Developer Guide topics will land alongside their milestones:
 - **M9:** Virtual Linux terminal parser and security boundary

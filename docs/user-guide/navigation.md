@@ -16,7 +16,7 @@ All 11 workspace routes share a collapsible desktop sidebar, responsive tablet/m
 |---|---|---|
 | `/dashboard` | Hub linking every track, prep tool, and settings | M2 (Ready) |
 | `/dsa` | Sorting algorithms & Binary Search (`/dsa/[algorithm]`) | M4 (Ready) |
-| `/daa` | Complexity, Greedy, DP, Backtracking & Master Theorem | M5 (Planned) |
+| `/daa` | Complexity, Greedy, DP, Backtracking & Master Theorem (`/daa/[topic]`) | M5 (Ready) |
 | `/smps` | Path search (9 algos), TSP, local search, Minimax, AO*, planning & CSP | M6–M8 (Planned) |
 | `/shell` | Safe virtual Linux terminal simulator | M9 (Planned) |
 | `/pen-and-paper` | Hand-solved trace tables & reveal-next-step practice | M10 (Planned) |
