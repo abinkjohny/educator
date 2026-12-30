@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+
+- Browser tests run on every pull request. They play a trace, save a shell file, use a lab by keyboard, reload in the dark theme, and check every page for sideways scrolling, console errors, and serious accessibility issues (#253).
+
 ### Fixed
 
 - Play now runs algorithm traces to the final step in labs and the homepage preview. Manual navigation still stops playback (#246).
