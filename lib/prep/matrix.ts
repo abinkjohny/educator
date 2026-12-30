@@ -14,6 +14,7 @@ import { LOCAL_SEARCH_ALGORITHMS } from "@/lib/algorithms/smps/optimization/loca
 import { TSP_SOLVERS } from "@/lib/algorithms/smps/optimization/tsp";
 import { PATH_SEARCH_ALGORITHMS } from "@/lib/algorithms/smps/path-search";
 import type { AlgorithmMetadata } from "@/lib/engine/metadata";
+import type { PageHref } from "@/lib/navigation";
 import type { PrepTrack, RevisionMatrixRow } from "@/lib/prep/types";
 
 function fmtGuarantee(g?: { value: boolean | "conditional" }): string {
@@ -26,7 +27,7 @@ function fmtGuarantee(g?: { value: boolean | "conditional" }): string {
 function toRow(
   meta: AlgorithmMetadata,
   track: PrepTrack,
-  labHref: string,
+  labHref: PageHref,
 ): RevisionMatrixRow {
   return {
     id: meta.id,

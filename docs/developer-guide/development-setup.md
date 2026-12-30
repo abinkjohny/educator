@@ -50,10 +50,10 @@ The command builds the app and serves it on port `3100`. To skip the build while
 | File | What it checks |
 |---|---|
 | `e2e/journeys.spec.ts` | Playing a trace, saving a shell file, using a lab with **Tab** and **Space** only, reloading in the dark theme, and dragging and adding TSP cities |
-| `e2e/pages.spec.ts` | Every page: no sideways scrolling or console errors at 320 px and 390 px, and no critical or serious [axe](https://github.com/dequelabs/axe-core) issue in either theme |
-| `e2e/routes.ts` | The list of pages, built from the navigation and algorithm registries |
+| `e2e/pages.spec.ts` | Every page: no sideways scrolling or console errors at 320 px and 390 px, no links to missing pages, and no critical or serious [axe](https://github.com/dequelabs/axe-core) issue in either theme |
+| `e2e/routes.ts` | The addresses to visit, taken from the [page list](content-authoring.md#adding-a-page) |
 
-- **New pages:** entries added to a registry are covered automatically. A page outside the registries must be added to `e2e/routes.ts`; `bun run test` fails until it is.
+- **New pages:** every page in the page list is covered automatically.
 - **Accessibility issues:** fix them instead of turning a rule off. If one has to wait, exclude only that rule on that page and add the issue number in a comment.
 - **Failures in CI:** download **browser-test-report** from the run's summary page, then open a trace with `bunx playwright show-trace <path to trace.zip>`.
 

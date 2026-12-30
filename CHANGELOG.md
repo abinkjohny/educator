@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Ver
 
 ## [Unreleased]
 
+### Added
+
+- Every page is now described once, in one list that the sidebar, browser tests, and later page titles and breadcrumbs share. Type checking rejects links to pages that don't exist, and tests fail if the list and the real pages differ (#255).
+
 ## [1.9.0] - 2026-12-30 (Pre-release)
 
 Completes **M10.1 Stabilisation**: repairs to playback, the terminal lab, keyboard use, phone layout, and accessibility found after v1.8.0, with browser tests so they stay fixed (closes #243).

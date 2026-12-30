@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { cn } from "@/lib/cn";
+import type { PageHref } from "@/lib/navigation";
 
 export type SmpsTrackId =
   | "path-search"
@@ -12,7 +13,7 @@ export type SmpsTrackId =
 const SMPS_TRACKS: readonly {
   readonly id: SmpsTrackId;
   readonly label: string;
-  readonly href: string;
+  readonly href: PageHref;
 }[] = [
   { id: "path-search", label: "Path Search (9)", href: "/smps/path-search" },
   { id: "tsp", label: "TSP Arena (5)", href: "/smps/optimization/tsp/nearest-neighbor" },
