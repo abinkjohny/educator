@@ -249,7 +249,7 @@ export function LandscapeVisualizer({
                     }}
                   >
                     <span>{val}</span>{" "}
-                    <span className="text-[10px] leading-none opacity-80">
+                    <span className="text-[10px] leading-none">
                       {marker}
                     </span>
                   </button>

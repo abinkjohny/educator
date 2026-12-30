@@ -166,7 +166,7 @@ export function SearchGridVisualizer({
                     >
                       <span className="text-[10px] font-bold leading-none">{text}</span>{" "}
                       {detail ? (
-                        <span className="mt-0.5 tabular-nums text-[8px] leading-none opacity-85">
+                        <span className="mt-0.5 tabular-nums text-[8px] leading-none">
                           {detail}
                         </span>
                       ) : null}

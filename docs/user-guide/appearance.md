@@ -14,7 +14,7 @@ educator supports three appearance modes so you can read, study, and trace algor
 
 ## Accessibility Design
 
-- **Contrast:** Text and UI token pairs are verified automatically against WCAG AA contrast targets in both Light and Dark modes.
+- **Contrast:** Every text colour is checked automatically on every surface against the WCAG AA target (4.5:1) in both Light and Dark modes. Small labels, such as `CUR` and board coordinates, are shown at full strength.
 - **Colour is never the only cue:** Algorithm states pair colour with text labels (`OPEN`, `CLOSED`, `PATH`, `S`, `G`, `WALL`), border styles (dashed, dotted, bold), and textures (diagonal hatch, cross-hatch, dot grid).
 - **Reduced motion:** Enabling *Reduce Motion* in your operating system automatically minimizes transitions and animations across educator.
 - **Keyboard focus:** Interactive controls provide visible high-contrast focus outlines (`:focus-visible`).

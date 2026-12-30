@@ -76,6 +76,11 @@ Pages must fit from 320 px wide without scrolling sideways.
 - Give every grid a base column: `grid grid-cols-1 xl:grid-cols-12`, not `grid xl:grid-cols-12`. Without it, the grid grows to its widest child on phones (enforced by `tests/ui/responsive-grids.test.ts`).
 - Put wide content such as tables, trees, and search grids in its own `overflow-x-auto` container.
 
+## Readable Text
+
+- Use the text tokens at full strength. Don't fade text with `opacity-*` classes: the contrast checks can't see the result (enforced by `tests/theme/theme-tokens.test.ts`).
+- To make a label quieter, use `text-muted` or a smaller size.
+
 ## Boards and Grids for Screen Readers
 
 - Use `role="table"` with `role="row"` and `role="cell"` for boards and search grids. `role="grid"` promises arrow-key movement between cells, so use it only if you add that.
@@ -91,7 +96,7 @@ bun run test
 
 The test suite (`vitest` + React Testing Library + `jsdom`) checks:
 
-- 1:1 token parity and WCAG AA contrast (`>= 4.5:1` text, `>= 3.0:1` UI boundaries/focus ring) across Light, Dark, and all 11 visualization states
+- 1:1 token parity and WCAG AA contrast (`>= 4.5:1` for every text token on every surface, `>= 3.0:1` UI boundaries/focus ring) across Light, Dark, and all 11 visualization states, including labels on hatch and dot patterns
 - Absence of hard-coded hex colours in `components/`
 - Theme resolution, blocked-storage resilience, live OS preference changes, cross-tab sync, pre-hydration script execution, and keyboard navigation
 - Core UI primitive rendering, ARIA attributes, and keyboard interactions
