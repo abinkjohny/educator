@@ -43,12 +43,14 @@ educator/
 ├── styles/
 │   ├── tokens.css         # Base brand, type, spacing, radii & motion tokens
 │   └── themes/            # light.css, dark.css, visualization.css
+├── e2e/                   # Playwright journeys, phone layout & axe checks
 ├── tests/                 # Vitest + React Testing Library + WCAG contrast tests
 ├── AGENTS.md              # Next.js generated agent guidance
 ├── LICENSE                # Apache License 2.0
 ├── NOTICE                 # Copyright 2026 BrightMinds Academy
 ├── next.config.ts         # Turbopack, cacheComponents, partialPrefetching
 ├── package.json           # Scripts, Bun pin, Apache-2.0 metadata
+├── playwright.config.ts   # Browser test configuration
 ├── tsconfig.json          # Strict TypeScript config (@/* -> ./*)
 ├── vitest.config.ts       # Vitest + jsdom configuration
 └── zensical.toml          # Zensical documentation configuration
@@ -60,7 +62,8 @@ educator/
 - **React `19.3.1`** and **React DOM `19.3.1`**
 - **TypeScript `^5`** with `strict: true`
 - **Tailwind CSS `4.3.3`** via `@tailwindcss/turbopack`
-- **Lucide React `^1.96.0`** and **Zustand `^5.1.1`** (used selectively)
+- **Lucide React `^1.96.0`** for icons
+- State lives in React state and context. Zustand is installed but not used, and [#262](https://github.com/abinkjohny/educator/issues/262) removes it
 
 ## Engineering Principles
 
@@ -71,13 +74,15 @@ educator/
 5. Never execute arbitrary user-provided shell commands or Python code.
 6. Use semantic CSS custom properties mapped through Tailwind CSS 4 `@theme inline` (implemented in M1).
 
-## Planned Delivery Workflow
+## Delivery Workflow
 
 ```mermaid
 flowchart LR
   Issue["GitHub Issue (M0-M12)"] --> Branch["Feature / Chore / Docs Branch"]
   Branch --> PR["PR targeting development"]
-  PR --> CI["CI: Quality Gates & Docs Build"]
+  PR --> CI["CI: Quality Gates, Browser Tests & Docs Build"]
   CI --> Merge["Rebase and merge into development"]
   Merge --> Release["Release PR (merge commit): development -> staging"]
 ```
+
+The rules for branches, versions, and releases are in [CONTRIBUTING](https://github.com/abinkjohny/educator/blob/development/.github/CONTRIBUTING.md#branch-strategy).

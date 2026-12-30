@@ -40,6 +40,8 @@ Rather than a static collection of notes, educator is being built incrementally 
 
 ## Project Status
 
+> **educator is in pre-release until v2.0.0.** You can use every lab, but some examples are still being corrected (M10.3), and the accessibility, security, and performance audits (M12) aren't done yet.
+
 educator has completed **M0 — Repository Governance & Foundation**, **M1 — Design System & Theme Management**, **M2 — Homepage & Application Shell**, **M3 — Learning and Algorithm Engine**, **M4 — DSA Learning Lab**, **M5 — DAA Learning Lab**, **M6 — SMPS Path Search Lab**, **M7 — SMPS Optimization Lab**, **M8 — Advanced SMPS Lab**, **M9 — Safe Virtual Linux Terminal**, and **M10 — Exam & Interview Preparation**. **M11 — Progress & Identity** is next.
 
 | Milestone | Scope | Status |
@@ -60,7 +62,7 @@ educator has completed **M0 — Repository Governance & Foundation**, **M1 — D
 
 ## Screenshots
 
-No product screenshots yet. Screenshots will be added once the design system (M1) and homepage/application shell (M2) are implemented.
+There are no product screenshots yet. They will be added before v2.0.0 ([`#233`](https://github.com/abinkjohny/educator/issues/233)).
 
 ## Technology Stack
 
@@ -73,7 +75,7 @@ No product screenshots yet. Screenshots will be added once the design system (M1
 | Language | TypeScript `^5` (`strict: true`) |
 | Styling | Tailwind CSS `4.3.3` (`@tailwindcss/turbopack`) |
 | Icons | Lucide React `^1.96.0` |
-| State | Zustand `^5.1.1` (used selectively alongside React state) |
+| State | React state and context |
 | Package Manager | Bun `1.3.14` |
 | Linting | ESLint `^10` (`eslint-config-next@16.5.3`) |
 | Testing | Vitest `5.1.2`, React Testing Library `16.3.3`, `jsdom` `31.3.0` |
@@ -83,7 +85,6 @@ No product screenshots yet. Screenshots will be added once the design system (M1
 
 ### Planned in upcoming milestones
 
-- **Additional Visualization:** Canvas, D3 selectively (planned in M6+)
 - **Authentication:** WorkOS AuthKit (explicitly deferred; guest access remains mandatory)
 
 ## Installation
@@ -129,7 +130,7 @@ Open [http://localhost:3000](http://localhost:3000) to view the running applicat
 
 ## Usage
 
-Visit `/` for the public Educator landing page featuring the interactive Binary Search preview, `/dashboard` for the 11-route learning shell, `/dsa` for the **DSA Learning Lab** (sorting & Binary Search), `/daa` for the **DAA Learning Lab** (Asymptotic Complexity, Greedy Activity Selection, DP 0/1 Knapsack, Backtracking N-Queens, and the KaTeX-powered Master Theorem solver), or `/smps` for the **SMPS Path Search Lab** (all 9 search algorithms on an editable grid with Algorithm Race comparison). Configure appearance and explanation-depth preferences at `/settings`.
+Visit `/` for the public Educator landing page featuring the interactive Binary Search preview, `/dashboard` for the 11-route learning shell, `/dsa` for the **DSA Learning Lab** (sorting & Binary Search), `/daa` for the **DAA Learning Lab** (Asymptotic Complexity, Greedy Activity Selection, DP 0/1 Knapsack, Backtracking N-Queens, and the KaTeX-powered Master Theorem solver), or `/smps` for the **SMPS Labs** (path search on an editable grid, optimization, and advanced topics). `/shell` is the **simulated Linux terminal**, and `/pen-and-paper`, `/practice`, `/flashcards`, and `/glossary` cover **exam and interview preparation**. Configure appearance and explanation-depth preferences at `/settings`.
 
 ## Documentation
 
@@ -139,10 +140,9 @@ The official documentation platform uses **Zensical** (User Guide + Developer Gu
 
 educator uses an **issue-first, PR-based** workflow:
 
-- **Default branch:** `development` (active integration)
-- **Stable branch:** `staging` (release PRs from `development` → `staging`)
-- **Merge strategy:** Rebase and merge into `development` (linear history enforced); merge commit when promoting `development` → `staging`
+- **Pull requests** go to `development`. `staging` holds the latest release.
 - **Commit style:** Conventional Commits (`<type>(<scope>): <description>`) with `Refs #N` / `Closes #N`
+- **Rules** for branches, merging, versions, and closing issues are in [CONTRIBUTING.md](.github/CONTRIBUTING.md#branch-strategy)
 
 Track open work in [GitHub Issues](https://github.com/abinkjohny/educator/issues) and [Milestones](https://github.com/abinkjohny/educator/milestones). See [CONTRIBUTING.md](.github/CONTRIBUTING.md), [CODE_OF_CONDUCT.md](.github/CODE_OF_CONDUCT.md), [SUPPORT.md](.github/SUPPORT.md), [SECURITY.md](.github/SECURITY.md), and [CHANGELOG.md](CHANGELOG.md).
 
