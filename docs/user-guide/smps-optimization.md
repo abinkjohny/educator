@@ -19,7 +19,7 @@ Route: `/smps/optimization/tsp/[algorithm]`
 ### Interactive Controls
 
 - **Presets:** Crossing Trap (8 cities), Classic Exam (6), Tiny Intro (4), Perimeter Ring (8), and Clustered Hubs (10).
-- **City Editor:** Switch between **Drag city** (pointer events), **Click to add**, and **Click to remove**, plus quick **Add city**, **Remove city**, and **Reset map** buttons.
+- **City Editor:** Switch between **Drag city** (pointer events), **Click to add**, and **Click to remove**, plus quick **Add city**, **Remove city**, and **Reset map** buttons. A city dropped or added outside the grid goes to its nearest edge.
 - **City Position:** Choose a city under **Selected city**, then type its **X position** and **Y position** or change them with the **Up** and **Down** arrow keys. No mouse is needed. Positions go from `6` to `94`, starting at the top left; a number outside that range moves to the nearest limit when you leave the field.
 - **Exact Optimality Baseline:** For maps with **`n <= 9`** cities, an exact branch-and-bound solver displays the true minimum tour length and each solver's `% gap vs exact` in the **TSP Arena Comparison** table. Above `9` cities, the exact baseline pauses (`n > 9`) to keep the browser instantaneous.
 - **Deterministic Seed:** Enter any integer seed (default `42`) or click **Next seed** to compare stochastic trajectories fairly.

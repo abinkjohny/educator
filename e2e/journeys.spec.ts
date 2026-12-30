@@ -95,3 +95,45 @@ test("reloads in the chosen dark theme without a light flash", async ({ page }) 
   expect(frames.length).toBeGreaterThan(0);
   expect([...new Set(frames)]).toEqual([dark]);
 });
+
+for (const width of [1280, 390]) {
+  test(`keeps TSP cities under the pointer at ${width} px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await open(page, "/smps/optimization/tsp/nearest-neighbor");
+    const map = page.getByRole("img", { name: /^TSP city map/ });
+    const cityCentre = async (label: string) => {
+      const city = map.locator("g").filter({ hasText: new RegExp(`^${label}$`) });
+      const box = await city.locator("circle").last().boundingBox();
+      if (!box) throw new Error(`City ${label} is not on the map`);
+      return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+    };
+    const expectCityAt = async (label: string, x: number, y: number) => {
+      await expect
+        .poll(async () => {
+          const centre = await cityCentre(label);
+          return Math.max(Math.abs(centre.x - x), Math.abs(centre.y - y));
+        })
+        .toBeLessThan(1);
+    };
+
+    // City F is near the right edge, where the pointer and the city once drifted apart.
+    await map.scrollIntoViewIfNeeded();
+    const start = await cityCentre("F");
+    await page.mouse.move(start.x, start.y);
+    await page.mouse.down();
+    for (const [dx, dy] of [[4, 0], [-30, 25]]) {
+      await page.mouse.move(start.x + dx, start.y + dy);
+      await expectCityAt("F", start.x + dx, start.y + dy);
+    }
+    await page.mouse.up();
+
+    await page.getByRole("button", { name: "Click to add" }).click();
+    await map.scrollIntoViewIfNeeded();
+    const box = await map.boundingBox();
+    if (!box) throw new Error("The map is not visible");
+    const x = box.x + box.width / 2 + box.height * 0.35;
+    const y = box.y + box.height / 2;
+    await page.mouse.click(x, y);
+    await expectCityAt("I", x, y);
+  });
+}
