@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Ver
 
 ## [Unreleased]
 
+## [1.9.0] - 2026-12-30 (Pre-release)
+
+Completes **M10.1 Stabilisation**: repairs to playback, the terminal lab, keyboard use, phone layout, and accessibility found after v1.8.0, with browser tests so they stay fixed (closes #243).
+
 ### Added
 
 - Browser tests run on every pull request. They play a trace, save a shell file, use a lab by keyboard, reload in the dark theme, and check every page for sideways scrolling, console errors, and serious accessibility issues (#253).
