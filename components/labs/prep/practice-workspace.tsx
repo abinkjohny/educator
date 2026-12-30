@@ -156,7 +156,7 @@ export function PracticeWorkspace() {
                             ) : null}
                           </div>
                           {pick !== undefined && (isPicked || isRight) ? (
-                            <p className="mt-1 text-xs opacity-90">{opt.explanation}</p>
+                            <p className="mt-1 text-xs">{opt.explanation}</p>
                           ) : null}
                         </button>
                       );

@@ -136,7 +136,7 @@ export function NQueensBoardVisualizer({
                     ) : isTesting ? (
                       <span className="font-bold">?</span>
                     ) : (
-                      <span className="text-[9px] opacity-55">
+                      <span className="text-[9px]">
                         {r},{c}
                       </span>
                     )}

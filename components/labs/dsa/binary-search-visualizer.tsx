@@ -126,13 +126,12 @@ export function BinarySearchVisualizer({
                   className={cn(
                     "flex w-full flex-col items-center justify-center rounded-lg px-2.5 py-2.5 text-center transition-colors",
                     meta.className,
-                    isEliminated && "opacity-65",
                   )}
                 >
                   <span className="tabular-nums font-mono text-sm font-semibold">
                     {value}
                   </span>
-                  <span className="font-mono text-[10px] leading-tight opacity-85">
+                  <span className="font-mono text-[10px] leading-tight">
                     {isFound ? "✓" : meta.marker || `[${idx}]`}
                   </span>
                 </div>

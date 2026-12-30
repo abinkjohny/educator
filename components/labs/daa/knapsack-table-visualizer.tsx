@@ -114,7 +114,7 @@ export function KnapsackTableVisualizer({
                       >
                         <div className="font-semibold">{val}</div>
                         {marker ? (
-                          <div className="text-[9px] leading-none opacity-85">
+                          <div className="text-[9px] leading-none">
                             {marker}
                           </div>
                         ) : null}

@@ -86,12 +86,12 @@ export function InteractivePreview() {
               <div
                 key={value}
                 role="listitem"
-                className={`flex flex-col items-center justify-center rounded-lg px-1 py-2 text-center transition-colors ${meta.className} ${isEliminated ? "opacity-65" : ""}`}
+                className={`flex flex-col items-center justify-center rounded-lg px-1 py-2 text-center transition-colors ${meta.className}`}
               >
                 <span className="tabular-nums font-mono text-xs font-semibold sm:text-sm">
                   {value}
                 </span>
-                <span className="text-[10px] leading-tight opacity-85">
+                <span className="text-[10px] leading-tight">
                   {meta.marker || `[${idx}]`}
                 </span>
               </div>
