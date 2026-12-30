@@ -16,7 +16,27 @@ function fileNode(name: string, content: string): VfsFile {
 }
 
 function dirNode(name: string, children: Record<string, VfsNode>): VfsDir {
-  return { kind: "dir", name, children, modifiedAt: SEED_TIME };
+  return { kind: "dir", name, children: copyEntries(children), modifiedAt: SEED_TIME };
+}
+
+/**
+ * Copies folder entries into an object with no prototype, so that names such as
+ * `__proto__` are stored like any other name.
+ */
+function copyEntries(children: Readonly<Record<string, VfsNode>>): Record<string, VfsNode> {
+  return Object.assign(Object.create(null), children);
+}
+
+/** Finds an entry by name, ignoring built-in object names such as `constructor`. */
+function getEntry(dir: VfsDir, name: string): VfsNode | undefined {
+  return Object.hasOwn(dir.children, name) ? dir.children[name] : undefined;
+}
+
+/** Returns a copy of the folder with the entry added or replaced. */
+function withEntry(dir: VfsDir, name: string, node: VfsNode): VfsDir {
+  const children = copyEntries(dir.children);
+  children[name] = node;
+  return { ...dir, children };
 }
 
 export function createInitialVfs(): VfsState {
@@ -122,7 +142,7 @@ export function resolveNode(root: VfsDir, normalizedPath: string): VfsNode | nul
   let cur: VfsNode = root;
   for (const seg of segments) {
     if (cur.kind !== "dir") return null;
-    const next: VfsNode | undefined = cur.children[seg];
+    const next = getEntry(cur, seg);
     if (!next) return null;
     cur = next;
   }
@@ -193,18 +213,12 @@ function updateAtSegments(
     const updated = updater(dir, head);
     return updated.ok ? { ok: true, root: updated.next } : updated;
   }
-  const child = dir.children[head];
+  const child = getEntry(dir, head);
   if (!child) return { ok: false, error: `Parent directory does not exist: ${head}` };
   if (child.kind !== "dir") return { ok: false, error: `Not a directory: ${head}` };
   const nested = updateAtSegments(child, rest, updater);
   if (!nested.ok) return nested;
-  return {
-    ok: true,
-    root: {
-      ...dir,
-      children: { ...dir.children, [head]: nested.root },
-    },
-  };
+  return { ok: true, root: withEntry(dir, head, nested.root) };
 }
 
 function validateNodeName(name: string): string | null {
@@ -231,19 +245,10 @@ export function makeDir(
   const res = updateAtSegments(vfs.root, segments, (parent, leafName) => {
     const invalid = validateNodeName(leafName);
     if (invalid) return { ok: false, error: invalid };
-    if (parent.children[leafName]) {
+    if (getEntry(parent, leafName)) {
       return { ok: false, error: `mkdir: cannot create directory '${target}': File exists` };
     }
-    return {
-      ok: true,
-      next: {
-        ...parent,
-        children: {
-          ...parent.children,
-          [leafName]: dirNode(leafName, {}),
-        },
-      },
-    };
+    return { ok: true, next: withEntry(parent, leafName, dirNode(leafName, {})) };
   });
   return res.ok ? { ok: true, vfs: { ...vfs, root: res.root }, path: norm.path } : res;
 }
@@ -269,16 +274,7 @@ export function touchFile(
   const res = updateAtSegments(vfs.root, segments, (parent, leafName) => {
     const invalid = validateNodeName(leafName);
     if (invalid) return { ok: false, error: invalid };
-    return {
-      ok: true,
-      next: {
-        ...parent,
-        children: {
-          ...parent.children,
-          [leafName]: fileNode(leafName, ""),
-        },
-      },
-    };
+    return { ok: true, next: withEntry(parent, leafName, fileNode(leafName, "")) };
   });
   return res.ok ? { ok: true, vfs: { ...vfs, root: res.root }, path: norm.path } : res;
 }
@@ -305,20 +301,11 @@ export function writeFile(
   const res = updateAtSegments(vfs.root, segments, (parent, leafName) => {
     const invalid = validateNodeName(leafName);
     if (invalid) return { ok: false, error: invalid };
-    const prev = parent.children[leafName];
+    const prev = getEntry(parent, leafName);
     if (prev && prev.kind === "dir") {
       return { ok: false, error: `Cannot overwrite directory '${target}'.` };
     }
-    return {
-      ok: true,
-      next: {
-        ...parent,
-        children: {
-          ...parent.children,
-          [leafName]: fileNode(leafName, content),
-        },
-      },
-    };
+    return { ok: true, next: withEntry(parent, leafName, fileNode(leafName, content)) };
   });
   return res.ok ? { ok: true, vfs: { ...vfs, root: res.root }, path: norm.path } : res;
 }

@@ -6,11 +6,37 @@ import { appendFile, writeFile } from "@/lib/shell/vfs";
 /**
  * Executes a shell command string strictly inside the in-memory Virtual
  * Filesystem using `parseShellCommand` and `COMMAND_ALLOWLIST`.
+ *
+ * Never throws: an unexpected error becomes a failed result with a message, and
+ * leaves the filesystem as it was.
  */
 export function executeShellCommand(
   raw: string,
   vfs: VfsState,
 ): ShellExecutionResult {
+  try {
+    return runCommand(raw, vfs);
+  } catch (error) {
+    // Reaching this is a bug in the simulator, so keep the cause visible.
+    console.error("Shell command failed unexpectedly", error);
+    return {
+      raw,
+      ok: false,
+      blocked: false,
+      stdout: "",
+      stderr: "Internal simulator error: the command could not be completed. No files were changed.",
+      cleared: false,
+      vfs,
+      executedCommands: [],
+      explanation: {
+        everyday: "Something went wrong in the simulator, not in your command. Your files are unchanged.",
+        exam: "The simulator hit an unexpected error and discarded the command, leaving VFS state unchanged.",
+      },
+    };
+  }
+}
+
+function runCommand(raw: string, vfs: VfsState): ShellExecutionResult {
   const parsed = parseShellCommand(raw);
   if (!parsed.ok) {
     return {

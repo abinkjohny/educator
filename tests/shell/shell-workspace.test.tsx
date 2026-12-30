@@ -60,6 +60,15 @@ describe("Safe Virtual Linux Terminal workspace", () => {
     expect(screen.getByText("Saved inside browser virtual filesystem.")).toBeInTheDocument();
   });
 
+  it("answers a command that names a missing 'constructor' file", async () => {
+    const user = userEvent.setup();
+    renderShell();
+    await user.type(screen.getByLabelText("Shell command input"), "wc -l constructor{Enter}");
+
+    const log = screen.getByRole("log", { name: "Terminal output" });
+    expect(within(log).getByText("wc: constructor: No such file or directory")).toBeInTheDocument();
+  });
+
   describe("file editor", () => {
     const WELCOME = "/home/student/welcome.txt";
     const editor = () => screen.getByLabelText<HTMLTextAreaElement>(`Edit ${WELCOME}`);
