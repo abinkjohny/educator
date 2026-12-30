@@ -1,0 +1,52 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test } from "@playwright/test";
+import { open } from "./open";
+import { ROUTES } from "./routes";
+
+test.describe("phone width", () => {
+  for (const route of ROUTES) {
+    test(route, async ({ page }) => {
+      const errors: string[] = [];
+      page.on("pageerror", (error) => errors.push(error.message));
+      page.on("console", (message) => {
+        if (message.type() === "error") errors.push(message.text());
+      });
+
+      await page.setViewportSize({ width: 320, height: 800 });
+      await open(page, route);
+      for (const width of [320, 390]) {
+        await page.setViewportSize({ width, height: 800 });
+        const pageWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+        expect(pageWidth, `page width on a ${width} px screen`).toBeLessThanOrEqual(width);
+      }
+      expect(errors).toEqual([]);
+    });
+  }
+});
+
+for (const colorScheme of ["light", "dark"] as const) {
+  test.describe(`accessibility, ${colorScheme} theme`, () => {
+    // Without reduced motion, colours can be measured halfway through a transition.
+    test.use({ colorScheme, contextOptions: { reducedMotion: "reduce" } });
+
+    for (const route of ROUTES) {
+      test(route, async ({ page }) => {
+        await open(page, route);
+        // Halfway through a trace, a lab shows more of its states than at the start.
+        for (const scrubber of await page.getByRole("slider", { name: "Trace step scrubber" }).all()) {
+          await scrubber.fill(String(Math.floor(Number(await scrubber.getAttribute("max")) / 2)));
+        }
+
+        const { violations } = await new AxeBuilder({ page })
+          .options({ rules: { "label-content-name-mismatch": { enabled: true } } })
+          .analyze();
+        const serious = violations
+          .filter(({ impact }) => impact === "critical" || impact === "serious")
+          .flatMap(({ id, nodes }) =>
+            nodes.map((node) => `${id}: ${node.target.join(" ")} (${node.failureSummary})`),
+          );
+        expect(serious).toEqual([]);
+      });
+    }
+  });
+}

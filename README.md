@@ -77,12 +77,12 @@ No product screenshots yet. Screenshots will be added once the design system (M1
 | Package Manager | Bun `1.3.14` |
 | Linting | ESLint `^10` (`eslint-config-next@16.5.3`) |
 | Testing | Vitest `5.1.2`, React Testing Library `16.3.3`, `jsdom` `31.3.0` |
+| Browser Testing | Playwright `1.66.1` (Chromium), axe-core `4.14.1` |
 | Documentation | Zensical `0.1.8` (`zensical.toml`, `docs/`, strict CI docs build) |
 | Math Typesetting | KaTeX `0.19.4` (theme-aware `MathFormula` component, `trust: false`) |
 
 ### Planned in upcoming milestones
 
-- **E2E Testing:** Playwright (planned for browser E2E suite)
 - **Additional Visualization:** Canvas, D3 selectively (planned in M6+)
 - **Authentication:** WorkOS AuthKit (explicitly deferred; guest access remains mandatory)
 
@@ -110,6 +110,10 @@ bun run lint
 
 # Run unit and component tests
 bun run test
+
+# Run browser and accessibility tests (download the browser once first)
+bunx playwright install --only-shell chromium
+bun run test:e2e
 
 # Build for production
 bun run build
