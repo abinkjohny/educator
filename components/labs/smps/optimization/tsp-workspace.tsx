@@ -13,6 +13,7 @@ import {
   TspCanvas,
   type TspEditTool,
 } from "@/components/labs/smps/optimization/tsp-canvas";
+import { TspCityPosition } from "@/components/labs/smps/optimization/tsp-city-position";
 import { SmpsTrackNav } from "@/components/labs/smps/smps-track-nav";
 import { useLearningMode } from "@/components/learning/learning-mode-provider";
 import { LearningModeSwitcher } from "@/components/learning/learning-mode-switcher";
@@ -138,7 +139,9 @@ export function TspWorkspace({ slug }: TspWorkspaceProps) {
   const metadata = entry.metadata;
   const currentStep = playback.currentStep ?? trace.steps[0];
   const state = currentStep.state;
-  const selectedCity = cities.find((c) => c.id === selectedCityId) ?? null;
+
+  const handleMoveCity = (id: number, x: number, y: number) =>
+    setCities((prev) => moveCity(prev, id, x, y));
 
   const applyPreset = (id: string) => {
     const preset = TSP_PRESETS.find((p) => p.id === id);
@@ -414,15 +417,14 @@ export function TspWorkspace({ slug }: TspWorkspaceProps) {
                     : "Click to remove"}
               </Button>
             ))}
-            {selectedCity ? (
-              <span className="ml-2 text-xs text-muted">
-                Selected:{" "}
-                <strong className="text-foreground">
-                  {selectedCity.label} ({selectedCity.x.toFixed(0)}, {selectedCity.y.toFixed(0)})
-                </strong>
-              </span>
-            ) : null}
           </div>
+
+          <TspCityPosition
+            cities={cities}
+            selectedCityId={selectedCityId}
+            onSelectCity={setSelectedCityId}
+            onMoveCity={handleMoveCity}
+          />
 
           {metadata.slug === "simulated-annealing" ? (
             <div className="grid grid-cols-1 gap-3 rounded-lg border border-border bg-surface-muted p-3 sm:grid-cols-2">
@@ -528,9 +530,7 @@ export function TspWorkspace({ slug }: TspWorkspaceProps) {
                 selectedCityId={selectedCityId}
                 onSelectCity={setSelectedCityId}
                 onAddCity={(x, y) => setCities((prev) => addCity(prev, x, y))}
-                onMoveCity={(id, x, y) =>
-                  setCities((prev) => moveCity(prev, id, x, y))
-                }
+                onMoveCity={handleMoveCity}
                 onRemoveCity={(id) => {
                   setCities((prev) => removeCity(prev, id));
                   setSelectedCityId(null);
