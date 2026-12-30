@@ -13,6 +13,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import {
   Table,
   TableBody,
@@ -156,7 +157,10 @@ export function ComplexityExplorer() {
             />
           </div>
 
-          <div className="overflow-x-auto rounded-lg border border-border bg-surface-muted p-3">
+          <ScrollArea
+            label="Growth curves"
+            className="rounded-lg border border-border bg-surface-muted p-3"
+          >
             <svg
               viewBox={`0 0 ${SVG_W} ${SVG_H}`}
               role="img"
@@ -248,7 +252,7 @@ export function ComplexityExplorer() {
                 </span>
               ))}
             </div>
-          </div>
+          </ScrollArea>
 
           <Table aria-label={`Complexity comparison at n=${n}`}>
             <TableHead>

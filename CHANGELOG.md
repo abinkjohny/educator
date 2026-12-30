@@ -15,7 +15,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Search grids, the N-Queens board, and the 2D landscape are announced to screen readers as tables with rows and cells, and names start with the text on screen. **Prev** is now **Previous** (`#250`).
 - The terminal lab accepts names such as `constructor`, `toString`, and `__proto__` like any other name. Missing ones are now reported, they can be created, and a command that fails always shows a message (#251).
 - The terminal lab scrolls to the newest output after each command (#251).
+- Tables, pseudocode, code, formulas, and diagrams that don't fit can be reached with **Tab** and scrolled by keyboard. Panels that fit add no extra tab stops (#252).
 - Small labels, quiz explanations, and ruled-out search cells are no longer faded, and all text at rest meets 4.5:1 contrast in both themes (#252).
+- The last column of the 6 × 6 N-Queens board is no longer cut off on 320 px screens (#252).
 
 ## [1.8.0] - 2026-12-29
 

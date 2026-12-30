@@ -18,3 +18,4 @@ educator supports three appearance modes so you can read, study, and trace algor
 - **Colour is never the only cue:** Algorithm states pair colour with text labels (`OPEN`, `CLOSED`, `PATH`, `S`, `G`, `WALL`), border styles (dashed, dotted, bold), and textures (diagonal hatch, cross-hatch, dot grid).
 - **Reduced motion:** Enabling *Reduce Motion* in your operating system automatically minimizes transitions and animations across educator.
 - **Keyboard focus:** Interactive controls provide visible high-contrast focus outlines (`:focus-visible`).
+- **Keyboard scrolling:** When a table, pseudocode, code, or diagram panel is larger than its space, press **Tab** to reach it. Then scroll with the **Arrow** keys, **Page Up**, **Page Down**, **Home**, and **End**. Panels that fit are skipped.

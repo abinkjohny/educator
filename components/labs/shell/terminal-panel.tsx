@@ -11,6 +11,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { useScrollable } from "@/components/ui/scroll-area";
 import type { ShellHistoryEntry } from "@/lib/shell";
 
 export interface TerminalPanelProps {
@@ -36,6 +37,7 @@ export function TerminalPanel({
 }: TerminalPanelProps) {
   const [historyIdx, setHistoryIdx] = useState<number>(-1);
   const outputRef = useRef<HTMLDivElement>(null);
+  const outputScrollable = useScrollable(outputRef);
   const latest = entries.length > 0 ? entries[entries.length - 1] : null;
 
   // Entries are only added when the learner runs a command, so this shows the
@@ -97,7 +99,8 @@ export function TerminalPanel({
           role="log"
           aria-live="polite"
           aria-label="Terminal output"
-          className="max-h-72 min-h-[190px] space-y-3 overflow-y-auto rounded-xl border border-border bg-surface-muted p-4 font-mono text-xs"
+          tabIndex={outputScrollable ? 0 : undefined}
+          className="max-h-72 min-h-[190px] space-y-3 overflow-y-auto -outline-offset-2! rounded-xl border border-border bg-surface-muted p-4 font-mono text-xs"
         >
           {entries.length === 0 ? (
             <p className="text-muted">

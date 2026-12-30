@@ -1,6 +1,7 @@
 "use client";
 
 import { VizLegend } from "@/components/engine/viz-legend";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import {
   cellCost,
   coordKey,
@@ -68,7 +69,7 @@ export function SearchGridVisualizer({
         />
       </div>
 
-      <div className="overflow-x-auto pb-1">
+      <ScrollArea label={`${grid.rows} by ${grid.cols} search grid`} className="pb-1">
         <div
           role="table"
           aria-label={`${grid.rows} by ${grid.cols} search grid`}
@@ -177,7 +178,7 @@ export function SearchGridVisualizer({
             </div>
           ))}
         </div>
-      </div>
+      </ScrollArea>
     </div>
   );
 }

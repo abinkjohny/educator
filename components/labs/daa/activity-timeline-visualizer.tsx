@@ -1,6 +1,7 @@
 "use client";
 
 import { VizLegend } from "@/components/engine/viz-legend";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/cn";
 import type { ActivitySelectionState } from "@/lib/algorithms/daa/types";
 import { VIZ_STATE_META } from "@/lib/engine/viz-states";
@@ -59,8 +60,9 @@ export function ActivityTimelineVisualizer({
         <VizLegend compact keys={["default", "current", "path", "conflict"]} />
       </div>
 
-      <div className="overflow-x-auto pb-1">
-        <div className="min-w-[460px] space-y-2">
+      <ScrollArea label="Activity timeline" className="pb-1">
+        {/* The padding keeps the last tick label, centred on the edge, inside. */}
+        <div className="min-w-[460px] space-y-2 pr-2">
           <div className="grid grid-cols-[6rem_minmax(0,1fr)] items-end gap-2 text-[10px] font-mono text-muted">
             <span>Activity</span>
             <div className="relative h-4">
@@ -136,7 +138,7 @@ export function ActivityTimelineVisualizer({
             })}
           </div>
         </div>
-      </div>
+      </ScrollArea>
     </div>
   );
 }

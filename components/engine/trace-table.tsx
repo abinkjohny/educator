@@ -24,6 +24,8 @@ export interface TraceTableProps<TState> {
   /** Optional limit for Pen & Paper reveal-next-step practice mode. */
   revealedCount?: number;
   caption?: string;
+  /** Classes for the scrolling frame. Sets the maximum height. */
+  frameClassName?: string;
   className?: string;
 }
 
@@ -33,13 +35,14 @@ export function TraceTable<TState>({
   activeStepIndex,
   revealedCount,
   caption = "Execution trace table",
+  frameClassName = "max-h-80",
   className,
 }: TraceTableProps<TState>) {
   const visibleSteps =
     revealedCount !== undefined ? steps.slice(0, Math.max(0, revealedCount)) : steps;
 
   return (
-    <Table className={className} aria-label={caption}>
+    <Table className={className} frameClassName={frameClassName} aria-label={caption}>
       <TableHead>
         <TableRow>
           <TableHeaderCell className="w-12">Step</TableHeaderCell>

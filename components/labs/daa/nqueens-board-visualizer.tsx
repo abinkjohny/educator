@@ -3,6 +3,7 @@
 import { Crown } from "lucide-react";
 import { VizLegend } from "@/components/engine/viz-legend";
 import { Badge } from "@/components/ui/badge";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/cn";
 import type { NQueensState } from "@/lib/algorithms/daa/types";
 import { VIZ_STATE_META } from "@/lib/engine/viz-states";
@@ -71,11 +72,11 @@ export function NQueensBoardVisualizer({
         <VizLegend compact keys={["start", "current", "conflict", "path"]} />
       </div>
 
-      <div className="flex justify-center overflow-x-auto py-1">
+      <ScrollArea label={`${n} by ${n} N-Queens board`} className="flex py-1">
         <div
           role="table"
           aria-label={`${n} by ${n} N-Queens board`}
-          className="inline-grid overflow-hidden rounded-lg border-2 border-border-strong"
+          className="mx-auto inline-grid min-w-min overflow-hidden rounded-lg border-2 border-border-strong"
           style={{ gridTemplateColumns: `repeat(${n}, minmax(2.75rem, 3.5rem))` }}
         >
           {rows.map((r) => (
@@ -146,7 +147,7 @@ export function NQueensBoardVisualizer({
             </div>
           ))}
         </div>
-      </div>
+      </ScrollArea>
     </div>
   );
 }

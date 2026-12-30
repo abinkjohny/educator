@@ -96,7 +96,7 @@ export function PrimitivesShowcase() {
 
       <CodeBlock code={SAMPLE_CODE} language="python" title="binary_search.py" />
 
-      <Table>
+      <Table aria-label="Algorithm complexity sample">
         <TableHead>
           <TableRow>
             <TableHeaderCell>Algorithm</TableHeaderCell>

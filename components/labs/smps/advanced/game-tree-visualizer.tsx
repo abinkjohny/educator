@@ -1,5 +1,6 @@
 "use client";
 
+import { ScrollArea } from "@/components/ui/scroll-area";
 import type {
   AdversarialState,
   GameNode,
@@ -93,7 +94,10 @@ export function GameTreeVisualizer({
 
   return (
     <div className="space-y-2">
-      <div className="overflow-x-auto rounded-xl border border-border bg-surface-muted p-2">
+      <ScrollArea
+        label="Game tree"
+        className="rounded-xl border border-border bg-surface-muted p-2"
+      >
         <svg
           viewBox="0 0 680 280"
           role="img"
@@ -262,7 +266,7 @@ export function GameTreeVisualizer({
             );
           })}
         </svg>
-      </div>
+      </ScrollArea>
 
       <div className="flex flex-wrap items-center gap-3 text-xs text-muted">
         <span>▲ MAX node</span>

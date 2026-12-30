@@ -4,19 +4,25 @@ import type {
   TdHTMLAttributes,
   ThHTMLAttributes,
 } from "react";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/cn";
 
-export function Table({
-  className,
-  ...props
-}: TableHTMLAttributes<HTMLTableElement>) {
+export interface TableProps extends TableHTMLAttributes<HTMLTableElement> {
+  /** Classes for the scrolling frame around the table, such as a maximum height. */
+  frameClassName?: string;
+}
+
+export function Table({ className, frameClassName, ...props }: TableProps) {
   return (
-    <div className="w-full overflow-x-auto rounded-lg border border-border">
+    <ScrollArea
+      label={props["aria-label"] ?? "Table"}
+      className={cn("w-full rounded-lg border border-border", frameClassName)}
+    >
       <table
         className={cn("w-full border-collapse text-left text-sm", className)}
         {...props}
       />
-    </div>
+    </ScrollArea>
   );
 }
 
