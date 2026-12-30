@@ -38,7 +38,9 @@ educator/
 │   ├── prep/              # Pen & Paper, Quizzes, Revision Matrix, Flashcards, Glossary
 │   ├── preview/           # Homepage preview delegating to shared Binary Search module
 │   ├── shell/             # Sandboxed VFS, parser, allowlist executor, missions, composer
-│   └── ...                # theme, learning-mode, navigation, cn
+│   ├── navigation.ts      # Sidebar pages, link types & GitHub links
+│   ├── pages.ts           # Every page, from navigation and the lab registries
+│   └── ...                # theme, learning-mode, cn
 ├── public/brand/          # Preserved educator_icon.svg & educator_logo.svg
 ├── styles/
 │   ├── tokens.css         # Base brand, type, spacing, radii & motion tokens

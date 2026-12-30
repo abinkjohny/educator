@@ -19,6 +19,10 @@ test.describe("phone width", () => {
         const pageWidth = await page.evaluate(() => document.documentElement.scrollWidth);
         expect(pageWidth, `page width on a ${width} px screen`).toBeLessThanOrEqual(width);
       }
+      const links = await page
+        .locator('a[href^="/"]')
+        .evaluateAll((anchors) => anchors.map((anchor) => (anchor as HTMLAnchorElement).pathname));
+      expect(links.filter((link) => !ROUTES.includes(link)), "links to missing pages").toEqual([]);
       expect(errors).toEqual([]);
     });
   }

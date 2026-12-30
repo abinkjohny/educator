@@ -17,7 +17,22 @@ Every algorithm lab in **educator** separates pure execution logic from React UI
    - Record immutable state snapshots via the builder (never mutate previous steps or caller input arrays).
    - Include `everyday` and `exam` explanations on every step.
    - Mark `isComplete: true` strictly on the final step (including explicit `kind: "error"` precondition rejections such as unsorted Binary Search input).
-4. **Register the module** in `lib/algorithms/<track>/index.ts` so routes and `generateStaticParams` automatically stay synchronized.
+4. **Register the module** in `lib/algorithms/<track>/index.ts` so routes, `generateStaticParams`, and the page list stay synchronized.
+
+## Adding a Page
+
+Every page is described once, and `lib/pages.ts` puts the full list together:
+
+| Page | Where to describe it |
+|---|---|
+| A lab for an existing track | Nowhere else. Its registry entry provides the address, name, and description |
+| A top-level page | `APP_NAV_ITEMS` in `lib/navigation.ts`, which also puts it in the sidebar and on the dashboard |
+| Anything else, such as a new group of labs | `lib/pages.ts` |
+
+If part of an address has no page of its own, such as `/smps/advanced/csp`, add it with `levelWithoutPage`. `bun run test` fails if a page has no entry, an entry has no page, or such a level is missing.
+
+- **Links:** `bun run typecheck` rejects a `Link` to a page that doesn't exist. Give links kept in data the type `PageHref`, which also checks lab names. In a `Link` with an address built from a variable, only the browser tests check the last part.
+- **Client components:** don't import `lib/pages.ts` into them. It loads every algorithm. Pass the entries they need from server code.
 
 ## Verification Checklist
 

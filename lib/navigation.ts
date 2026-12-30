@@ -12,11 +12,34 @@ import {
   TrendingUp,
   type LucideIcon,
 } from "lucide-react";
+import type { Route } from "next";
+import type { DaaTopicSlug } from "@/lib/algorithms/daa/types";
+import type { DsaAlgorithmSlug } from "@/lib/algorithms/dsa/types";
+import type { AdversarialSlug } from "@/lib/algorithms/smps/advanced/adversarial/types";
+import type { CspSlug } from "@/lib/algorithms/smps/advanced/csp/types";
+import type { PlanningSlug } from "@/lib/algorithms/smps/advanced/planning/types";
+import type { LocalSearchSlug } from "@/lib/algorithms/smps/optimization/local-search/types";
+import type { TspSolverSlug } from "@/lib/algorithms/smps/optimization/tsp/types";
+import type { SearchAlgorithmSlug } from "@/lib/algorithms/smps/path-search/types";
+
+/** Address of a lab. Next.js would accept any last part, so the slugs make it exact. */
+export type LabHref =
+  | `/dsa/${DsaAlgorithmSlug}`
+  | `/daa/${DaaTopicSlug}`
+  | `/smps/path-search/${SearchAlgorithmSlug}`
+  | `/smps/optimization/tsp/${TspSolverSlug}`
+  | `/smps/optimization/local-search/${LocalSearchSlug}`
+  | `/smps/advanced/adversarial/${AdversarialSlug}`
+  | `/smps/advanced/planning/${PlanningSlug}`
+  | `/smps/advanced/csp/${CspSlug}`;
+
+/** Address of any page. Use it for links kept in data, so typos fail type checking. */
+export type PageHref = Route | LabHref;
 
 export type NavGroup = "overview" | "labs" | "preparation" | "system";
 
 export interface AppNavItem {
-  href: string;
+  href: PageHref;
   label: string;
   shortDescription: string;
   milestone: string;
