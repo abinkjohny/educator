@@ -140,14 +140,12 @@ function SortingLabPanel({
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="max-h-80 overflow-y-auto">
-            <TraceTable
-              steps={trace.steps}
-              columns={columns}
-              activeStepIndex={currentStep.index}
-              caption={`${definition.metadata.name} execution trace table`}
-            />
-          </div>
+          <TraceTable
+            steps={trace.steps}
+            columns={columns}
+            activeStepIndex={currentStep.index}
+            caption={`${definition.metadata.name} execution trace table`}
+          />
         </CardContent>
       </Card>
     </div>
@@ -235,14 +233,12 @@ function BinarySearchLabPanel({
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="max-h-80 overflow-y-auto">
-            <TraceTable
-              steps={trace.steps}
-              columns={columns}
-              activeStepIndex={currentStep.index}
-              caption="Binary Search execution trace table"
-            />
-          </div>
+          <TraceTable
+            steps={trace.steps}
+            columns={columns}
+            activeStepIndex={currentStep.index}
+            caption="Binary Search execution trace table"
+          />
         </CardContent>
       </Card>
     </div>

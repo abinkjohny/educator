@@ -328,14 +328,12 @@ function GreedyLabPanel() {
           <CardTitle>Execution Trace Table</CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="max-h-80 overflow-y-auto">
-            <TraceTable
-              steps={trace.steps}
-              columns={columns}
-              activeStepIndex={currentStep.index}
-              caption="Activity Selection execution trace"
-            />
-          </div>
+          <TraceTable
+            steps={trace.steps}
+            columns={columns}
+            activeStepIndex={currentStep.index}
+            caption="Activity Selection execution trace"
+          />
         </CardContent>
       </Card>
 
@@ -437,14 +435,12 @@ function KnapsackLabPanel() {
           <CardTitle>Execution Trace Table</CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="max-h-80 overflow-y-auto">
-            <TraceTable
-              steps={trace.steps}
-              columns={columns}
-              activeStepIndex={currentStep.index}
-              caption="0/1 Knapsack execution trace"
-            />
-          </div>
+          <TraceTable
+            steps={trace.steps}
+            columns={columns}
+            activeStepIndex={currentStep.index}
+            caption="0/1 Knapsack execution trace"
+          />
         </CardContent>
       </Card>
 
@@ -539,14 +535,12 @@ function NQueensLabPanel() {
           <CardTitle>Execution Trace Table</CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="max-h-80 overflow-y-auto">
-            <TraceTable
-              steps={trace.steps}
-              columns={columns}
-              activeStepIndex={currentStep.index}
-              caption="N-Queens execution trace"
-            />
-          </div>
+          <TraceTable
+            steps={trace.steps}
+            columns={columns}
+            activeStepIndex={currentStep.index}
+            caption="N-Queens execution trace"
+          />
         </CardContent>
       </Card>
 

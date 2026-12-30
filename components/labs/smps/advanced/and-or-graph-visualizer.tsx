@@ -20,7 +20,7 @@ export function AndOrGraphVisualizer({ preset, state }: AndOrGraphVisualizerProp
 
   return (
     <div className="space-y-2">
-      <div className="overflow-x-auto rounded-xl border border-border bg-surface-muted p-2">
+      <div className="rounded-xl border border-border bg-surface-muted p-2">
         <svg
           viewBox="0 0 100 100"
           role="img"

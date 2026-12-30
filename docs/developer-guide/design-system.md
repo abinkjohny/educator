@@ -64,7 +64,8 @@ Components in `components/ui/` consume semantic Tailwind tokens exclusively (enf
 - `Card` (`CardHeader`, `CardTitle`, `CardDescription`, `CardContent`)
 - `Badge` (`neutral`, `primary`, `accent`, `success`, `warning`, `error`, `info`)
 - `Tabs` (roving `tabIndex`, ArrowLeft/ArrowRight/Home/End keyboard navigation)
-- `Table` (responsive scroll container + semantic table elements)
+- `Table` (semantic table elements in a `ScrollArea`; set a maximum height with `frameClassName`)
+- `ScrollArea` (scroll container that is a named tab stop while its content does not fit)
 - `Progress` (`role="progressbar"`, `tabular-nums`)
 - `CodeBlock` (light/dark tokens + copy button with safe clipboard fallback)
 - `Dialog` (native HTML `<dialog>` with built-in focus trapping and Escape handling)
@@ -74,7 +75,9 @@ Components in `components/ui/` consume semantic Tailwind tokens exclusively (enf
 Pages must fit from 320 px wide without scrolling sideways.
 
 - Give every grid a base column: `grid grid-cols-1 xl:grid-cols-12`, not `grid xl:grid-cols-12`. Without it, the grid grows to its widest child on phones (enforced by `tests/ui/responsive-grids.test.ts`).
-- Put wide content such as tables, trees, and search grids in its own `overflow-x-auto` container.
+- Put wide or tall content such as trees and search grids in a `ScrollArea` with a `label`. Tables, pseudocode, code blocks, and display formulas already have one.
+- Don't use `overflow-auto` classes directly: not every browser lets the keyboard reach such a panel (enforced by `tests/ui/scroll-area.test.tsx`).
+- Let the direct children of a `ScrollArea` grow with their content, for example with `w-max min-w-full`. Their size is what tells the panel that it needs to scroll.
 
 ## Readable Text
 
@@ -97,6 +100,7 @@ bun run test
 The test suite (`vitest` + React Testing Library + `jsdom`) checks:
 
 - 1:1 token parity and WCAG AA contrast (`>= 4.5:1` for every text token on every surface, `>= 3.0:1` UI boundaries/focus ring) across Light, Dark, and all 11 visualization states, including labels on hatch and dot patterns
+- Scroll containers that can be reached by keyboard
 - Absence of hard-coded hex colours in `components/`
 - Theme resolution, blocked-storage resilience, live OS preference changes, cross-tab sync, pre-hydration script execution, and keyboard navigation
 - Core UI primitive rendering, ARIA attributes, and keyboard interactions

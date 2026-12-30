@@ -189,44 +189,42 @@ export function PracticeWorkspace() {
               </Select>
             </label>
           </div>
-          <div className="overflow-x-auto">
-            <Table aria-label="Algorithm revision matrix">
-              <TableHead>
-                <TableRow>
-                  <TableHeaderCell>Algorithm</TableHeaderCell>
-                  <TableHeaderCell>Track</TableHeaderCell>
-                  <TableHeaderCell>Time (Best / Avg / Worst)</TableHeaderCell>
-                  <TableHeaderCell>Space</TableHeaderCell>
-                  <TableHeaderCell>Complete / Optimal</TableHeaderCell>
-                  <TableHeaderCell>Data Structure</TableHeaderCell>
-                  <TableHeaderCell>Common Pitfall</TableHeaderCell>
+          <Table aria-label="Algorithm revision matrix">
+            <TableHead>
+              <TableRow>
+                <TableHeaderCell>Algorithm</TableHeaderCell>
+                <TableHeaderCell>Track</TableHeaderCell>
+                <TableHeaderCell>Time (Best / Avg / Worst)</TableHeaderCell>
+                <TableHeaderCell>Space</TableHeaderCell>
+                <TableHeaderCell>Complete / Optimal</TableHeaderCell>
+                <TableHeaderCell>Data Structure</TableHeaderCell>
+                <TableHeaderCell>Common Pitfall</TableHeaderCell>
+              </TableRow>
+            </TableHead>
+            <TableBody>
+              {filteredMatrix.map((row) => (
+                <TableRow key={row.id}>
+                  <TableCell className="font-medium text-foreground">
+                    <Link href={row.labHref} className="text-primary-text hover:underline">
+                      {row.algorithm}
+                    </Link>
+                  </TableCell>
+                  <TableCell>
+                    <Badge variant="neutral">{row.track.toUpperCase()}</Badge>
+                  </TableCell>
+                  <TableCell className="font-mono text-xs">
+                    {row.timeBest} / {row.timeAverage} / {row.timeWorst}
+                  </TableCell>
+                  <TableCell className="font-mono text-xs">{row.space}</TableCell>
+                  <TableCell className="text-xs">
+                    {row.completeness} / {row.optimality}
+                  </TableCell>
+                  <TableCell className="text-xs">{row.dataStructure}</TableCell>
+                  <TableCell className="text-xs text-muted">{row.pitfalls}</TableCell>
                 </TableRow>
-              </TableHead>
-              <TableBody>
-                {filteredMatrix.map((row) => (
-                  <TableRow key={row.id}>
-                    <TableCell className="font-medium text-foreground">
-                      <Link href={row.labHref} className="text-primary-text hover:underline">
-                        {row.algorithm}
-                      </Link>
-                    </TableCell>
-                    <TableCell>
-                      <Badge variant="neutral">{row.track.toUpperCase()}</Badge>
-                    </TableCell>
-                    <TableCell className="font-mono text-xs">
-                      {row.timeBest} / {row.timeAverage} / {row.timeWorst}
-                    </TableCell>
-                    <TableCell className="font-mono text-xs">{row.space}</TableCell>
-                    <TableCell className="text-xs">
-                      {row.completeness} / {row.optimality}
-                    </TableCell>
-                    <TableCell className="text-xs">{row.dataStructure}</TableCell>
-                    <TableCell className="text-xs text-muted">{row.pitfalls}</TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </div>
+              ))}
+            </TableBody>
+          </Table>
         </div>
       ),
     },

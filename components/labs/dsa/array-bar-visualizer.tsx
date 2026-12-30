@@ -1,6 +1,7 @@
 "use client";
 
 import { VizLegend } from "@/components/engine/viz-legend";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/cn";
 import type { SortingState } from "@/lib/algorithms/dsa/types";
 import type { VizStateKey } from "@/lib/engine/types";
@@ -134,12 +135,10 @@ export function ArrayBarVisualizer({
         />
       </div>
 
-      <div
-        role="list"
-        aria-label="Array elements"
-        className="overflow-x-auto pb-1"
-      >
+      <ScrollArea label="Array elements" className="pb-1">
         <div
+          role="list"
+          aria-label="Array elements"
           className="grid min-w-fit gap-1.5"
           style={{
             gridTemplateColumns: `repeat(${array.length}, minmax(2.5rem, 1fr))`,
@@ -244,7 +243,7 @@ export function ArrayBarVisualizer({
             );
           })}
         </div>
-      </div>
+      </ScrollArea>
     </div>
   );
 }
