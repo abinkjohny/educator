@@ -2,13 +2,18 @@
 
 All notable changes to **educator** will be documented in this file.
 
-The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and releases will adhere to [Semantic Versioning](https://semver.org/spec/v2.0.0.html) once the first tagged release is published.
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow the [version rule](.github/CONTRIBUTING.md#versions-and-releases), and every version before 2.0.0 is a pre-release.
 
 ## [Unreleased]
 
 ### Added
 
 - Browser tests run on every pull request. They play a trace, save a shell file, use a lab by keyboard, reload in the dark theme, and check every page for sideways scrolling, console errors, and serious accessibility issues (#253).
+
+### Changed
+
+- Every release before v2.0.0 is now marked as a pre-release, including v1.0.0 to v1.8.0, because the final accessibility, security, and performance audits aren't done yet (#254).
+- The contributing guide now has the rules for versions, releases, and closing issues, and is the only place that describes the branches (#254).
 
 ### Fixed
 
@@ -188,10 +193,3 @@ First versioned release delivering repository governance (M0), design system and
 
 - Renamed the stable branch from `main` to `staging` (preserving branch protection and required status checks `Quality Gates` and `Docs Build`) and updated CI triggers and documentation accordingly.
 - Enabled merge commits for release promotions (`development` → `staging`) while keeping rebase-only linear history enforced on `development`.
-
-## Release Workflow
-
-1. All post-bootstrap changes enter `development` through pull requests using **rebase and merge only** (`required_linear_history` enabled on `development`).
-2. Because `development` is the default branch during active development, `Closes #N` keywords in PRs targeting `development` close linked issues automatically on merge.
-3. Promote releases from `development` to `staging` via a release pull request using a **merge commit** (preserving `development` commit history) after verifying all checks and updating this changelog from `[Unreleased]` to a versioned section (`## [x.y.z] - YYYY-MM-DD`).
-4. If the repository default branch changes to `staging` in the future, reassess the issue-closing workflow for PRs targeting `development`.

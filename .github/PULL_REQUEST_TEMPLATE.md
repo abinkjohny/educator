@@ -4,7 +4,7 @@ Explain the change.
 
 ## Linked issues
 
-<!-- Use Closes #N when all acceptance criteria are met; use Refs #N while in progress. -->
+<!-- Use Closes #N when all acceptance criteria are met and ticked in the issue, with links to the evidence; use Refs #N while in progress. -->
 Closes #
 
 ## Implementation details

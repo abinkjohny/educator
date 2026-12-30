@@ -6,7 +6,7 @@ Welcome to the official documentation for **educator**, an open-source interacti
 
 ## Sections
 
-- **[User Guide](user-guide/index.md)** — For students and learners exploring the Everyday vs Exam/Interview learning approach, appearance/accessibility controls, and upcoming tracks.
+- **[User Guide](user-guide/index.md)** — For students and learners exploring the Everyday vs Exam/Interview learning approach, appearance and accessibility controls, the labs, and exam preparation.
 - **[Developer Guide](developer-guide/index.md)** — For contributors and maintainers setting up the environment, working with the design system and theme tokens, running tests, and following the issue-first workflow.
 
 ## Quick Links
