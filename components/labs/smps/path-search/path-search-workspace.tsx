@@ -548,14 +548,12 @@ export function PathSearchWorkspace({ slug }: PathSearchWorkspaceProps) {
           <CardDescription>{trace.steps.length} recorded steps</CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="max-h-80 overflow-y-auto">
-            <TraceTable
-              steps={trace.steps}
-              columns={columns}
-              activeStepIndex={currentStep.index}
-              caption={`${metadata.name} execution trace`}
-            />
-          </div>
+          <TraceTable
+            steps={trace.steps}
+            columns={columns}
+            activeStepIndex={currentStep.index}
+            caption={`${metadata.name} execution trace`}
+          />
         </CardContent>
       </Card>
 

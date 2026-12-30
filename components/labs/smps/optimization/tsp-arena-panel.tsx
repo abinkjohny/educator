@@ -66,69 +66,67 @@ export function TspArenaPanel({
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <div className="overflow-x-auto">
-          <Table aria-label="TSP Arena comparison table">
-            <TableHead>
-              <TableRow>
-                <TableHeaderCell>Solver</TableHeaderCell>
-                <TableHeaderCell>Type</TableHeaderCell>
-                <TableHeaderCell>Best Length</TableHeaderCell>
-                <TableHeaderCell>Gap vs Exact</TableHeaderCell>
-                <TableHeaderCell>Evaluations</TableHeaderCell>
-                <TableHeaderCell>Iterations</TableHeaderCell>
-                <TableHeaderCell>Inspect</TableHeaderCell>
-              </TableRow>
-            </TableHead>
-            <TableBody>
-              {arena.rows.map((row) => {
-                const isWinner = Math.abs(row.bestCost - minCost) < 1e-6;
-                return (
-                  <TableRow key={row.slug}>
-                    <TableCell className="font-medium text-foreground">
-                      <span className="inline-flex items-center gap-2">
-                        {row.name}
-                        {isWinner ? <Badge variant="success">Best</Badge> : null}
-                      </span>
-                    </TableCell>
-                    <TableCell>
-                      <Badge variant={row.stochastic ? "accent" : "neutral"}>
-                        {row.stochastic ? "Seeded" : "Deterministic"}
-                      </Badge>
-                    </TableCell>
-                    <TableCell className="font-mono tabular-nums">
-                      {formatCost(row.bestCost)}
-                    </TableCell>
-                    <TableCell className="font-mono tabular-nums">
-                      {row.optimalGapPct !== null
-                        ? row.optimalGapPct < 0.05
-                          ? "0.0% (Optimal)"
-                          : `+${row.optimalGapPct.toFixed(1)}%`
-                        : "n > 9"}
-                    </TableCell>
-                    <TableCell className="font-mono tabular-nums">
-                      {row.evaluations}
-                    </TableCell>
-                    <TableCell className="font-mono tabular-nums">
-                      {row.iterations}
-                    </TableCell>
-                    <TableCell>
-                      {row.slug === activeSlug ? (
-                        <span className="text-xs font-medium text-muted">Active</span>
-                      ) : (
-                        <Link
-                          href={`/smps/optimization/tsp/${row.slug}`}
-                          className="text-xs font-semibold text-primary-text hover:underline"
-                        >
-                          Open
-                        </Link>
-                      )}
-                    </TableCell>
-                  </TableRow>
-                );
-              })}
-            </TableBody>
-          </Table>
-        </div>
+        <Table aria-label="TSP Arena comparison table">
+          <TableHead>
+            <TableRow>
+              <TableHeaderCell>Solver</TableHeaderCell>
+              <TableHeaderCell>Type</TableHeaderCell>
+              <TableHeaderCell>Best Length</TableHeaderCell>
+              <TableHeaderCell>Gap vs Exact</TableHeaderCell>
+              <TableHeaderCell>Evaluations</TableHeaderCell>
+              <TableHeaderCell>Iterations</TableHeaderCell>
+              <TableHeaderCell>Inspect</TableHeaderCell>
+            </TableRow>
+          </TableHead>
+          <TableBody>
+            {arena.rows.map((row) => {
+              const isWinner = Math.abs(row.bestCost - minCost) < 1e-6;
+              return (
+                <TableRow key={row.slug}>
+                  <TableCell className="font-medium text-foreground">
+                    <span className="inline-flex items-center gap-2">
+                      {row.name}
+                      {isWinner ? <Badge variant="success">Best</Badge> : null}
+                    </span>
+                  </TableCell>
+                  <TableCell>
+                    <Badge variant={row.stochastic ? "accent" : "neutral"}>
+                      {row.stochastic ? "Seeded" : "Deterministic"}
+                    </Badge>
+                  </TableCell>
+                  <TableCell className="font-mono tabular-nums">
+                    {formatCost(row.bestCost)}
+                  </TableCell>
+                  <TableCell className="font-mono tabular-nums">
+                    {row.optimalGapPct !== null
+                      ? row.optimalGapPct < 0.05
+                        ? "0.0% (Optimal)"
+                        : `+${row.optimalGapPct.toFixed(1)}%`
+                      : "n > 9"}
+                  </TableCell>
+                  <TableCell className="font-mono tabular-nums">
+                    {row.evaluations}
+                  </TableCell>
+                  <TableCell className="font-mono tabular-nums">
+                    {row.iterations}
+                  </TableCell>
+                  <TableCell>
+                    {row.slug === activeSlug ? (
+                      <span className="text-xs font-medium text-muted">Active</span>
+                    ) : (
+                      <Link
+                        href={`/smps/optimization/tsp/${row.slug}`}
+                        className="text-xs font-semibold text-primary-text hover:underline"
+                      >
+                        Open
+                      </Link>
+                    )}
+                  </TableCell>
+                </TableRow>
+              );
+            })}
+          </TableBody>
+        </Table>
       </CardContent>
     </Card>
   );

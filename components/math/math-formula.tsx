@@ -1,4 +1,5 @@
 import katex from "katex";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/cn";
 
 export interface MathFormulaProps {
@@ -44,20 +45,27 @@ export function MathFormula({
   }
 
   const Wrapper = display ? "div" : "span";
-
-  return (
+  const formula = (
     <Wrapper
       role={ariaLabel ? "math" : undefined}
       aria-label={ariaLabel}
       data-math-error={failed ? "true" : undefined}
       className={cn(
         display
-          ? "my-1 overflow-x-auto text-center text-foreground"
+          ? "w-max min-w-full overflow-hidden text-center text-foreground"
           : "inline-block align-baseline text-foreground",
         className,
       )}
     >
       <span dangerouslySetInnerHTML={{ __html: html }} />
     </Wrapper>
+  );
+
+  return display ? (
+    <ScrollArea label={ariaLabel ?? "Formula"} className="my-1">
+      {formula}
+    </ScrollArea>
+  ) : (
+    formula
   );
 }

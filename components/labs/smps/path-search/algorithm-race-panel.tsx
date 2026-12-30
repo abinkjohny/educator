@@ -79,102 +79,100 @@ export function AlgorithmRacePanel({
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <div className="overflow-x-auto">
-          <Table aria-label="Algorithm race comparison table">
-            <TableHead>
-              <TableRow>
-                <TableHeaderCell>Algorithm</TableHeaderCell>
-                <TableHeaderCell>Outcome</TableHeaderCell>
-                <TableHeaderCell>Path Cost</TableHeaderCell>
-                <TableHeaderCell>Hops</TableHeaderCell>
-                <TableHeaderCell>Expanded</TableHeaderCell>
-                <TableHeaderCell>Max Frontier</TableHeaderCell>
-                <TableHeaderCell>Trace Steps</TableHeaderCell>
-                <TableHeaderCell>Optimal?</TableHeaderCell>
-              </TableRow>
-            </TableHead>
-            <TableBody>
-              {rows.map((row) => {
-                const isBestCost =
-                  row.result.found &&
-                  minCost !== null &&
-                  row.result.pathCost === minCost;
-                const isFewestExpanded =
-                  row.result.found &&
-                  minExpanded !== null &&
-                  row.result.expanded === minExpanded;
+        <Table aria-label="Algorithm race comparison table">
+          <TableHead>
+            <TableRow>
+              <TableHeaderCell>Algorithm</TableHeaderCell>
+              <TableHeaderCell>Outcome</TableHeaderCell>
+              <TableHeaderCell>Path Cost</TableHeaderCell>
+              <TableHeaderCell>Hops</TableHeaderCell>
+              <TableHeaderCell>Expanded</TableHeaderCell>
+              <TableHeaderCell>Max Frontier</TableHeaderCell>
+              <TableHeaderCell>Trace Steps</TableHeaderCell>
+              <TableHeaderCell>Optimal?</TableHeaderCell>
+            </TableRow>
+          </TableHead>
+          <TableBody>
+            {rows.map((row) => {
+              const isBestCost =
+                row.result.found &&
+                minCost !== null &&
+                row.result.pathCost === minCost;
+              const isFewestExpanded =
+                row.result.found &&
+                minExpanded !== null &&
+                row.result.expanded === minExpanded;
 
-                return (
-                  <TableRow key={row.slug}>
-                    <TableCell className="whitespace-nowrap font-medium">
-                      <Link
-                        href={`/smps/path-search/${row.slug}`}
-                        className="text-primary-text hover:underline"
-                      >
-                        {row.name}
-                      </Link>
-                    </TableCell>
-                    <TableCell>
-                      <Badge
-                        variant={
-                          row.result.found
-                            ? "success"
-                            : row.result.outcome === "cutoff"
-                              ? "warning"
-                              : "error"
-                        }
-                      >
-                        {row.result.found
-                          ? "Found"
+              return (
+                <TableRow key={row.slug}>
+                  <TableCell className="whitespace-nowrap font-medium">
+                    <Link
+                      href={`/smps/path-search/${row.slug}`}
+                      className="text-primary-text hover:underline"
+                    >
+                      {row.name}
+                    </Link>
+                  </TableCell>
+                  <TableCell>
+                    <Badge
+                      variant={
+                        row.result.found
+                          ? "success"
                           : row.result.outcome === "cutoff"
-                            ? "Cutoff"
-                            : row.result.outcome === "step_limit"
-                              ? "Step cap"
-                              : "Not found"}
-                      </Badge>
-                    </TableCell>
-                    <TableCell className="tabular-nums font-mono text-xs">
-                      {row.result.found ? (
-                        <span className="inline-flex items-center gap-1.5">
-                          <span>{row.result.pathCost}</span>
-                          {isBestCost ? (
-                            <Badge variant="success">Best cost</Badge>
-                          ) : null}
-                        </span>
-                      ) : (
-                        "—"
-                      )}
-                    </TableCell>
-                    <TableCell className="tabular-nums font-mono text-xs">
-                      {row.result.found ? row.result.pathLength : "—"}
-                    </TableCell>
-                    <TableCell className="tabular-nums font-mono text-xs">
+                            ? "warning"
+                            : "error"
+                      }
+                    >
+                      {row.result.found
+                        ? "Found"
+                        : row.result.outcome === "cutoff"
+                          ? "Cutoff"
+                          : row.result.outcome === "step_limit"
+                            ? "Step cap"
+                            : "Not found"}
+                    </Badge>
+                  </TableCell>
+                  <TableCell className="tabular-nums font-mono text-xs">
+                    {row.result.found ? (
                       <span className="inline-flex items-center gap-1.5">
-                        <span>{row.result.expanded}</span>
-                        {isFewestExpanded ? (
-                          <Badge variant="primary">Fewest exp.</Badge>
+                        <span>{row.result.pathCost}</span>
+                        {isBestCost ? (
+                          <Badge variant="success">Best cost</Badge>
                         ) : null}
                       </span>
-                    </TableCell>
-                    <TableCell className="tabular-nums font-mono text-xs">
-                      {row.result.maxFrontier}
-                    </TableCell>
-                    <TableCell className="tabular-nums font-mono text-xs">
-                      {row.result.stepCount}
-                    </TableCell>
-                    <TableCell className="text-xs text-muted">
-                      {row.optimality === true
-                        ? "Yes*"
-                        : row.optimality === "conditional"
-                          ? "Cond.*"
-                          : "No"}
-                    </TableCell>
-                  </TableRow>
-                );
-              })}
-            </TableBody>
-          </Table>
-        </div>
+                    ) : (
+                      "—"
+                    )}
+                  </TableCell>
+                  <TableCell className="tabular-nums font-mono text-xs">
+                    {row.result.found ? row.result.pathLength : "—"}
+                  </TableCell>
+                  <TableCell className="tabular-nums font-mono text-xs">
+                    <span className="inline-flex items-center gap-1.5">
+                      <span>{row.result.expanded}</span>
+                      {isFewestExpanded ? (
+                        <Badge variant="primary">Fewest exp.</Badge>
+                      ) : null}
+                    </span>
+                  </TableCell>
+                  <TableCell className="tabular-nums font-mono text-xs">
+                    {row.result.maxFrontier}
+                  </TableCell>
+                  <TableCell className="tabular-nums font-mono text-xs">
+                    {row.result.stepCount}
+                  </TableCell>
+                  <TableCell className="text-xs text-muted">
+                    {row.optimality === true
+                      ? "Yes*"
+                      : row.optimality === "conditional"
+                        ? "Cond.*"
+                        : "No"}
+                  </TableCell>
+                </TableRow>
+              );
+            })}
+          </TableBody>
+        </Table>
         <p className="mt-3 text-[11px] text-muted">
           *See each algorithm&apos;s Complexity &amp; Mistakes tab for exact
           completeness and optimality assumptions (unit costs, non-negative

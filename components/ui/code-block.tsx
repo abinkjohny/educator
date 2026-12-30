@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Check, Copy } from "lucide-react";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/cn";
 
 export interface CodeBlockProps {
@@ -54,9 +55,11 @@ export function CodeBlock({
           <span>{copied ? "Copied" : "Copy"}</span>
         </button>
       </div>
-      <pre className="overflow-x-auto p-3 font-mono text-xs leading-relaxed">
-        <code>{code}</code>
-      </pre>
+      <ScrollArea label={title ?? language ?? "Code"}>
+        <pre className="w-max min-w-full p-3 font-mono text-xs leading-relaxed">
+          <code>{code}</code>
+        </pre>
+      </ScrollArea>
     </div>
   );
 }

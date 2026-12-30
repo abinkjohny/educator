@@ -1,6 +1,7 @@
 "use client";
 
 import { VizLegend } from "@/components/engine/viz-legend";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/cn";
 import type { KnapsackState } from "@/lib/algorithms/daa/types";
 import { VIZ_STATE_META } from "@/lib/engine/viz-states";
@@ -54,7 +55,7 @@ export function KnapsackTableVisualizer({
         <VizLegend compact keys={["default", "current", "frontier", "path"]} />
       </div>
 
-      <div className="overflow-x-auto">
+      <ScrollArea label="Knapsack table">
         <table className="w-full border-collapse text-center font-mono text-xs">
           <thead>
             <tr>
@@ -126,7 +127,7 @@ export function KnapsackTableVisualizer({
             })}
           </tbody>
         </table>
-      </div>
+      </ScrollArea>
     </div>
   );
 }

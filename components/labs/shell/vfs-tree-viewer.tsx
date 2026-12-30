@@ -10,6 +10,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { resolveNode, type VfsDir, type VfsState } from "@/lib/shell";
 import { cn } from "@/lib/cn";
 
@@ -191,13 +192,13 @@ export function VfsTreeViewer({
         </div>
       </CardHeader>
       <CardContent className="space-y-4">
-        <div
-          aria-label="Virtual filesystem tree"
-          className="max-h-64 overflow-y-auto rounded-lg border border-border bg-surface p-2"
+        <ScrollArea
+          label="Virtual filesystem tree"
+          className="max-h-64 rounded-lg border border-border bg-surface p-2"
         >
           <p className="mb-1 px-2 font-mono text-[11px] font-semibold text-muted">/</p>
           {renderDir(vfs.root, "/", 0)}
-        </div>
+        </ScrollArea>
 
         {selectedPath && activeFile ? (
           <div className="space-y-2 rounded-lg border border-border bg-surface-muted p-3">

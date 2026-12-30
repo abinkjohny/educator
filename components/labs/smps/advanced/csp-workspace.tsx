@@ -176,9 +176,7 @@ export function CspWorkspace({ slug }: CspWorkspaceProps) {
         </div>
         <div className="space-y-4 xl:col-span-5">
           <PseudocodePanel lines={entry.pseudocode} activeLine={currentStep.pseudocodeLine} />
-          <div className="max-h-72 overflow-y-auto">
-            <TraceTable steps={trace.steps} activeStepIndex={currentStep.index} columns={columns} caption={`${metadata.name} execution trace`} />
-          </div>
+          <TraceTable frameClassName="max-h-72" steps={trace.steps} activeStepIndex={currentStep.index} columns={columns} caption={`${metadata.name} execution trace`} />
         </div>
       </div>
 

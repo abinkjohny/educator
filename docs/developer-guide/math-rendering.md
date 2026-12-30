@@ -11,7 +11,8 @@ import { MathFormula } from "@/components/math/math-formula";
 ```
 
 - Safe in both **Server Components** and **Client Components** (pure synchronous `katex.renderToString`).
-- Stylesheet `katex/dist/katex.min.css` is imported once in `app/layout.tsx`, and `app/globals.css` configures `.katex { color: inherit; }` plus horizontal scrolling on `.katex-display` so formulas adapt seamlessly to Light and Dark themes and narrow screens.
+- Stylesheet `katex/dist/katex.min.css` is imported once in `app/layout.tsx`, and `app/globals.css` configures `.katex { color: inherit; }` so formulas follow the Light and Dark themes.
+- Formulas with `display` sit in a `ScrollArea`, so a long one scrolls on narrow screens and can be scrolled by keyboard.
 - Accessibility: emits `output: "htmlAndMathml"` so screen readers receive MathML alongside rendered glyphs, with optional `role="math"` and `ariaLabel`.
 
 ## Security & Trust Boundary
