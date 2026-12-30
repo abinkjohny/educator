@@ -79,13 +79,13 @@ Use **Conventional Commits**:
 
 - Fill out `.github/PULL_REQUEST_TEMPLATE.md` completely.
 - Aim for ~1.5–2.5K LOC or smaller; split larger work into stacked or sequential PRs.
-- All automated CI checks (`Quality Gates` and `Docs Build`) must pass.
+- All automated CI checks (`Quality Gates`, `Browser Tests`, and `Docs Build`) must pass.
 - **PRs targeting `development`:** **Rebase and merge only**, after at least one approving review. The repository owner can merge without one. Direct pushes are blocked for everyone.
 - **Release promotions (`development` → `staging`):** `staging` only takes pull requests from `development`, enforced by the `Release Source` check. **Merge commit** (preserves commit history and avoids divergent branch SHAs between `development` and `staging`). Squash merging is disabled.
 
 ## Testing, Accessibility & Documentation
 
-- Run `typecheck`, `lint`, `build`, and relevant tests before opening a PR (Vitest, React Testing Library, and Playwright land starting in M1-12).
+- Run `typecheck`, `lint`, `build`, `test`, and `test:e2e` before opening a PR. See [Browser Tests](../docs/developer-guide/development-setup.md#browser-tests) for the browser download.
 - Ensure keyboard operability, visible focus states, WCAG contrast in both Light and Dark modes, and `prefers-reduced-motion` support for UI changes.
 - Update the User Guide and/or Developer Guide in `docs/` alongside features — do not defer documentation to release time.
 - Verify educational accuracy: plain-English intuition, formal definitions, formulas, pseudocode, edge cases, and traces generated from genuine algorithm execution.
