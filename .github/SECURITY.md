@@ -2,21 +2,18 @@
 
 ## Supported Versions
 
-educator is currently pre-1.0 and under active development. Security fixes are applied to the active integration branch and released to `staging`.
+educator is in pre-release until v2.0.0. The security audit planned for that release ([#229](https://github.com/abinkjohny/educator/issues/229)) hasn't been done yet. Security fixes go to `development` first, and reach `staging` with the next release.
 
-| Version / Branch | Supported |
+| Branch | Supported |
 |---|---|
-| `development` (active) | Yes |
-| `staging` (stable) | Yes |
+| `development` (next release) | Yes |
+| `staging` (latest release) | Yes |
 
 ## Reporting a Vulnerability
 
 **Please do not report security vulnerabilities through public GitHub issues or pull requests.**
 
-To report a potential vulnerability:
-
-1. Check whether **GitHub Private Vulnerability Reporting** is enabled on the repository's **Security** tab (`https://github.com/abinkjohny/educator/security/advisories`). If enabled, submit a private advisory there.
-2. If Private Vulnerability Reporting is not yet enabled on the repository, open no public issue containing exploit details; instead reach out directly to the repository maintainer (`@abinkjohny` on GitHub) to arrange a private disclosure channel.
+[Report it privately on GitHub](https://github.com/abinkjohny/educator/security/advisories/new) instead. Only you and the maintainer can see the report. If the form doesn't work for you, contact the maintainer (`@abinkjohny` on GitHub) to arrange another private channel, without including any details of the vulnerability.
 
 Include as much of the following as practical:
 
@@ -29,7 +26,7 @@ Include as much of the following as practical:
 
 - GitHub **secret scanning** and **push protection** are enabled.
 - Dependency vulnerability auditing runs in CI via `bun audit --audit-level=high`.
-- Future virtual Linux terminal and Python template features must never execute arbitrary host OS commands, `eval`, or untrusted user-submitted code.
+- The simulated Linux terminal and the Python templates must never run host OS commands, `eval`, or code submitted by users. See [Shell Security Boundary](../docs/developer-guide/shell-security.md).
 
 ## Disclosure & Response Process
 
