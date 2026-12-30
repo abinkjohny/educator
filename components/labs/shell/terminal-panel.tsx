@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent, type KeyboardEvent } from "react";
+import { useLayoutEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -35,7 +35,15 @@ export function TerminalPanel({
   onClearTranscript,
 }: TerminalPanelProps) {
   const [historyIdx, setHistoryIdx] = useState<number>(-1);
+  const outputRef = useRef<HTMLDivElement>(null);
   const latest = entries.length > 0 ? entries[entries.length - 1] : null;
+
+  // Entries are only added when the learner runs a command, so this shows the
+  // result without moving the output while they read further up.
+  useLayoutEffect(() => {
+    const output = outputRef.current;
+    if (output) output.scrollTop = output.scrollHeight;
+  }, [entries]);
 
   const handleSubmit = (event: FormEvent) => {
     event.preventDefault();
@@ -85,6 +93,7 @@ export function TerminalPanel({
       </CardHeader>
       <CardContent className="space-y-3">
         <div
+          ref={outputRef}
           role="log"
           aria-live="polite"
           aria-label="Terminal output"
