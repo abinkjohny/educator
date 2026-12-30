@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { LearningModeProvider } from "@/components/learning/learning-mode-provider";
 import { ThemeProvider } from "@/components/theme/theme-provider";
+import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from "@/lib/site";
 import {
   DEFAULT_BRAND_THEME,
   THEME_PREHYDRATION_SCRIPT,
@@ -20,9 +21,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "educator — Interactive Computer Science Learning",
-  description:
-    "Open-source interactive Computer Science learning and examination preparation platform.",
+  metadataBase: new URL(SITE_URL),
+  title: { default: SITE_TITLE, template: "%s · educator" },
+  description: SITE_DESCRIPTION,
   icons: {
     icon: "/brand/educator_icon.svg",
   },

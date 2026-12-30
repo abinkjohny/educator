@@ -9,6 +9,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Ver
 ### Added
 
 - Every page is now described once, in one list that the sidebar, browser tests, and later page titles and breadcrumbs share. Type checking rejects links to pages that don't exist, and tests fail if the list and the real pages differ (#255).
+- Every page has its own title and description, so tabs, history, bookmarks, and screen readers can tell them apart (#256).
+- Search engines get a sitemap, a robots file, and one preferred address for each lab that opens at two (#256).
 
 ## [1.9.0] - 2026-12-30 (Pre-release)
 

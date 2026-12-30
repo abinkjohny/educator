@@ -16,6 +16,7 @@ import {
   type NavGroup,
   type PageHref,
 } from "@/lib/navigation";
+import { SITE_DESCRIPTION } from "@/lib/site";
 
 interface PageDetails {
   readonly label: string;
@@ -29,9 +30,24 @@ interface PageDetails {
 /** An address of the app, or a level inside addresses that has no page itself. */
 export type PageEntry = PageDetails &
   (
-    | { readonly hasPage: true; readonly path: PageHref }
+    | {
+        readonly hasPage: true;
+        readonly path: PageHref;
+        /** The address search engines should prefer. Differs when two show the same lab. */
+        readonly canonical: PageHref;
+      }
     | { readonly hasPage: false; readonly path: string }
   );
+
+/** Pages that open a lab with an address of its own. */
+const OPENS_LAB: { readonly [path: string]: LabHref | undefined } = {
+  "/dsa": "/dsa/bubble-sort",
+  "/daa": "/daa/complexity",
+  "/smps": "/smps/path-search/bfs",
+  "/smps/path-search": "/smps/path-search/bfs",
+  "/smps/optimization": "/smps/optimization/tsp/nearest-neighbor",
+  "/smps/advanced": "/smps/advanced/adversarial/minimax",
+};
 
 function parentOf(path: string): string | null {
   return path.slice(0, path.lastIndexOf("/")) || null;
@@ -43,7 +59,15 @@ function page(
   description: string,
   section: NavGroup | null = "labs",
 ): PageEntry {
-  return { path, label, description, parent: parentOf(path), section, hasPage: true };
+  return {
+    path,
+    canonical: OPENS_LAB[path] ?? path,
+    label,
+    description,
+    parent: parentOf(path),
+    section,
+    hasPage: true,
+  };
 }
 
 function lab(path: LabHref, { name, everyday }: AlgorithmMetadata): PageEntry {
@@ -62,12 +86,7 @@ function levelWithoutPage(path: string, label: string, description: string): Pag
  * components only the entries they need.
  */
 export const PAGES: readonly PageEntry[] = [
-  page(
-    "/",
-    "Home",
-    "Learn Computer Science in plain English and in exam language, side by side.",
-    null,
-  ),
+  page("/", "Home", SITE_DESCRIPTION, null),
   ...APP_NAV_ITEMS.map((item) => page(item.href, item.label, item.shortDescription, item.group)),
 
   ...DSA_ALGORITHMS.map(({ slug, definition }) => lab(`/dsa/${slug}`, definition.metadata)),

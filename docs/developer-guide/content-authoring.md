@@ -31,6 +31,14 @@ Every page is described once, and `lib/pages.ts` puts the full list together:
 
 If part of an address has no page of its own, such as `/smps/advanced/csp`, add it with `levelWithoutPage`. `bun run test` fails if a page has no entry, an entry has no page, or such a level is missing.
 
+- **Title and description:** export them from the page file. The label becomes the title, and long descriptions are shortened at a sentence:
+
+    ```tsx
+    export const metadata = pageMetadata("/glossary");
+    ```
+
+- **Two addresses for one lab:** if a page opens a lab that also has its own address, as `/dsa` does, add it to `OPENS_LAB` in `lib/pages.ts`. Search engines are then pointed to the lab's own address, and the sitemap lists it once.
+
 - **Links:** `bun run typecheck` rejects a `Link` to a page that doesn't exist. Give links kept in data the type `PageHref`, which also checks lab names. In a `Link` with an address built from a variable, only the browser tests check the last part.
 - **Client components:** don't import `lib/pages.ts` into them. It loads every algorithm. Pass the entries they need from server code.
 
