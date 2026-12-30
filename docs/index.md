@@ -2,7 +2,7 @@
 
 Welcome to the official documentation for **educator**, an open-source interactive Computer Science learning and examination preparation platform.
 
-> **Current version:** `v1.8.0` (M0–M10) — **M11 (Progress & Identity)** is next.
+> **Current version:** `v1.9.0`, a pre-release (M0–M10.1) — **M10.2 (App Shell & Navigation)** is next.
 
 ## Sections
 
