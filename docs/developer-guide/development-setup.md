@@ -49,7 +49,7 @@ The command builds the app and serves it on port `3100`. To skip the build while
 
 | File | What it checks |
 |---|---|
-| `e2e/journeys.spec.ts` | Playing a trace, saving a shell file, using a lab with **Tab** and **Space** only, and reloading in the dark theme |
+| `e2e/journeys.spec.ts` | Playing a trace, saving a shell file, using a lab with **Tab** and **Space** only, reloading in the dark theme, and dragging and adding TSP cities |
 | `e2e/pages.spec.ts` | Every page: no sideways scrolling or console errors at 320 px and 390 px, and no critical or serious [axe](https://github.com/dequelabs/axe-core) issue in either theme |
 | `e2e/routes.ts` | The list of pages, built from the navigation and algorithm registries |
 
