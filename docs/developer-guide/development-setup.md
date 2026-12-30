@@ -23,9 +23,41 @@ bun install --frozen-lockfile
 | `bun run lint` | Run ESLint (`eslint-config-next` 16.5.3) |
 | `bun run test` | Run Vitest + React Testing Library suite once |
 | `bun run test:watch` | Run Vitest in interactive watch mode |
+| `bun run test:e2e` | Build the app, then run the Playwright browser tests |
 | `bun run build` | Create production build via Turbopack |
 | `bun run start` | Serve the production build |
 | `bun audit --audit-level=high` | Check installed dependencies for high/critical advisories |
+
+## Browser Tests
+
+The Playwright suite in `e2e/` opens the production build in Chromium. CI runs it on every pull request as **Browser Tests**.
+
+Download the browser once, and again after a Playwright update:
+
+```bash
+bunx playwright install --only-shell chromium
+```
+
+Run everything, or only the tests whose name matches:
+
+```bash
+bun run test:e2e
+bun run test:e2e --grep "/dsa/bubble-sort"
+```
+
+The command builds the app and serves it on port `3100`. To skip the build while you edit tests, keep `bun run start --port 3100` running in another terminal. Rebuild and restart it when you change the app.
+
+| File | What it checks |
+|---|---|
+| `e2e/journeys.spec.ts` | Playing a trace, saving a shell file, using a lab with **Tab** and **Space** only, and reloading in the dark theme |
+| `e2e/pages.spec.ts` | Every page: no sideways scrolling or console errors at 320 px and 390 px, and no critical or serious [axe](https://github.com/dequelabs/axe-core) issue in either theme |
+| `e2e/routes.ts` | The list of pages, built from the navigation and algorithm registries |
+
+- **New pages:** entries added to a registry are covered automatically. A page outside the registries must be added to `e2e/routes.ts`; `bun run test` fails until it is.
+- **Accessibility issues:** fix them instead of turning a rule off. If one has to wait, exclude only that rule on that page and add the issue number in a comment.
+- **Failures in CI:** download **browser-test-report** from the run's summary page, then open a trace with `bunx playwright show-trace <path to trace.zip>`.
+
+The accessibility checks don't cover hover colours, screen reader output, or whether a label makes sense. Check those by hand.
 
 ## Documentation Commands (Zensical)
 
