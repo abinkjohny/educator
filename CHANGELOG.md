@@ -22,6 +22,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Tables, pseudocode, code, formulas, and diagrams that don't fit can be reached with **Tab** and scrolled by keyboard. Panels that fit add no extra tab stops (#252).
 - TSP cities can be selected and moved without a mouse, with **Selected city**, **X position**, and **Y position** (#252).
 - Small labels, quiz explanations, and ruled-out search cells are no longer faded, and all text at rest meets 4.5:1 contrast in both themes (#252).
+- Primary buttons get darker instead of lighter on hover in the dark theme, so their text stays readable: 6.7:1 contrast, up from 3.7:1 (#252).
 - The last column of the 6 × 6 N-Queens board is no longer cut off on 320 px screens (#252).
 
 ## [1.8.0] - 2026-12-29
