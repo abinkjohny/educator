@@ -47,15 +47,12 @@ export function TspCanvas({
   const svgRef = useRef<SVGSVGElement | null>(null);
   const [draggingId, setDraggingId] = useState<number | null>(null);
 
-  const toCanvasCoords = (event: PointerEvent<SVGSVGElement | SVGGElement>) => {
-    const svg = svgRef.current;
-    if (!svg) return null;
-    const rect = svg.getBoundingClientRect();
-    if (rect.width <= 0 || rect.height <= 0) return null;
-    return {
-      x: ((event.clientX - rect.left) / rect.width) * 100,
-      y: ((event.clientY - rect.top) / rect.height) * 100,
-    };
+  // The square map is centred in a wider box, so the box's own size can't be
+  // used to work out where the pointer is on the map.
+  const toCanvasCoords = (event: PointerEvent<SVGSVGElement>) => {
+    const mapToScreen = svgRef.current?.getScreenCTM();
+    if (!mapToScreen) return null;
+    return new DOMPoint(event.clientX, event.clientY).matrixTransform(mapToScreen.inverse());
   };
 
   const handleSvgPointerDown = (event: PointerEvent<SVGSVGElement>) => {
