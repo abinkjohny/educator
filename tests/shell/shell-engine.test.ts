@@ -1,5 +1,6 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import {
+  COMMAND_ALLOWLIST,
   PARSER_LIMITS,
   SHELL_MISSIONS,
   VFS_QUOTAS,
@@ -74,6 +75,82 @@ describe("Virtual Filesystem safety & quotas", () => {
       ok: true,
       content: "immutable test\n",
     });
+  });
+});
+
+describe("Names that JavaScript objects already use", () => {
+  const reservedNames = ["constructor", "toString", "valueOf", "hasOwnProperty", "__proto__"];
+
+  it.each(reservedNames)("reports a missing '%s' in every command that reads a path", (name) => {
+    const vfs = createInitialVfs();
+    for (const command of ["cat", "ls", "ls -la", "tree", "cd", "wc -l", "grep x"]) {
+      const res = executeShellCommand(`${command} ${name}`, vfs);
+      expect(res.ok, `${command} ${name}`).toBe(false);
+      expect(res.stderr, `${command} ${name}`).toMatch(/No such (file or )?directory/);
+      expect(res.vfs).toBe(vfs);
+    }
+    expect(executeShellCommand(`touch ${name}/file.txt`, vfs).stderr).toBe(
+      `Parent directory does not exist: ${name}`,
+    );
+  });
+
+  it.each(reservedNames)("creates, lists and reads a file called '%s'", (name) => {
+    const touched = runSeq([`touch ${name}`, "ls"]);
+    expect(touched.history[1].stdout.split("  ")).toContain(name);
+
+    const written = runSeq([
+      `echo first > ${name}`,
+      `echo second >> ${name}`,
+      `cat ${name}`,
+      `wc -l ${name}`,
+      `grep -n second ${name}`,
+    ]);
+    expect(written.history.map((entry) => entry.ok)).toEqual([true, true, true, true, true]);
+    expect(written.history.slice(2).map((entry) => entry.stdout)).toEqual([
+      "first\nsecond\n",
+      "2",
+      "2:second",
+    ]);
+  });
+
+  it.each(reservedNames)("creates and opens a folder called '%s'", (name) => {
+    const { history } = runSeq([
+      `mkdir ${name}`,
+      `echo inside > ${name}/${name}`,
+      `cd ${name}`,
+      "pwd",
+      `cat ${name}`,
+      "tree",
+      `mkdir ../${name}`,
+    ]);
+    expect(history.slice(0, 6).every((entry) => entry.ok)).toBe(true);
+    expect(history[3].stdout).toBe(`/home/student/${name}`);
+    expect(history[4].stdout).toBe("inside\n");
+    expect(history[5].stdout).toBe(`${name}\n└── ${name}`);
+    expect(history[6].stderr).toContain("File exists");
+  });
+});
+
+describe("Unexpected errors", () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it("become a failed result with a message and leave the files alone", () => {
+    const logged = vi.spyOn(console, "error").mockImplementation(() => {});
+    const bug = new Error("simulated bug");
+    vi.spyOn(COMMAND_ALLOWLIST, "wc").mockImplementation(() => {
+      throw bug;
+    });
+    const vfs = createInitialVfs();
+
+    const res = executeShellCommand("cat welcome.txt | wc -l > count.txt", vfs);
+
+    expect(res).toMatchObject({ ok: false, blocked: false, stdout: "" });
+    expect(res.stderr).toContain("could not be completed");
+    expect(res.explanation.everyday).not.toBe("");
+    expect(res.vfs).toBe(vfs);
+    expect(logged).toHaveBeenCalledWith(expect.any(String), bug);
   });
 });
 
