@@ -26,10 +26,17 @@ All 11 workspace routes share a collapsible desktop sidebar, responsive tablet/m
 | `/progress` | Guest-first local persistence overview | M11 (Planned) |
 | `/settings` | Live Appearance Mode, Explanation Depth & Design System preview | M2 (Ready) |
 
+### Sidebar and Menu
+
+- **On wide screens** (1024 px and up), the sidebar stays in view while you scroll. If the window is short, its list scrolls by itself.
+- **Collapse sidebar** shrinks it to icons. Your browser remembers the choice.
+- **On smaller screens**, the menu button in the top bar opens the same list. Close it with `Escape`, the close button, or a tap beside it.
+- While the menu is open, `Tab` stays inside it and the page behind it doesn't scroll. When you close it, focus returns to the menu button.
+
 ## Keyboard Shortcuts & Controls
 
 - **Appearance Mode** (`Light` / `Dark` / `System`) and **Explanation Depth** (`Everyday` / `Exam / Interview`) radio groups support **Arrow**, **Home**, and **End** keys.
-- Mobile drawers and menus close cleanly with **Escape**.
+- Menus close with **Escape**.
 - **Playback** in every lab: `←` and `→` step, `Home` and `End` jump to the first and last step, and `Space` plays or pauses.
 - **Flashcards**: `Space` reveals the answer, and `←` and `→` change card.
 - A focused button, link, field, or switch always keeps its own keys, so `Space` on **Next** presses **Next**.

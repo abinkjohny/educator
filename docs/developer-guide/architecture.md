@@ -41,6 +41,7 @@ educator/
 │   ├── navigation.ts      # Sidebar pages, link types & GitHub links
 │   ├── pages.ts           # Every page, from navigation and the lab registries
 │   ├── page-metadata.ts   # Page titles, descriptions & canonical links
+│   ├── sidebar.ts         # Remembers a collapsed sidebar
 │   ├── site.ts            # Site name & public address
 │   └── ...                # theme, learning-mode, cn
 ├── public/brand/          # Preserved educator_icon.svg & educator_logo.svg

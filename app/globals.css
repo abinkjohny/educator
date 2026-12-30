@@ -5,6 +5,8 @@
 @import "../styles/themes/visualization.css";
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+/* Only the desktop sidebar has data-app-sidebar, so the mobile menu keeps its labels. */
+@custom-variant sidebar-collapsed (&:where([data-sidebar="collapsed"] [data-app-sidebar], [data-sidebar="collapsed"] [data-app-sidebar] *));
 
 @theme inline {
   --color-background: var(--ed-background);
@@ -91,6 +93,11 @@ body {
 :focus-visible {
   outline: 2px solid var(--ed-focus-ring);
   outline-offset: 2px;
+}
+
+/* The page behind an open dialog stays still. */
+html:has(dialog:modal) {
+  overflow: hidden;
 }
 
 .tabular-nums {

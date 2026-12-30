@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { LearningModeProvider } from "@/components/learning/learning-mode-provider";
 import { ThemeProvider } from "@/components/theme/theme-provider";
+import { SIDEBAR_PREHYDRATION_SCRIPT } from "@/lib/sidebar";
 import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from "@/lib/site";
 import {
   DEFAULT_BRAND_THEME,
@@ -40,7 +41,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <head>
         <script
-          dangerouslySetInnerHTML={{ __html: THEME_PREHYDRATION_SCRIPT }}
+          dangerouslySetInnerHTML={{
+            __html: THEME_PREHYDRATION_SCRIPT + SIDEBAR_PREHYDRATION_SCRIPT,
+          }}
         />
       </head>
       <body className="min-h-full flex flex-col bg-background text-foreground">
