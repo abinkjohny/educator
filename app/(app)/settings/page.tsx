@@ -9,6 +9,9 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { PrimitivesShowcase } from "@/components/ui/primitives-showcase";
+import { pageMetadata } from "@/lib/page-metadata";
+
+export const metadata = pageMetadata("/settings");
 
 export default function SettingsPage() {
   return (

@@ -9,6 +9,9 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { APP_NAV_ITEMS } from "@/lib/navigation";
+import { pageMetadata } from "@/lib/page-metadata";
+
+export const metadata = pageMetadata("/dashboard");
 
 export default function DashboardPage() {
   const destinations = APP_NAV_ITEMS.filter((item) => item.href !== "/dashboard");

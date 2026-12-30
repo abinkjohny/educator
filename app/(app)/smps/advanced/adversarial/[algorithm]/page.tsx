@@ -4,9 +4,15 @@ import {
   ADVERSARIAL_SLUGS,
   getAdversarialBySlug,
 } from "@/lib/algorithms/smps/advanced/adversarial";
+import { pageMetadata } from "@/lib/page-metadata";
 
 export function generateStaticParams() {
   return ADVERSARIAL_SLUGS.map((algorithm) => ({ algorithm }));
+}
+
+export async function generateMetadata({ params }: PageProps<"/smps/advanced/adversarial/[algorithm]">) {
+  const { algorithm } = await params;
+  return pageMetadata(`/smps/advanced/adversarial/${algorithm}`);
 }
 
 export default async function SmpsAdversarialAlgorithmPage({

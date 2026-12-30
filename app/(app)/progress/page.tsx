@@ -1,4 +1,7 @@
 import { TrackPlaceholder } from "@/components/shell/track-placeholder";
+import { pageMetadata } from "@/lib/page-metadata";
+
+export const metadata = pageMetadata("/progress");
 
 export default function ProgressPage() {
   return (
