@@ -7,6 +7,7 @@ export interface EducatorMarkProps {
   /** Icon size in pixels. */
   size?: number;
   className?: string;
+  wordmarkClassName?: string;
 }
 
 /**
@@ -18,6 +19,7 @@ export function EducatorMark({
   showWordmark = true,
   size = 32,
   className,
+  wordmarkClassName,
 }: EducatorMarkProps) {
   return (
     <span className={cn("inline-flex items-center gap-2.5", className)}>
@@ -30,7 +32,12 @@ export function EducatorMark({
         className="shrink-0"
       />
       {showWordmark ? (
-        <span className="text-lg font-bold tracking-tight text-foreground">
+        <span
+          className={cn(
+            "text-lg font-bold tracking-tight text-foreground",
+            wordmarkClassName,
+          )}
+        >
           educator
         </span>
       ) : null}

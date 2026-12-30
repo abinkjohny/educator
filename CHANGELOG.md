@@ -12,6 +12,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Ver
 - Every page has its own title and description, so tabs, history, bookmarks, and screen readers can tell them apart (#256).
 - Search engines get a sitemap, a robots file, and one preferred address for each lab that opens at two (#256).
 
+### Changed
+
+- The browser remembers a collapsed sidebar, and it is already collapsed when the next page appears (#257).
+
+### Fixed
+
+- The sidebar stays in view while a long page scrolls (#257).
+- The menu on small screens now keeps keyboard focus inside, stops the page behind it from scrolling, and returns focus to the menu button when it closes. It also closes when the window becomes wide enough for the sidebar (#257).
+
 ## [1.9.0] - 2026-12-30 (Pre-release)
 
 Completes **M10.1 Stabilisation**: repairs to playback, the terminal lab, keyboard use, phone layout, and accessibility found after v1.8.0, with browser tests so they stay fixed (closes #243).
