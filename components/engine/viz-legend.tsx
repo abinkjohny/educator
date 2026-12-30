@@ -47,7 +47,7 @@ export function VizLegend({
         return (
           <li key={key} className={cn("rounded-lg p-2.5", meta.className)}>
             <div className="text-xs font-semibold">{meta.label}</div>
-            <div className="text-[11px] opacity-90">{meta.cue}</div>
+            <div className="text-[11px]">{meta.cue}</div>
           </li>
         );
       })}

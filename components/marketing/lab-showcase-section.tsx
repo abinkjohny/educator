@@ -58,7 +58,7 @@ export function LabShowcaseSection() {
           {STATE_LEGEND.map((item) => (
             <div key={item.label} className={`rounded-lg p-2.5 text-center ${item.cls}`}>
               <div className="font-mono text-xs font-semibold">{item.label}</div>
-              <div className="text-[11px] opacity-90">{item.cue}</div>
+              <div className="text-[11px]">{item.cue}</div>
             </div>
           ))}
         </div>

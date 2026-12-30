@@ -51,6 +51,15 @@ function contrastRatio(a: string, b: string): number {
   return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
 }
 
+/** The colour of a `percent` tint of `tint` painted over `base`. */
+function mixHex(tint: string, base: string, percent: number): string {
+  const channel = (hex: string, i: number) => parseInt(hex.slice(1 + i * 2, 3 + i * 2), 16);
+  return `#${[0, 1, 2]
+    .map((i) => channel(tint, i) * (percent / 100) + channel(base, i) * (1 - percent / 100))
+    .map((value) => Math.round(value).toString(16).padStart(2, "0"))
+    .join("")}`;
+}
+
 function collectFiles(dir: string): string[] {
   const out: string[] = [];
   for (const entry of readdirSync(dir)) {
@@ -150,6 +159,69 @@ describe("design token architecture", () => {
         ).toBeGreaterThanOrEqual(3.0);
       }
     }
+  });
+
+  it("keeps every text colour readable on every surface in both themes", () => {
+    const names = Object.keys(lightTokens);
+    const texts = [
+      "--ed-foreground",
+      "--ed-foreground-secondary",
+      "--ed-muted",
+      ...names.filter((name) => name.endsWith("-text")),
+    ];
+    const surfaces = [
+      "--ed-background",
+      ...names.filter((name) => name.startsWith("--ed-surface") || name.endsWith("-subtle")),
+    ];
+    expect(texts).toHaveLength(9);
+    expect(surfaces).toHaveLength(10);
+
+    const tooLow = Object.entries({ light: lightTokens, dark: darkTokens }).flatMap(
+      ([theme, tokens]) =>
+        texts.flatMap((fg) =>
+          surfaces
+            .map((bg) => ({ bg, ratio: contrastRatio(tokens[fg], tokens[bg]) }))
+            .filter(({ ratio }) => ratio < 4.5)
+            .map(({ bg, ratio }) => `${theme}: ${fg} on ${bg} is ${ratio.toFixed(2)}`),
+        ),
+    );
+    expect(tooLow).toEqual([]);
+  });
+
+  it("keeps labels readable on the lines and dots of visualization patterns", () => {
+    const file = "styles/themes/visualization.css";
+    const css = readFileSync(file, "utf8");
+    const patterns = [
+      ...css.matchAll(/color-mix\(in srgb, var\((--ed-viz-(\w+)-\w+)\) (\d+)%, transparent\)/g),
+    ];
+    expect(new Set(patterns.map((match) => match[2]))).toEqual(
+      new Set(["wall", "visited", "conflict"]),
+    );
+    for (const [theme, selector] of [
+      ["light", ":root,"],
+      ["dark", '[data-theme="dark"]'],
+    ]) {
+      const tokens = parseScopedTokens(file, selector);
+      for (const [, tint, state, percent] of patterns) {
+        const line = mixHex(tokens[tint], tokens[`--ed-viz-${state}-bg`], Number(percent));
+        expect(
+          contrastRatio(tokens[`--ed-viz-${state}-fg`], line),
+          `${theme}: ${state} label on its pattern`,
+        ).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+  });
+
+  // Fading text lowers its contrast below what the token pairs above promise.
+  // Disabled controls are exempt from WCAG contrast.
+  it("does not fade content with opacity utilities", () => {
+    const decorative = ["components/labs/smps/optimization/tsp-canvas.tsx: opacity-70"];
+    const faded = collectFiles("components").flatMap((file) =>
+      [...readFileSync(file, "utf8").matchAll(/(?<![\w:-])opacity-\d+/g)].map(
+        (match) => `${file}: ${match[0]}`,
+      ),
+    );
+    expect(faded).toEqual(decorative);
   });
 
   it("avoids hard-coded hex colours in UI components", () => {

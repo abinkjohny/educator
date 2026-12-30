@@ -76,7 +76,7 @@ export function PracticeQuiz({ questions, algorithmName }: PracticeQuizProps) {
                       ) : null}
                     </div>
                     {showFeedback ? (
-                      <p className="mt-1.5 text-xs leading-relaxed opacity-90">
+                      <p className="mt-1.5 text-xs leading-relaxed">
                         {option.explanation}
                       </p>
                     ) : null}
