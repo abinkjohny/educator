@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it } from "vitest";
 import { LocalSearchWorkspace } from "@/components/labs/smps/optimization/local-search-workspace";
@@ -6,7 +6,7 @@ import { TspWorkspace } from "@/components/labs/smps/optimization/tsp-workspace"
 import { LearningModeProvider } from "@/components/learning/learning-mode-provider";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import type { LocalSearchSlug } from "@/lib/algorithms/smps/optimization/local-search";
-import type { TspSolverSlug } from "@/lib/algorithms/smps/optimization/tsp";
+import { TSP_PRESETS, type TspSolverSlug } from "@/lib/algorithms/smps/optimization/tsp";
 
 function renderTsp(slug: TspSolverSlug) {
   return render(
@@ -77,6 +77,52 @@ describe("SMPS Optimization workspaces", () => {
     expect(
       screen.getAllByText(/greedy construction heuristic for metric TSP/i).length,
     ).toBeGreaterThanOrEqual(1);
+  });
+
+  it("moves a city with the keyboard alone, within the map limits", async () => {
+    const user = userEvent.setup();
+    renderTsp("nearest-neighbor");
+    const [first] = TSP_PRESETS[0].cities;
+    const controls = within(screen.getByRole("group", { name: "City position" }));
+    const city = controls.getByRole("combobox", { name: "Selected city" });
+    const x = controls.getByRole("spinbutton", { name: "X position" });
+    const y = controls.getByRole("spinbutton", { name: "Y position" });
+    const map = screen.getByRole("img", { name: /TSP city map/i });
+    const onMap = () => {
+      const { parentElement } = within(map).getByText(first.label);
+      const circle = parentElement!.querySelector('circle:not([fill="none"])')!;
+      return [Number(circle.getAttribute("cx")), Number(circle.getAttribute("cy"))];
+    };
+
+    expect(x).toBeDisabled();
+    expect(y).toBeDisabled();
+    await user.selectOptions(city, `City ${first.label}`);
+    expect(x).toHaveValue(first.x);
+    expect(y).toHaveValue(first.y);
+
+    act(() => city.focus());
+    await user.tab();
+    expect(x).toHaveFocus();
+    await user.keyboard("{Control>}a{/Control}5");
+    // 5 is off the map, so the city waits for the rest of the number.
+    expect(x).toBeInvalid();
+    expect(onMap()).toEqual([first.x, first.y]);
+    await user.keyboard("1.5");
+    expect(x).toBeValid();
+    expect(onMap()).toEqual([51.5, first.y]);
+
+    await user.tab();
+    expect(y).toHaveFocus();
+    await user.keyboard("{Control>}a{/Control}200");
+    expect(y).toBeInvalid();
+    await user.tab();
+    expect(y).toHaveValue(94);
+    expect(onMap()).toEqual([51.5, 94]);
+
+    await user.clear(y);
+    await user.tab();
+    expect(y).toHaveValue(94);
+    expect(onMap()).toEqual([51.5, 94]);
   });
 
   it("renders GA Order Crossover detail and Local Search Tabu queue + 2D ridge grid", async () => {
