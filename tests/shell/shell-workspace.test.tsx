@@ -60,6 +60,27 @@ describe("Safe Virtual Linux Terminal workspace", () => {
     expect(screen.getByText("Saved inside browser virtual filesystem.")).toBeInTheDocument();
   });
 
+  it("shows the latest output after each command, and stays put while the learner reads", async () => {
+    const user = userEvent.setup();
+    renderShell();
+    const input = screen.getByLabelText("Shell command input");
+    const log = screen.getByRole("log", { name: "Terminal output" });
+    // jsdom has no layout, so give the panel more output than it can show.
+    let outputHeight = 516;
+    Object.defineProperty(log, "scrollHeight", { get: () => outputHeight });
+
+    await user.type(input, "tree{Enter}");
+    expect(log.scrollTop).toBe(516);
+
+    log.scrollTop = 40;
+    await user.type(input, "pwd");
+    expect(log.scrollTop).toBe(40);
+
+    outputHeight = 560;
+    await user.keyboard("{Enter}");
+    expect(log.scrollTop).toBe(560);
+  });
+
   it("answers a command that names a missing 'constructor' file", async () => {
     const user = userEvent.setup();
     renderShell();
