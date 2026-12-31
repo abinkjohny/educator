@@ -11,7 +11,7 @@ The **Exam & Interview Preparation Suite** (M10) unites four dedicated study wor
 ## Practice Quizzes, Revision Matrix & Python Templates (`/practice`)
 
 - **Practice Quizzes:** Unified bank aggregating every lab's practice questions plus curated tracing, complexity, exam, and interview drills. Filter by track and category, track live score/accuracy, and inspect feedback explaining right and wrong choices.
-- **Revision Matrix:** Live comparison table covering all **33 implemented algorithms** (best/avg/worst time, space, completeness, optimality, data structure, and top exam pitfall), generated directly from the algorithm registries.
+- **Revision Matrix:** Live comparison table covering all **33 implemented algorithms** (best/avg/worst time, space, completeness, optimality, data structure, and top exam pitfall), generated directly from the algorithm registries. A note above the table explains *complete*, *optimal*, and `N/A`.
 - **Python Templates:** Read-only reference implementations sourced straight from each lab module. Educator never executes arbitrary user-submitted Python code.
 
 ## Active-Recall Flashcards (`/flashcards`)

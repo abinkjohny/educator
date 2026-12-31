@@ -9,12 +9,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Ver
 ### Added
 
 - **Hidden Summit (2D)**, a landscape on which Tabu Search needs the aspiration rule to reach the highest peak (#265).
+- The AO* lab has a **Worked Example** tab that calculates every step in a table (#266).
 
 ### Changed
 
 - Sorting labs have a legend that matches the marks on their bars. Slots written by Merge Sort and Insertion Sort are marked `NEW`, not `SWAP` (#263).
 - Presets in the Greedy and Knapsack labs say what they show (#264).
 - The Tabu Search lab lists forbidden directions instead of visited cells, and says for how many more moves each one stays forbidden (#265).
+- A note above the revision matrix explains *complete*, *optimal*, and `N/A` (#266).
 
 ### Fixed
 
@@ -22,6 +24,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Ver
 - **Greedy Fails**, **Greedy Detour Trap**, and **Short-vs-Early Trap** now show what their names say. Before, taking the best value per weight, Greedy Best-First, and taking the shortest activity first each found the best answer there (#264).
 - The descriptions of the Australia, Hub & Rim, and Clustered Hubs presets, and the worked examples of IDA* and Random-Restart, match what the labs show (#264).
 - The aspiration rule in Tabu Search can apply. The tabu list held visited cells, which can never beat the best value so far, so the rule in the text never did anything. The list now holds recent moves (#265).
+- The Python template of the AO* lab is an AO* search. Before, it was an exhaustive search without estimates or cost revision (#266).
+- The worked example of AO* no longer contains unfinished calculations (#266).
+- The revision matrix shows `N/A` for the optimality of N-Queens, Backtracking, Forward Checking, and MRV. Every valid answer to these problems is equally good (#266).
 
 ## [1.10.0] - 2026-12-31 (Pre-release)
 
