@@ -1,19 +1,14 @@
 "use client";
 
-import Link from "next/link";
-import { useMemo, useState } from "react";
-import { PlaybackControls } from "@/components/engine/playback-controls";
-import { PseudocodePanel } from "@/components/engine/pseudocode-panel";
-import { TraceTable, type TraceTableColumn } from "@/components/engine/trace-table";
+import { useMemo, useState, type ReactNode } from "react";
+import type { TraceTableColumn } from "@/components/engine/trace-table";
 import { useTracePlayback } from "@/components/engine/use-trace-playback";
-import { PracticeQuiz } from "@/components/labs/dsa/practice-quiz";
+import { AlgorithmNav, type AlgorithmNavItem } from "@/components/labs/algorithm-nav";
+import { LabLayout, LabPage } from "@/components/labs/lab-layout";
+import { LabStudyTabs } from "@/components/labs/lab-study-tabs";
 import { AndOrGraphVisualizer } from "@/components/labs/smps/advanced/and-or-graph-visualizer";
 import { BlocksWorldVisualizer } from "@/components/labs/smps/advanced/blocks-world-visualizer";
 import { SmpsTrackNav } from "@/components/labs/smps/smps-track-nav";
-import { useLearningMode } from "@/components/learning/learning-mode-provider";
-import { ModeText } from "@/components/learning/mode-text";
-import { PageHeader } from "@/components/shell/page-header";
-import { Badge } from "@/components/ui/badge";
 import {
   Card,
   CardContent,
@@ -21,9 +16,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { CodeBlock } from "@/components/ui/code-block";
 import { Select } from "@/components/ui/select";
-import { Tabs } from "@/components/ui/tabs";
 import {
   AND_OR_PRESETS,
   BLOCKS_WORLD_PRESETS,
@@ -32,9 +25,25 @@ import {
   goalStackPlanningDefinition,
   type AoStarState,
   type GoalStackState,
+  type PlanningMetadata,
   type PlanningSlug,
 } from "@/lib/algorithms/smps/advanced/planning";
-import { cn } from "@/lib/cn";
+
+const PLANNING_NAV: readonly AlgorithmNavItem[] = PLANNING_NAV_ITEMS.map(({ slug, name }) => ({
+  slug,
+  name,
+  href: `/smps/advanced/planning/${slug}`,
+}));
+
+const AO_STAR_COLUMNS: readonly TraceTableColumn<AoStarState>[] = [
+  { id: "label", header: "Action", render: (s) => <span className="font-medium text-foreground">{s.label}</span> },
+  { id: "cost", header: "Root f", render: (s) => <span className="font-mono">{s.state.rootCost}</span> },
+];
+
+const GOAL_STACK_COLUMNS: readonly TraceTableColumn<GoalStackState>[] = [
+  { id: "label", header: "Action", render: (s) => <span className="font-medium text-foreground">{s.label}</span> },
+  { id: "stack", header: "Stack Depth", render: (s) => <span className="font-mono">{s.state.stack.length}</span> },
+];
 
 export interface PlanningWorkspaceProps {
   slug: PlanningSlug;
@@ -48,7 +57,6 @@ export function PlanningWorkspace({ slug }: PlanningWorkspaceProps) {
 }
 
 function AoStarView() {
-  const { mode } = useLearningMode();
   const [presetId, setPresetId] = useState(AND_OR_PRESETS[0].id);
   const preset = AND_OR_PRESETS.find((p) => p.id === presetId) ?? AND_OR_PRESETS[0];
   const trace = useMemo(() => aoStarDefinition.run(preset), [preset]);
@@ -56,61 +64,39 @@ function AoStarView() {
   const currentStep = playback.currentStep ?? trace.steps[0];
   const metadata = aoStarDefinition.metadata;
 
-  const columns: readonly TraceTableColumn<AoStarState>[] = useMemo(
-    () => [
-      { id: "label", header: "Action", render: (s) => <span className="font-medium text-foreground">{s.label}</span> },
-      { id: "cost", header: "Root f", render: (s) => <span className="font-mono">{s.state.rootCost}</span> },
-      { id: "why", header: mode === "everyday" ? "Everyday Note" : "Exam Note", render: (s) => (mode === "everyday" ? s.explanation.everyday : s.explanation.exam) },
-    ],
-    [mode],
-  );
-
   return (
-    <div className="space-y-6">
-      <Header metadata={metadata} slug="ao-star" />
-      <Card>
-        <CardHeader>
-          <CardTitle>AND-OR Graph Preset</CardTitle>
-          <CardDescription>{preset.description}</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <Select aria-label="AND-OR graph preset" value={presetId} onChange={(e) => setPresetId(e.target.value)} className="max-w-sm">
-            {AND_OR_PRESETS.map((p) => (
-              <option key={p.id} value={p.id}>{p.name}</option>
-            ))}
-          </Select>
-        </CardContent>
-      </Card>
-      <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
-        <div className="space-y-4 xl:col-span-7">
+    <PlanningLab metadata={metadata}>
+      <LabLayout
+        name={metadata.name}
+        steps={trace.steps}
+        currentStep={currentStep}
+        playback={playback}
+        pseudocode={aoStarDefinition.pseudocode}
+        columns={AO_STAR_COLUMNS}
+        trace="beside"
+        traceFrameClassName="max-h-72"
+        controls={
           <Card>
             <CardHeader>
-              <CardTitle>{currentStep.label}</CardTitle>
-              <CardDescription>
-                <ModeText
-                  everyday={currentStep.explanation.everyday}
-                  exam={currentStep.explanation.exam}
-                />
-              </CardDescription>
+              <CardTitle>AND-OR Graph Preset</CardTitle>
+              <CardDescription>{preset.description}</CardDescription>
             </CardHeader>
-            <CardContent className="space-y-4">
-              <AndOrGraphVisualizer preset={preset} state={currentStep.state} />
-              <PlaybackControls playback={playback} ariaLabel="AO* Search playback controls" />
+            <CardContent>
+              <Select aria-label="AND-OR graph preset" value={presetId} onChange={(e) => setPresetId(e.target.value)} className="max-w-sm">
+                {AND_OR_PRESETS.map((p) => (
+                  <option key={p.id} value={p.id}>{p.name}</option>
+                ))}
+              </Select>
             </CardContent>
           </Card>
-        </div>
-        <div className="space-y-4 xl:col-span-5">
-          <PseudocodePanel lines={aoStarDefinition.pseudocode} activeLine={currentStep.pseudocodeLine} />
-          <TraceTable frameClassName="max-h-72" steps={trace.steps} activeStepIndex={currentStep.index} columns={columns} caption="AO* execution trace" />
-        </div>
-      </div>
-      <StudyTabs metadata={metadata} />
-    </div>
+        }
+        visual={<AndOrGraphVisualizer preset={preset} state={currentStep.state} />}
+      />
+    </PlanningLab>
   );
 }
 
 function BlocksWorldView() {
-  const { mode } = useLearningMode();
   const [presetId, setPresetId] = useState(BLOCKS_WORLD_PRESETS[0].id);
   const preset = BLOCKS_WORLD_PRESETS.find((p) => p.id === presetId) ?? BLOCKS_WORLD_PRESETS[0];
   const trace = useMemo(() => goalStackPlanningDefinition.run(preset), [preset]);
@@ -118,136 +104,70 @@ function BlocksWorldView() {
   const currentStep = playback.currentStep ?? trace.steps[0];
   const metadata = goalStackPlanningDefinition.metadata;
 
-  const columns: readonly TraceTableColumn<GoalStackState>[] = useMemo(
-    () => [
-      { id: "label", header: "Action", render: (s) => <span className="font-medium text-foreground">{s.label}</span> },
-      { id: "stack", header: "Stack Depth", render: (s) => <span className="font-mono">{s.state.stack.length}</span> },
-      { id: "why", header: mode === "everyday" ? "Everyday Note" : "Exam Note", render: (s) => (mode === "everyday" ? s.explanation.everyday : s.explanation.exam) },
-    ],
-    [mode],
-  );
-
   return (
-    <div className="space-y-6">
-      <Header metadata={metadata} slug="goal-stack-planning" />
-      <Card>
-        <CardHeader>
-          <CardTitle>Blocks World Scenario</CardTitle>
-          <CardDescription>{preset.description}</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-2">
-          <Select aria-label="Blocks World scenario" value={presetId} onChange={(e) => setPresetId(e.target.value)} className="max-w-sm">
-            {BLOCKS_WORLD_PRESETS.map((p) => (
-              <option key={p.id} value={p.id}>{p.name}</option>
-            ))}
-          </Select>
-          <p className="font-mono text-xs text-muted">Goal literals: {preset.goal.join(" & ")}</p>
-        </CardContent>
-      </Card>
-      <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
-        <div className="space-y-4 xl:col-span-7">
+    <PlanningLab metadata={metadata}>
+      <LabLayout
+        name={metadata.name}
+        steps={trace.steps}
+        currentStep={currentStep}
+        playback={playback}
+        pseudocode={goalStackPlanningDefinition.pseudocode}
+        columns={GOAL_STACK_COLUMNS}
+        trace="beside"
+        traceFrameClassName="max-h-72"
+        controls={
           <Card>
             <CardHeader>
-              <CardTitle>{currentStep.label}</CardTitle>
-              <CardDescription>
-                <ModeText
-                  everyday={currentStep.explanation.everyday}
-                  exam={currentStep.explanation.exam}
-                />
-              </CardDescription>
+              <CardTitle>Blocks World Scenario</CardTitle>
+              <CardDescription>{preset.description}</CardDescription>
             </CardHeader>
-            <CardContent className="space-y-4">
-              <BlocksWorldVisualizer blocks={preset.blocks} state={currentStep.state} />
-              <PlaybackControls playback={playback} ariaLabel="Goal Stack Planning playback controls" />
+            <CardContent className="space-y-2">
+              <Select aria-label="Blocks World scenario" value={presetId} onChange={(e) => setPresetId(e.target.value)} className="max-w-sm">
+                {BLOCKS_WORLD_PRESETS.map((p) => (
+                  <option key={p.id} value={p.id}>{p.name}</option>
+                ))}
+              </Select>
+              <p className="font-mono text-xs text-muted">Goal literals: {preset.goal.join(" & ")}</p>
             </CardContent>
           </Card>
-        </div>
-        <div className="space-y-4 xl:col-span-5">
-          <PseudocodePanel lines={goalStackPlanningDefinition.pseudocode} activeLine={currentStep.pseudocodeLine} />
-          <TraceTable frameClassName="max-h-72" steps={trace.steps} activeStepIndex={currentStep.index} columns={columns} caption="Goal Stack Planning trace" />
-        </div>
-      </div>
-      <StudyTabs metadata={metadata} />
-    </div>
+        }
+        visual={<BlocksWorldVisualizer blocks={preset.blocks} state={currentStep.state} />}
+      />
+    </PlanningLab>
   );
 }
 
-function Header({
+function PlanningLab({
   metadata,
-  slug,
+  children,
 }: {
-  metadata: typeof aoStarDefinition.metadata;
-  slug: PlanningSlug;
+  metadata: PlanningMetadata;
+  children: ReactNode;
 }) {
   return (
-    <>
-      <PageHeader
-        title={metadata.name}
-        summary={
-          <ModeText everyday={metadata.everyday.summary} exam={metadata.exam.formalDefinition} />
-        }
+    <LabPage
+      title={metadata.name}
+      everyday={metadata.everyday.summary}
+      exam={metadata.exam.formalDefinition}
+      nav={
+        <>
+          <SmpsTrackNav active="planning" />
+          <AlgorithmNav
+            label="Decomposition and planning algorithms"
+            items={PLANNING_NAV}
+            current={metadata.slug}
+            compact
+          />
+        </>
+      }
+    >
+      {children}
+      <LabStudyTabs
+        metadata={metadata}
+        pythonFile={`${metadata.slug.replaceAll("-", "_")}.py`}
+        hide={["worked-example"]}
+        compact
       />
-      <SmpsTrackNav active="planning" />
-      <nav aria-label="Decomposition and planning algorithms" className="flex flex-wrap gap-2">
-        {PLANNING_NAV_ITEMS.map((item) => {
-          const active = item.slug === slug;
-          return (
-            <Link
-              key={item.slug}
-              href={`/smps/advanced/planning/${item.slug}`}
-              aria-current={active ? "page" : undefined}
-              className={cn(
-                "rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors sm:text-sm",
-                active
-                  ? "border-primary bg-primary-subtle text-primary-text"
-                  : "border-border bg-surface text-foreground-secondary hover:bg-surface-muted hover:text-foreground",
-              )}
-            >
-              {item.name}
-            </Link>
-          );
-        })}
-      </nav>
-    </>
-  );
-}
-
-function StudyTabs({ metadata }: { metadata: typeof aoStarDefinition.metadata }) {
-  return (
-    <Tabs
-      ariaLabel={`${metadata.name} study sections`}
-      items={[
-        {
-          id: "overview",
-          label: "Everyday vs Exam",
-          content: (
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-              <div className="space-y-2 rounded-lg border border-border bg-surface-muted p-4">
-                <Badge variant="primary">Everyday</Badge>
-                <p className="text-sm text-foreground">{metadata.everyday.summary}</p>
-                <p className="text-xs text-foreground-secondary"><strong>Analogy:</strong> {metadata.everyday.analogy}</p>
-              </div>
-              <div className="space-y-2 rounded-lg border border-border bg-surface-muted p-4">
-                <Badge variant="accent">Exam / Interview</Badge>
-                <p className="text-sm text-foreground">{metadata.exam.formalDefinition}</p>
-                <ul className="list-disc space-y-1 pl-4 text-xs text-foreground-secondary">
-                  {metadata.exam.properties.map((p) => (<li key={p}>{p}</li>))}
-                </ul>
-              </div>
-            </div>
-          ),
-        },
-        {
-          id: "python",
-          label: "Python Template",
-          content: <CodeBlock code={metadata.pythonTemplate ?? ""} language="python" title={`${metadata.slug.replaceAll("-", "_")}.py`} />,
-        },
-        {
-          id: "quiz",
-          label: "Practice Quiz",
-          content: <PracticeQuiz key={metadata.slug} questions={metadata.practiceQuestions} algorithmName={metadata.name} />,
-        },
-      ]}
-    />
+    </LabPage>
   );
 }
