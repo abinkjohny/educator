@@ -192,6 +192,26 @@ describe("Backtracking N-Queens correctness and invariants", () => {
   });
 });
 
+describe("N-Queens on small boards", () => {
+  // The quiz and the flashcard give these reasons for having no solution.
+  const freeSquares = (n: number, queen: number) =>
+    Array.from({ length: n * n }, (_, square) => square).filter((square) => !attacks(n, queen, square));
+  const attacks = (n: number, p: number, q: number) => {
+    const rows = Math.abs(Math.floor(p / n) - Math.floor(q / n));
+    const columns = Math.abs((p % n) - (q % n));
+    return rows === 0 || columns === 0 || rows === columns;
+  };
+
+  it("leaves no free square on 2×2, and at most two that attack each other on 3×3", () => {
+    for (let queen = 0; queen < 4; queen += 1) expect(freeSquares(2, queen)).toEqual([]);
+    for (let queen = 0; queen < 9; queen += 1) {
+      const free = freeSquares(3, queen);
+      expect(free).toHaveLength(queen === 4 ? 0 : 2);
+      if (free.length === 2) expect(attacks(3, free[0], free[1])).toBe(true);
+    }
+  });
+});
+
 describe("Master Theorem solver verification", () => {
   it("classifies every curated preset accurately", () => {
     const expected: Record<string, { caseId: string; includes: string }> = {
@@ -225,5 +245,52 @@ describe("Master Theorem solver verification", () => {
     expect(solveMasterTheorem({ a: 2, b: 1, d: 1, k: 0 }).valid).toBe(false);
     expect(solveMasterTheorem({ a: 2, b: 2, d: -1, k: 0 }).valid).toBe(false);
     expect(solveMasterTheorem({ a: 2, b: 2, d: 1, k: 0.5 }).valid).toBe(false);
+  });
+
+  it.each([
+    [{ a: 3, b: 2, d: 1, k: 0 }, "case-1", "plus n work", "d = 1 is less than c* ≈ 1.585, so f(n) = O(n^(c* - ε)) with ε ≈ 0.585."],
+    [{ a: 4, b: 2, d: 1, k: 1 }, "case-1", "plus n log n work", "for every ε > 0 below c* - d = 1."],
+    [{ a: 1, b: 2, d: 0, k: 0 }, "case-2", "plus a constant amount of work", "The power of log n goes from k = 0 to 1."],
+    [{ a: 2, b: 2, d: 1, k: 2 }, "case-2", "plus n log² n work", "The power of log n goes from k = 2 to 3."],
+    [{ a: 2, b: 2, d: 2, k: 0 }, "case-3", "plus n² work", "a / b^d = 2 / 2² = 0.5 < 1."],
+    [{ a: 2, b: 2, d: 2, k: 2 }, "case-3", "plus n² log² n work", "f(n) = Ω(n^(c* + ε)) with ε = 1."],
+  ])("narrates %o in full", (input, caseId, work, comparison) => {
+    const solution = solveMasterTheorem(input);
+    expect(solution.caseId).toBe(caseId);
+    expect(solution.steps[0].everyday).toContain(`${work} to combine the results.`);
+    expect(solution.steps[2].exam).toContain(comparison);
+  });
+
+  it("never shows formula syntax, gaps, or false comparisons in narration", () => {
+    for (const a of [1, 1.5, 2, 3, 4, 7, 8, 64]) {
+      for (const b of [1.5, 2, 3, 64]) {
+        for (const d of [0, 0.5, 1, 1.5849, 1.585, 2, 3, 12]) {
+          for (const k of [0, 1, 2, 6]) {
+            const { steps, regularityNote = "", boundaryNote = "" } = solveMasterTheorem({ a, b, d, k });
+            const texts = [regularityNote, boundaryNote, ...steps.flatMap((s) => [s.everyday, s.exam])];
+            for (const text of texts) {
+              expect(text).not.toMatch(/[\\{}]|undefined|NaN| {2}|\( | \)|log[⁰¹] /);
+              expect(text).not.toMatch(/[=≈] 1 < 1|= 0 < 1|ε [=≈] 0(?!\.)/);
+            }
+          }
+        }
+      }
+    }
+  });
+
+  it("says so when d is almost the critical exponent, and how to get Case 2", () => {
+    const above = solveMasterTheorem({ a: 3, b: 2, d: 1.585, k: 0 });
+    expect(above.caseId).toBe("case-3");
+    expect(above.boundaryNote).toBe(
+      "d = 1.585 is almost c* = log₂(3) ≈ 1.58496, but not equal, so Case 3 applies. If you mean d = log₂(3), enter 1.5849625007 to get Case 2.",
+    );
+    expect(solveMasterTheorem({ a: 3, b: 2, d: 1.5849625007, k: 0 }).caseId).toBe("case-2");
+
+    const below = solveMasterTheorem({ a: 4, b: 2, d: 1.9995, k: 0 });
+    expect(below.caseId).toBe("case-1");
+    expect(below.boundaryNote).toContain("enter 2 to get Case 2");
+
+    expect(solveMasterTheorem({ a: 4, b: 2, d: 2, k: 0 }).boundaryNote).toBeUndefined();
+    expect(solveMasterTheorem({ a: 4, b: 2, d: 1.99, k: 0 }).boundaryNote).toBeUndefined();
   });
 });

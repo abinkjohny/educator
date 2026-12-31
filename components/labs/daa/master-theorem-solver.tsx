@@ -155,7 +155,7 @@ export function MasterTheoremSolver() {
                 {solution.caseLabel}
               </Badge>
               <span className="font-mono text-xs text-muted">
-                c* = log_b(a) = {solution.criticalExponentLabel}
+                c* = log<sub>b</sub>(a) {solution.criticalExponentLabel}
               </span>
             </div>
 
@@ -173,6 +173,12 @@ export function MasterTheoremSolver() {
                 <MathFormula tex={`T(n) = ${solution.resultTex}`} display />
               </div>
             </div>
+
+            {solution.boundaryNote ? (
+              <p className="rounded-lg border border-warning bg-warning-subtle p-3 text-xs leading-relaxed text-warning-text">
+                <strong>Close to the boundary:</strong> {solution.boundaryNote}
+              </p>
+            ) : null}
 
             {solution.regularityNote ? (
               <p className="text-xs text-foreground-secondary">

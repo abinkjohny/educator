@@ -98,7 +98,7 @@ export const FLASHCARDS: readonly FlashcardItem[] = [
     id: "fc-nqueens-unsat",
     track: "daa",
     front: "For which small N values does N-Queens have zero solutions?",
-    everydayAnswer: "On tiny 2×2 and 3×3 boards, every queen attacks all remaining safe squares.",
+    everydayAnswer: "2 and 3. On 2×2, any queen attacks every other square. On 3×3, the squares that a queen leaves free attack each other, so at most two queens fit.",
     examAnswer:
       "N = 2 and N = 3 have 0 valid placements; N = 1 has 1, N = 4 has 2, N = 5 has 10, N = 6 has 4.",
     labHref: "/daa/backtracking",
