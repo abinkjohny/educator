@@ -64,8 +64,8 @@ export const NQUEENS_METADATA: DaaAlgorithmMetadata = {
     assumptions: "Finds a solution whenever one exists (and proves unsatisfiability for n=2, 3).",
   },
   optimality: {
-    value: "conditional",
-    assumptions: "Feasibility problem — any conflict-free placement of n queens is valid.",
+    value: "not-applicable",
+    assumptions: "Every conflict-free placement is equally good, so there is no best one to find.",
   },
   pseudocode: NQUEENS_PSEUDOCODE,
   pythonTemplate: `def solve_n_queens(n: int) -> list[int] | None:

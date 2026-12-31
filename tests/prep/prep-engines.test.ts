@@ -82,6 +82,16 @@ describe("M10 Quizzes, Scoring & Revision Matrix", () => {
       expect(row.pythonTemplate.length).toBeGreaterThan(0);
     }
   });
+
+  it("calls optimality not applicable only where every answer is equally good", () => {
+    const notApplicable = REVISION_MATRIX.filter(({ optimality }) => optimality === "N/A");
+    expect(notApplicable.map(({ algorithm }) => algorithm)).toEqual([
+      "Backtracking: N-Queens",
+      "Backtracking Search",
+      "Forward Checking",
+      "MRV + Forward Checking",
+    ]);
+  });
 });
 
 describe("M10 Flashcards & Paired Glossary", () => {

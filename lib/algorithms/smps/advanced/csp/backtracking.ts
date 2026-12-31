@@ -75,7 +75,7 @@ const METADATA: CspMetadata = {
     assumptions: "n regions, palette size d, static variable ordering.",
   },
   completeness: { value: true, assumptions: "Finite variables and domains." },
-  optimality: { value: true, assumptions: "Satisfiability search: finds valid coloring if one exists." },
+  optimality: { value: "not-applicable", assumptions: "Every valid coloring is equally good, so there is no best one to find." },
   pseudocode: PSEUDOCODE,
   pythonTemplate: PYTHON_TEMPLATE,
   workedExample: {

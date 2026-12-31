@@ -11,8 +11,15 @@ export interface ComplexityProfile {
 }
 
 export interface GuaranteeNote {
-  readonly value: boolean | "conditional";
+  /** "not-applicable" if there is nothing to guarantee, such as the best of equally good answers. */
+  readonly value: boolean | "conditional" | "not-applicable";
   readonly assumptions: string;
+}
+
+export function guaranteeLabel(note: GuaranteeNote | undefined): string {
+  if (!note || note.value === "not-applicable") return "N/A";
+  if (note.value === "conditional") return "Conditional";
+  return note.value ? "Yes" : "No";
 }
 
 export interface EverydayMetadata {

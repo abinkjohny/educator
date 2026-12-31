@@ -39,6 +39,7 @@ import {
   type TspSolverSlug,
   type TspState,
 } from "@/lib/algorithms/smps/optimization/tsp";
+import { guaranteeLabel } from "@/lib/engine/metadata";
 
 const TSP_NAV: readonly AlgorithmNavItem[] = TSP_SOLVERS.map(({ metadata }) => ({
   slug: metadata.slug,
@@ -447,7 +448,7 @@ export function TspWorkspace({ slug }: TspWorkspaceProps) {
                         extra={[
                           {
                             header: "Optimal",
-                            value: metadata.optimality?.value === true ? "Yes" : "No",
+                            value: guaranteeLabel(metadata.optimality),
                             className: "text-xs",
                           },
                         ]}

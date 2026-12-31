@@ -37,7 +37,7 @@ import {
   type SearchState,
   type SmpsAlgorithmMetadata,
 } from "@/lib/algorithms/smps/path-search";
-import type { GuaranteeNote } from "@/lib/engine/metadata";
+import { guaranteeLabel } from "@/lib/engine/metadata";
 
 const PATH_SEARCH_NAV: readonly AlgorithmNavItem[] = PATH_SEARCH_ALGORITHMS.map(({ metadata }) => ({
   slug: metadata.slug,
@@ -65,19 +65,14 @@ const TRACE_COLUMNS: readonly TraceTableColumn<SearchState>[] = [
   },
 ];
 
-function verdict(guarantee: GuaranteeNote | undefined): string {
-  if (guarantee?.value === "conditional") return "Conditional";
-  return guarantee?.value ? "Yes" : "No";
-}
-
 function PathSearchComplexity({ metadata }: { metadata: SmpsAlgorithmMetadata }) {
   return (
     <div className="space-y-4">
       <ComplexityTable
         metadata={metadata}
         extra={[
-          { header: "Complete", value: verdict(metadata.completeness), className: "text-xs" },
-          { header: "Optimal", value: verdict(metadata.optimality), className: "text-xs" },
+          { header: "Complete", value: guaranteeLabel(metadata.completeness), className: "text-xs" },
+          { header: "Optimal", value: guaranteeLabel(metadata.optimality), className: "text-xs" },
         ]}
       />
       <div className="grid grid-cols-1 gap-3 md:grid-cols-2 text-xs text-foreground-secondary">

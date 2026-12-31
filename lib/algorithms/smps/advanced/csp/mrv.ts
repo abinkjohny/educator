@@ -69,7 +69,7 @@ const METADATA: CspMetadata = {
     assumptions: "Forward Checking domains + MRV + degree tie-breaking.",
   },
   completeness: { value: true, assumptions: "Finite variables and domains." },
-  optimality: { value: true, assumptions: "Finds valid coloring whenever one exists." },
+  optimality: { value: "not-applicable", assumptions: "Every valid coloring is equally good, so there is no best one to find." },
   pseudocode: PSEUDOCODE,
   pythonTemplate: PYTHON_TEMPLATE,
   workedExample: {

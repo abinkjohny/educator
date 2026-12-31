@@ -13,16 +13,9 @@ import {
 import { LOCAL_SEARCH_ALGORITHMS } from "@/lib/algorithms/smps/optimization/local-search";
 import { TSP_SOLVERS } from "@/lib/algorithms/smps/optimization/tsp";
 import { PATH_SEARCH_ALGORITHMS } from "@/lib/algorithms/smps/path-search";
-import type { AlgorithmMetadata } from "@/lib/engine/metadata";
+import { guaranteeLabel, type AlgorithmMetadata } from "@/lib/engine/metadata";
 import type { PageHref } from "@/lib/navigation";
 import type { PrepTrack, RevisionMatrixRow } from "@/lib/prep/types";
-
-function fmtGuarantee(g?: { value: boolean | "conditional" }): string {
-  if (!g) return "N/A";
-  if (g.value === true) return "Yes";
-  if (g.value === "conditional") return "Conditional";
-  return "No";
-}
 
 function toRow(
   meta: AlgorithmMetadata,
@@ -37,8 +30,8 @@ function toRow(
     timeAverage: meta.complexity.average,
     timeWorst: meta.complexity.worst,
     space: meta.complexity.space,
-    completeness: fmtGuarantee(meta.completeness),
-    optimality: fmtGuarantee(meta.optimality),
+    completeness: guaranteeLabel(meta.completeness),
+    optimality: guaranteeLabel(meta.optimality),
     dataStructure: meta.dataStructure,
     pitfalls: meta.exam.commonMistakes[0] ?? "Verify assumptions before applying.",
     labHref,
