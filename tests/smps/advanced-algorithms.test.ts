@@ -47,7 +47,7 @@ describe("M8 Adversarial Search (Minimax & Alpha-Beta)", () => {
   });
 
   it("prunes strictly more leaves on Best-Order than Worst-Order and stays invariant under edits", () => {
-    const classic = getGameTreePresetById("classic-3-ply").root;
+    const classic = getGameTreePresetById("classic-2-ply").root;
     const best = getGameTreePresetById("best-order").root;
     const worst = getGameTreePresetById("reverse-order").root;
 
