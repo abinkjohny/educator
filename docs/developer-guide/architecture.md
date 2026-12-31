@@ -38,6 +38,7 @@ educator/
 │   ├── prep/              # Pen & Paper, Quizzes, Revision Matrix, Flashcards, Glossary
 │   ├── preview/           # Homepage preview delegating to shared Binary Search module
 │   ├── shell/             # Sandboxed VFS, parser, allowlist executor, missions, composer
+│   ├── breadcrumbs.ts     # The levels above a page
 │   ├── navigation.ts      # Sidebar pages, link types & GitHub links
 │   ├── pages.ts           # Every page, from navigation and the lab registries
 │   ├── page-metadata.ts   # Page titles, descriptions & canonical links

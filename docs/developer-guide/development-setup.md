@@ -60,8 +60,8 @@ The command builds the app and serves it on port `3100`. To skip the build while
 | File | What it checks |
 |---|---|
 | `e2e/journeys.spec.ts` | Playing a trace, saving a shell file, using a lab with **Tab** and **Space** only, reloading in the dark theme, and dragging and adding TSP cities |
-| `e2e/pages.spec.ts` | Every page: no sideways scrolling or console errors at 320 px and 390 px, no links to missing pages, and no critical or serious [axe](https://github.com/dequelabs/axe-core) issue in either theme |
-| `e2e/shell.spec.ts` | The sidebar stays in view and stays collapsed after a reload, and the menu keeps focus and scrolling to itself |
+| `e2e/pages.spec.ts` | Every page: no sideways scrolling, cut-off breadcrumbs, or console errors at 320 px and 390 px, no links to missing pages, and no critical or serious [axe](https://github.com/dequelabs/axe-core) issue in either theme |
+| `e2e/shell.spec.ts` | The sidebar stays in view and stays collapsed after a reload, the menu keeps focus and scrolling to itself, and breadcrumbs lead back up |
 | `e2e/titles.spec.ts` | Every page is prerendered and has its own title, description, and canonical link, and the sitemap lists each lab once |
 | `e2e/routes.ts` | The addresses to visit, taken from the [page list](content-authoring.md#adding-a-page) |
 
