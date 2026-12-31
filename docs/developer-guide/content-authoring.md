@@ -9,10 +9,10 @@ Every algorithm lab in **educator** separates pure execution logic from React UI
    - `everyday`: plain-English `summary` and familiar `analogy`.
    - `exam`: `formalDefinition`, `properties`, `commonMistakes`, and `applications`.
    - `complexity`: `best`, `average`, `worst`, `space`, and explicit `assumptions`.
-   - `completeness` / `optimality` notes with assumptions whenever applicable.
+   - `completeness` / `optimality` notes with assumptions. Use `"not-applicable"` if every answer is equally good, as in map coloring. `guaranteeLabel` turns a note into the text that learners see.
    - `pseudocode`: 1-indexed `PseudocodeLine[]` array matching trace `pseudocodeLine` references.
    - `pythonTemplate`: readable, read-only Python reference implementation.
-   - `workedExample` and `practiceQuestions`: every MCQ option must include an explanation covering why it is right or wrong.
+   - `workedExample` and `practiceQuestions`: every MCQ option must include an explanation covering why it is right or wrong. If an example needs several calculations, put them into the optional `steps` table, and test its numbers against the trace.
 3. **Implement `run(input)`** using `createTraceBuilder` from `lib/engine/trace.ts`:
    - Record immutable state snapshots via the builder (never mutate previous steps or caller input arrays).
    - Include `everyday` and `exam` explanations on every step.
