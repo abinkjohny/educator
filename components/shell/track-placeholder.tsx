@@ -4,7 +4,6 @@ import { PageHeader } from "@/components/shell/page-header";
 import {
   Card,
   CardContent,
-  CardDescription,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
@@ -12,7 +11,6 @@ import { GITHUB_ISSUES_URL } from "@/lib/navigation";
 
 export interface TrackPlaceholderProps {
   title: string;
-  milestone: string;
   issueNumber: number;
   summary: string;
   plannedTopics: readonly string[];
@@ -22,7 +20,6 @@ export interface TrackPlaceholderProps {
 
 export function TrackPlaceholder({
   title,
-  milestone,
   issueNumber,
   summary,
   plannedTopics,
@@ -40,7 +37,6 @@ export function TrackPlaceholder({
         <Card>
           <CardHeader>
             <CardTitle>Everyday Perspective</CardTitle>
-            <CardDescription>Plain-English intuition planned for this track</CardDescription>
           </CardHeader>
           <CardContent className="text-sm leading-relaxed text-foreground-secondary">
             {everydayNote}
@@ -50,7 +46,6 @@ export function TrackPlaceholder({
         <Card>
           <CardHeader>
             <CardTitle>Exam / Interview Perspective</CardTitle>
-            <CardDescription>Technical rigor planned for this track</CardDescription>
           </CardHeader>
           <CardContent className="text-sm leading-relaxed text-foreground-secondary">
             {examNote}
@@ -60,11 +55,7 @@ export function TrackPlaceholder({
 
       <Card>
         <CardHeader>
-          <CardTitle>Planned Scope</CardTitle>
-          <CardDescription>
-            Planned for Milestone {milestone} and tracked openly on GitHub under
-            issue #{issueNumber}.
-          </CardDescription>
+          <CardTitle>What to Expect</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           <ul className="grid grid-cols-1 gap-2 text-sm text-foreground-secondary sm:grid-cols-2">
@@ -85,7 +76,7 @@ export function TrackPlaceholder({
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 text-primary-text hover:underline"
             >
-              <span>Track issue #{issueNumber} on GitHub</span>
+              <span>Follow the work on GitHub</span>
               <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
             <Link

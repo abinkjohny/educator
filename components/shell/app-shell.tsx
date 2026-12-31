@@ -66,7 +66,7 @@ function SidebarNav({
                     <span className="truncate">{item.label}</span>
                     {item.status === "planned" ? (
                       <span className="rounded bg-surface-muted px-1.5 py-0.5 text-[10px] font-medium text-muted">
-                        {item.milestone}
+                        Coming soon
                       </span>
                     ) : null}
                   </span>

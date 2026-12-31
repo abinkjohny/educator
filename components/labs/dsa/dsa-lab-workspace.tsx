@@ -113,12 +113,7 @@ function SortingLabPanel({
         pseudocode={definition.pseudocode}
         columns={SORTING_COLUMNS}
         trace="below"
-        traceSummary={
-          <>
-            Generated directly from the pure {definition.metadata.name} execution trace (
-            {trace.steps.length} steps).
-          </>
-        }
+        traceSummary={`${trace.steps.length} recorded steps`}
         visual={
           <ArrayBarVisualizer
             state={currentStep.state}
