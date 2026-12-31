@@ -58,6 +58,11 @@ export interface WorkedExample {
   readonly title: string;
   readonly inputLabel: string;
   readonly summary: string;
+  /** A table to follow by hand, for examples that need more than the summary. */
+  readonly steps?: {
+    readonly columns: readonly string[];
+    readonly rows: readonly (readonly string[])[];
+  };
   readonly finalAnswer: string;
 }
 

@@ -126,15 +126,52 @@ const PSEUDOCODE: readonly PseudocodeLine[] = [
   { lineNumber: 8, text: "return marked SOLVED solution subgraph", indent: 1 },
 ];
 
-const PYTHON_TEMPLATE = `def exact_and_or_cost(nodes, node_id):
-    """Exact minimum cost of solving an acyclic AND-OR graph."""
-    node = nodes[node_id]
-    if node["terminal"] or not node["connectors"]:
-        return node["heuristic"]
-    return min(
-        conn["cost"] + sum(exact_and_or_cost(nodes, t) for t in conn["targets"])
-        for conn in node["connectors"]
-    )
+const PYTHON_TEMPLATE = `def ao_star(nodes, root):
+    """Cheapest way to solve an acyclic AND-OR graph.
+
+    nodes: name -> {"h": estimate, "connectors": [(cost, [targets]), ...]}
+    A node without connectors is an end node. Its h is its real cost.
+    """
+    f = {name: node["h"] for name, node in nodes.items()}
+    solved = {name for name, node in nodes.items() if not node["connectors"]}
+    marked = {}  # cheapest connector so far of each expanded node
+
+    def total(connector):
+        cost, targets = connector
+        return cost + sum(f[t] for t in targets)  # AND: every target counts
+
+    def find_tip(name):
+        """Follow the marked connectors to a node that isn't expanded yet."""
+        if name in solved:
+            return None
+        if name not in marked:
+            return name
+        tips = (find_tip(t) for t in marked[name][1])
+        return next((tip for tip in tips if tip), None)
+
+    def revise(name):
+        marked[name] = min(nodes[name]["connectors"], key=total)  # OR: cheapest
+        f[name] = total(marked[name])
+        if all(t in solved for t in marked[name][1]):
+            solved.add(name)
+
+    while root not in solved:
+        changed = [find_tip(root)]
+        revise(changed[0])
+        while changed:  # carry the new cost up to all expanded parents
+            child = changed.pop()
+            for parent in list(marked):
+                if any(child in targets for _, targets in nodes[parent]["connectors"]):
+                    revise(parent)
+                    changed.append(parent)
+
+    plan, todo = {}, [root]
+    while todo:
+        name = todo.pop()
+        if name in marked:
+            plan[name] = marked[name][1]
+            todo += plan[name]
+    return f[root], plan
 `;
 
 const METADATA: PlanningMetadata = {
@@ -181,11 +218,21 @@ const METADATA: PlanningMetadata = {
   pseudocode: PSEUDOCODE,
   pythonTemplate: PYTHON_TEMPLATE,
   workedExample: {
-    title: "Cost-Flipping Revision",
-    inputLabel: "A -> B (+1, h(B)=4) vs A -> C & D (+2, h=2,2)",
+    title: "When the first plan turns out to be expensive",
+    inputLabel:
+      "Cost-Flipping Revision Graph. Connectors: A to B (1), A to C and D (2), B to E (2), C to F (1), D to G (1). Estimates: B 4, C 2, D 2. End nodes: E 8, F 2, G 1.",
     summary:
-      "Initially B wins (5 vs 6). Expanding B exposes terminal E (8), revising B to 10 and A via B to 11. AO* immediately flips A's marked arc to C & D (revised cost 2 + 3 + 3 = 8? F=2+1=3, G=1+1=2 -> 2+3+2 = 7!).",
-    finalAnswer: "Solved optimal subgraph: A -> {C -> F, D -> G}, total cost = 7.",
+      "A can be solved through B, or through C and D together. Each way costs its connector plus every node it leads to. In each step, AO* expands a node on the way that looks cheaper now, and then updates the costs above it.",
+    steps: {
+      columns: ["Step", "New cost", "A through B", "A through C and D", "Cost of A"],
+      rows: [
+        ["Expand A", "Only estimates so far", "1 + 4 = 5", "2 + 2 + 2 = 6", "5, through B"],
+        ["Expand B", "B = 2 + 8 = 10", "1 + 10 = 11", "2 + 2 + 2 = 6", "6, through C and D"],
+        ["Expand C", "C = 1 + 2 = 3", "1 + 10 = 11", "2 + 3 + 2 = 7", "7, through C and D"],
+        ["Expand D", "D = 1 + 1 = 2", "1 + 10 = 11", "2 + 3 + 2 = 7", "7, solved"],
+      ],
+    },
+    finalAnswer: "A → C and D, C → F, D → G. Total cost 7.",
   },
   practiceQuestions: [
     {

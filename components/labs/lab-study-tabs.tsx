@@ -113,7 +113,7 @@ export function LabStudyTabs({
 }
 
 function WorkedExampleText({ metadata, compact }: { metadata: LabMetadata; compact: boolean }) {
-  const { title, inputLabel, summary, finalAnswer } = metadata.workedExample;
+  const { title, inputLabel, summary, steps, finalAnswer } = metadata.workedExample;
   return (
     <div className={compact ? "space-y-2" : "space-y-3"}>
       <p className="text-sm font-semibold text-foreground">{title}</p>
@@ -131,6 +131,35 @@ function WorkedExampleText({ metadata, compact }: { metadata: LabMetadata; compa
       >
         {summary}
       </p>
+      {steps ? (
+        <div className="group space-y-2">
+          {/* A narrow frame can end exactly between two columns, so nothing looks cut off.
+              The frame is a region only while it can scroll, see ScrollArea. */}
+          <p className="hidden text-xs text-muted group-has-[[role=region]]:block">
+            Scroll the table sideways to see all {steps.columns.length} columns.
+          </p>
+          <Table aria-label="Steps of the worked example">
+            <TableHead>
+              <TableRow>
+                {steps.columns.map((column) => (
+                  <TableHeaderCell key={column}>{column}</TableHeaderCell>
+                ))}
+              </TableRow>
+            </TableHead>
+            <TableBody>
+              {steps.rows.map((row) => (
+                <TableRow key={row[0]}>
+                  {row.map((cell, i) => (
+                    <TableCell key={steps.columns[i]} className="whitespace-nowrap font-mono text-xs">
+                      {cell}
+                    </TableCell>
+                  ))}
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </div>
+      ) : null}
       <div className="inline-block rounded-md border-2 border-primary bg-primary-subtle px-3 py-1.5 font-mono text-sm font-semibold text-primary-text">
         {metadata.track === "dsa" ? "Final answer: " : null}
         {finalAnswer}
