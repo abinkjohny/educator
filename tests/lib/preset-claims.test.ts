@@ -391,6 +391,27 @@ checkClaims("landscape presets", LANDSCAPE_PRESETS, {
     expect(climb(preset, "hill-climbing").reachedGlobalMax).toBe(false);
     expectNumbers(preset.description, 50, 68, 96);
   },
+  "hidden-summit": (preset) => {
+    expect(climb(preset, "hill-climbing")).toMatchObject({ bestValue: 60, stopReason: "local_max" });
+    expect([preset.grid[0][2], preset.grid[3][1]]).toEqual([60, 95]);
+    expectNumbers(preset.description, 60, 95);
+
+    const search = (tabuTenure: number) =>
+      LOCAL_SEARCH_ALGORITHMS.find((a) => a.metadata.slug === "tabu-search")!.run({
+        landscape: preset,
+        options: { tabuTenure },
+      });
+    // The guide says what each tenure does here.
+    expect(search(1).result).toMatchObject({ bestValue: 60, stopReason: "max_iterations" });
+    for (const tenure of [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]) {
+      const { bestValue, metrics } = search(tenure).result;
+      expect(bestValue).toBe(95);
+      expect(metrics.aspirations).toBe(tenure < 4 ? 0 : 1);
+    }
+
+    const route = search(6).steps.map(({ state }) => `${state.current.row},${state.current.col}`);
+    expect(route.slice(0, 7)).toEqual(["0,0", "0,1", "0,2", "1,2", "2,2", "3,2", "3,1"]);
+  },
 });
 
 function countCrossings(cities: readonly TspCity[], tour: readonly number[]) {

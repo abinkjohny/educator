@@ -29,8 +29,8 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
     id: "aspiration-criterion",
     term: "Aspiration Criterion",
     track: "smps",
-    everyday: "Breaking a 'do not go back' rule when stepping onto a forbidden spot achieves an all-time best score.",
-    formal: "Exception rule in Tabu Search overriding tabu membership when a candidate strictly beats the global incumbent objective.",
+    everyday: "Breaking a 'don't turn back' rule because the forbidden move leads to the best score so far.",
+    formal: "Exception rule in Tabu Search: a move on the tabu list is allowed if its result strictly beats the best objective value so far.",
     labHref: "/smps/optimization/local-search/tabu-search",
   },
   {

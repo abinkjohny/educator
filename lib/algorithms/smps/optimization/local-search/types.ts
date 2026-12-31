@@ -12,6 +12,8 @@ export type LocalSearchSlug =
 
 export type LandscapeKind = "1d" | "2d";
 
+export type MoveDirection = "up" | "right" | "down" | "left";
+
 export interface LandscapeCoord {
   readonly row: number;
   readonly col: number;
@@ -40,7 +42,7 @@ export interface LocalSearchOptions {
   readonly initialTemp?: number;
   /** Geometric cooling multiplier for Simulated Annealing. */
   readonly coolingRate?: number;
-  /** Tabu FIFO tenure length. */
+  /** Number of moves for which Tabu Search forbids turning back. */
   readonly tabuTenure?: number;
 }
 
@@ -55,6 +57,7 @@ export type LocalSearchStopReason =
   | "local_max"
   | "plateau"
   | "ridge"
+  | "no_allowed_move"
   | "max_iterations";
 
 export interface LocalSearchMetrics {
@@ -75,7 +78,10 @@ export interface LocalSearchState {
   readonly bestValue: number;
   readonly candidate: LandscapeCoord | null;
   readonly visitedKeys: readonly string[];
+  /** Neighbors of `current` that lie in a forbidden direction (Tabu Search). */
   readonly tabuKeys: readonly string[];
+  /** Forbidden directions, oldest first: the reverse of each recent move (Tabu Search). */
+  readonly tabuList?: readonly MoveDirection[];
   readonly iteration: number;
   readonly restartIndex: number;
   readonly temperature?: number;
