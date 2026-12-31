@@ -27,4 +27,6 @@ In the Greedy and Knapsack labs, a short text says what the chosen preset shows.
 - **Pseudo-polynomial DP:** 0/1 Knapsack runs in `O(n·W)`, which depends on the numeric value of capacity `W` — exponential in `W`'s binary encoding length.
 - **Greedy is not universally optimal:** Earliest-finish Greedy maximizes *count* of compatible intervals, but fails on Weighted Interval Scheduling and non-canonical coin change (`[1, 3, 4]`, target `6`).
 - **Master Theorem limitations:** Cases 1 and 3 require a polynomial gap `n^ε` (`ε > 0`); Case 3 additionally requires regularity `a·f(n/b) <= c·f(n)`. Recurrences such as `T(n) = 2T(n/2) + n / log n` fall outside the standard theorem.
+- **Exponents close to the boundary:** Case 2 needs `d` to equal `log_b(a)` exactly. If `d` is less than `0.001` away, as with `d = 1.585` for `a = 3, b = 2`, the solver says which case applies and which value gives Case 2.
+- **N-Queens on small boards:** On `2×2`, any queen attacks every other square. On `3×3`, the squares that a queen leaves free attack each other, so at most two queens fit.
 - **Read-only Python templates:** Educator never executes user-submitted Python code.

@@ -17,6 +17,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Ver
 - Presets in the Greedy and Knapsack labs say what they show (#264).
 - The Tabu Search lab lists forbidden directions instead of visited cells, and says for how many more moves each one stays forbidden (#265).
 - A note above the revision matrix explains *complete*, *optimal*, and `N/A` (#266).
+- The Master Theorem solver warns when `d` is almost, but not exactly, the critical exponent, and says which value gives Case 2 (#267).
 
 ### Fixed
 
@@ -27,6 +28,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Ver
 - The Python template of the AO* lab is an AO* search. Before, it was an exhaustive search without estimates or cost revision (#266).
 - The worked example of AO* no longer contains unfinished calculations (#266).
 - The revision matrix shows `N/A` for the optimality of N-Queens, Backtracking, Forward Checking, and MRV. Every valid answer to these problems is equally good (#266).
+- The Master Theorem solver explains each step in full. Before, the word *log* was missing from the combine work, and formula code such as `n^{2}` appeared in the text (#267).
+- Formulas in the Master Theorem steps are no longer cut off on phones 320 pixels wide (#267).
+- The quiz and flashcard about N-Queens give the right reason why 3×3 has no solution. A queen there doesn't attack every other square (#267).
+- The classic game tree is called 2-ply, not 3-ply: one MAX move, then one MIN reply (#267).
 
 ## [1.10.0] - 2026-12-31 (Pre-release)
 
