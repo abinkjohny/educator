@@ -6,6 +6,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Ver
 
 ## [Unreleased]
 
+### Changed
+
+- Sorting labs have a legend that matches the marks on their bars. Slots written by Merge Sort and Insertion Sort are marked `NEW`, not `SWAP` (#263).
+
+### Fixed
+
+- Merge Sort and Insertion Sort highlight the values that they compare. Both hold values outside the array while they overwrite it, and the bars showed whatever was left in the slots. The held values now appear below the bars, and old values are marked `OLD` (#263).
+
 ## [1.10.0] - 2026-12-31 (Pre-release)
 
 Completes **M10.2 App Shell and Navigation**: every page has its own title, breadcrumbs show where you are, the mobile menu works by keyboard, and all labs share one layout. No address changed (closes #244).
