@@ -255,7 +255,11 @@ checkClaims("grid presets", SEARCH_GRID_PRESETS, {
 });
 
 checkClaims("game tree presets", GAME_TREE_PRESETS, {
-  "classic-3-ply": ({ root }) => {
+  "classic-2-ply": ({ root, name }) => {
+    // One ply is one move, so the plies are the levels below the root.
+    const plies = (node: typeof root): number =>
+      Math.max(0, ...(node.children ?? []).map((child) => 1 + plies(child)));
+    expect(name).toContain(`${plies(root)}-ply`);
     const { rootValue, prunedLeaves, nodeValues } = alphaBetaDefinition.run(root).result;
     expect([rootValue, prunedLeaves]).toEqual([3, 2]);
     expect(nodeValues).not.toHaveProperty("C2");

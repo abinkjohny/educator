@@ -9,10 +9,10 @@ import type {
  */
 export const GAME_TREE_PRESETS: readonly GameTreePreset[] = [
   {
-    id: "classic-3-ply",
-    name: "Classic Exam Tree (3-ply)",
+    id: "classic-2-ply",
+    name: "Classic Exam Tree (2-ply)",
     description:
-      "The standard Russell & Norvig 3-ply MAX -> MIN -> Leaf tree ([3,12,8], [2,4,6], [14,5,2]): root value is 3 and Alpha-Beta prunes 2 leaves in branch C.",
+      "The standard Russell & Norvig two-ply tree: one MAX move, then one MIN reply ([3,12,8], [2,4,6], [14,5,2]). The root value is 3 and Alpha-Beta prunes 2 leaves in branch C.",
     root: {
       id: "A",
       label: "A",

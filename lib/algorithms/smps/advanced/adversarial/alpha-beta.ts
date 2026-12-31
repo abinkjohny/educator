@@ -88,7 +88,7 @@ const METADATA: AdversarialMetadata = {
   pseudocode: PSEUDOCODE,
   pythonTemplate: PYTHON_TEMPLATE,
   workedExample: {
-    title: "Pruning branch C on Classic 3-ply",
+    title: "Pruning branch C on Classic 2-ply",
     inputLabel: "MIN children: [3,12,8], [2,4,6], [14,5,2]",
     summary:
       "After B returns 3, root MAX raises alpha = 3. Inside MIN node C, leaf C1 = 2 lowers beta = 2. Because alpha (3) >= beta (2), leaves C2 and C3 are pruned immediately!",

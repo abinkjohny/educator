@@ -69,7 +69,7 @@ const METADATA: AdversarialMetadata = {
   pseudocode: PSEUDOCODE,
   pythonTemplate: PYTHON_TEMPLATE,
   workedExample: {
-    title: "Classic 3-ply backup",
+    title: "Classic 2-ply backup",
     inputLabel: "MIN children: [3,12,8], [2,4,6], [14,5,2]",
     summary:
       "B backs up min(3,12,8)=3, C backs up min(2,4,6)=2, D backs up min(14,5,2)=2. Root MAX chooses max(3,2,2)=3 via branch B -> B1.",

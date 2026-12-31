@@ -74,7 +74,7 @@ function buildPenAndPaperCatalog(): PenAndPaperExample[] {
     options: { heuristic: "manhattan" },
   });
 
-  const examTree = getGameTreePresetById("classic-3-ply").root;
+  const examTree = getGameTreePresetById("classic-2-ply").root;
   const minimaxTrace = minimaxDefinition.run(examTree);
   const abTrace = alphaBetaDefinition.run(examTree);
 
@@ -259,7 +259,7 @@ function buildPenAndPaperCatalog(): PenAndPaperExample[] {
     },
     {
       id: "pp-alpha-beta",
-      title: "Alpha-Beta Pruning (Classic 3-Ply)",
+      title: "Alpha-Beta Pruning (Classic 2-Ply)",
       track: "smps",
       labHref: "/smps/advanced/adversarial/alpha-beta",
       whatIsIt:
