@@ -30,6 +30,7 @@ import {
   type SortingState,
 } from "@/lib/algorithms/dsa";
 import type { BinarySearchState } from "@/lib/algorithms/dsa/binary-search";
+import { guaranteeLabel } from "@/lib/engine/metadata";
 
 export interface DsaLabWorkspaceProps {
   slug: DsaAlgorithmSlug;
@@ -229,15 +230,13 @@ function DsaComplexity({ metadata }: { metadata: DsaAlgorithmMetadata }) {
           {metadata.completeness ? (
             <p className="text-xs text-foreground-secondary">
               <strong>Complete:</strong>{" "}
-              {metadata.completeness.value === true ? "Yes" : String(metadata.completeness.value)}{" "}
-              — {metadata.completeness.assumptions}
+              {guaranteeLabel(metadata.completeness)} — {metadata.completeness.assumptions}
             </p>
           ) : null}
           {metadata.optimality ? (
             <p className="text-xs text-foreground-secondary">
               <strong>Optimal:</strong>{" "}
-              {metadata.optimality.value === true ? "Yes" : "No"} —{" "}
-              {metadata.optimality.assumptions}
+              {guaranteeLabel(metadata.optimality)} — {metadata.optimality.assumptions}
             </p>
           ) : null}
           <PlainList items={metadata.exam.applications} />

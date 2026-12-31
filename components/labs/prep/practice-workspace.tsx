@@ -202,6 +202,13 @@ export function PracticeWorkspace() {
               </Select>
             </label>
           </div>
+          <p className="max-w-3xl text-xs text-foreground-secondary">
+            <strong>Complete</strong> means that it finds an answer whenever there is one.{" "}
+            <strong>Optimal</strong> means that it finds the best one. For sorting and searching,
+            it means that no method based on comparisons grows more slowly in the worst case.{" "}
+            <strong>N/A</strong> means that the question doesn&apos;t apply, for example because
+            every valid coloring is equally good.
+          </p>
           <Table aria-label="Algorithm revision matrix">
             <TableHead>
               <TableRow>
