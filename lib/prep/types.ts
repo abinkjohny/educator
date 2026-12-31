@@ -14,7 +14,8 @@ export type QuizCategory =
 export interface PenAndPaperRow {
   readonly stepNumber: number;
   readonly action: string;
-  readonly snapshot: string;
+  readonly endStepNumber?: number;
+  readonly snapshot: string | Readonly<Record<string, string>>;
   readonly note: string;
 }
 

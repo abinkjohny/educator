@@ -34,6 +34,10 @@ export function PenAndPaperWorkspace() {
     PEN_AND_PAPER_EXAMPLES.find((e) => e.id === selectedId) ??
     PEN_AND_PAPER_EXAMPLES[0];
 
+  const firstSnapshot = example.rows[0].snapshot;
+  const columns = typeof firstSnapshot === "string" ? ["State Snapshot"] : Object.keys(firstSnapshot);
+  const grouped = example.rows.some((row) => row.endStepNumber !== undefined);
+
   const selectExample = (id: string) => {
     setSelectedId(id);
     setRevealedCount(1);
@@ -136,7 +140,8 @@ export function PenAndPaperWorkspace() {
             <div>
               <CardTitle>Trace Table</CardTitle>
               <CardDescription>
-                Showing {visibleCount} / {example.rows.length} steps generated directly from live execution.
+                Showing {visibleCount} / {example.rows.length} rows from the live trace.
+                {grouped && " Each item row groups the updates for capacities 0 through W."}
               </CardDescription>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -146,7 +151,7 @@ export function PenAndPaperWorkspace() {
                 disabled={allRevealed}
                 onClick={() => {
                   setHideAndPractice(false);
-                  setRevealedCount((prev) => Math.min(example.rows.length, prev + 1));
+                  setRevealedCount(Math.min(example.rows.length, visibleCount + 1));
                 }}
               >
                 Reveal next step
@@ -166,10 +171,8 @@ export function PenAndPaperWorkspace() {
                 variant={hideAndPractice ? "primary" : "ghost"}
                 aria-pressed={hideAndPractice}
                 onClick={() => {
-                  setHideAndPractice((prev) => {
-                    if (prev) setRevealedCount(1);
-                    return !prev;
-                  });
+                  setRevealedCount(1);
+                  setHideAndPractice(!hideAndPractice);
                 }}
               >
                 {hideAndPractice ? "Exit practice mode" : "Hide & practice"}
@@ -186,18 +189,26 @@ export function PenAndPaperWorkspace() {
             <Table aria-label={`${example.title} trace table`}>
               <TableHead>
                 <TableRow>
-                  <TableHeaderCell>#</TableHeaderCell>
+                  <TableHeaderCell>Step</TableHeaderCell>
                   <TableHeaderCell>Action</TableHeaderCell>
-                  <TableHeaderCell>State Snapshot</TableHeaderCell>
+                  {columns.map((column) => (
+                    <TableHeaderCell key={column}>{column}</TableHeaderCell>
+                  ))}
                   <TableHeaderCell>Note</TableHeaderCell>
                 </TableRow>
               </TableHead>
               <TableBody>
                 {example.rows.slice(0, visibleCount).map((row) => (
                   <TableRow key={row.stepNumber}>
-                    <TableCell className="font-mono">{row.stepNumber}</TableCell>
+                    <TableCell className="font-mono whitespace-nowrap">
+                      {row.stepNumber}{row.endStepNumber && `–${row.endStepNumber}`}
+                    </TableCell>
                     <TableCell className="font-medium text-foreground">{row.action}</TableCell>
-                    <TableCell className="font-mono text-xs">{row.snapshot}</TableCell>
+                    {columns.map((column) => (
+                      <TableCell key={column} className="font-mono text-xs">
+                        {typeof row.snapshot === "string" ? row.snapshot : row.snapshot[column]}
+                      </TableCell>
+                    ))}
                     <TableCell className="text-xs text-foreground-secondary">{row.note}</TableCell>
                   </TableRow>
                 ))}
