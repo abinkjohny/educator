@@ -40,6 +40,7 @@ import {
   type LocalSearchOptions,
   type LocalSearchSlug,
   type LocalSearchState,
+  type MoveDirection,
 } from "@/lib/algorithms/smps/optimization/local-search";
 
 const LOCAL_SEARCH_NAV: readonly AlgorithmNavItem[] = LOCAL_SEARCH_ALGORITHMS.map(({ metadata }) => ({
@@ -66,6 +67,17 @@ const TRACE_COLUMNS: readonly TraceTableColumn<LocalSearchState>[] = [
     ),
   },
 ];
+
+const ARROWS: Record<MoveDirection, string> = { up: "↑", right: "→", down: "↓", left: "←" };
+
+/** Says for how many more moves each direction on the tabu list stays forbidden. */
+function describeForbidden(tabuList: readonly MoveDirection[], tenure: number) {
+  const directions = [...new Set(tabuList)].map((direction) => {
+    const moves = tabuList.lastIndexOf(direction) + 1 + tenure - tabuList.length;
+    return `${direction} for ${moves} more ${moves === 1 ? "move" : "moves"}`;
+  });
+  return `Forbidden now: ${directions.join(", ")}.`;
+}
 
 export interface LocalSearchWorkspaceProps {
   slug: LocalSearchSlug;
@@ -122,6 +134,7 @@ export function LocalSearchWorkspace({ slug }: LocalSearchWorkspaceProps) {
   const metadata = entry.metadata;
   const currentStep = playback.currentStep ?? trace.steps[0];
   const state = currentStep.state;
+  const tabuList = state.tabuList ?? [];
 
   const applyPreset = (id: string) => {
     const next = LANDSCAPE_PRESETS.find((p) => p.id === id);
@@ -256,18 +269,26 @@ export function LocalSearchWorkspace({ slug }: LocalSearchWorkspaceProps) {
               ) : null}
 
               {metadata.slug === "tabu-search" ? (
-                <label className="block max-w-xs space-y-1 text-xs font-medium text-foreground">
-                  Tabu tenure: <span className="font-mono">{tabuTenure}</span>
-                  <input
-                    type="range"
-                    aria-label="Tabu tenure"
-                    min={1}
-                    max={12}
-                    value={tabuTenure}
-                    onChange={(e) => setTabuTenure(Number(e.target.value))}
-                    className="w-full"
-                  />
-                </label>
+                <div className="space-y-1">
+                  <label className="block max-w-xs space-y-1 text-xs font-medium text-foreground">
+                    Tabu tenure: <span className="font-mono">{tabuTenure}</span>
+                    <input
+                      type="range"
+                      aria-label="Tabu tenure"
+                      min={1}
+                      max={12}
+                      value={tabuTenure}
+                      onChange={(e) => setTabuTenure(Number(e.target.value))}
+                      className="w-full"
+                    />
+                  </label>
+                  {landscape.kind === "1d" ? (
+                    <p className="text-xs text-muted">
+                      On a 1D map, every tenure gives the same path, because the search can
+                      never turn back. Try a 2D map to compare tenures.
+                    </p>
+                  ) : null}
+                </div>
               ) : null}
             </CardContent>
           </Card>
@@ -329,31 +350,34 @@ export function LocalSearchWorkspace({ slug }: LocalSearchWorkspaceProps) {
 
             {metadata.slug === "tabu-search" ? (
               <div
-                aria-label="Tabu memory queue"
+                role="group"
+                aria-label="Tabu list"
                 className="space-y-1.5 rounded-lg border border-border bg-surface-muted p-3 text-xs"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="font-semibold text-foreground">
-                    Tabu FIFO Memory ({state.tabuKeys.length}/{tabuTenure})
+                    Tabu list, oldest first ({tabuList.length}/{tabuTenure})
                   </span>
                   {state.aspiratedKey ? (
                     <Badge variant="success">Aspiration override</Badge>
                   ) : null}
                 </div>
                 <div className="flex flex-wrap gap-1.5">
-                  {state.tabuKeys.length === 0 ? (
+                  {tabuList.length === 0 ? (
                     <span className="text-muted">Empty</span>
                   ) : (
-                    state.tabuKeys.map((key) => {
-                      const [r, c] = key.split(",").map(Number);
-                      return (
-                        <Badge key={key} variant="error">
-                          {landscape.kind === "1d" ? `x=${c}` : `(${r},${c})`}
-                        </Badge>
-                      );
-                    })
+                    tabuList.map((direction, i) => (
+                      <Badge key={i} variant="error">
+                        <span aria-hidden="true">{ARROWS[direction]}</span> {direction}
+                      </Badge>
+                    ))
                   )}
                 </div>
+                {tabuList.length > 0 && state.reason === "running" ? (
+                  <p className="text-foreground-secondary">
+                    {describeForbidden(tabuList, tabuTenure)}
+                  </p>
+                ) : null}
               </div>
             ) : null}
           </>

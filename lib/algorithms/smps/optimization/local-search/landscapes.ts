@@ -1,6 +1,7 @@
 import type {
   LandscapeCoord,
   LandscapePreset,
+  MoveDirection,
 } from "@/lib/algorithms/smps/optimization/local-search/types";
 
 export const LOCAL_SEARCH_DEFAULT_SEED = 42;
@@ -28,6 +29,12 @@ export function isValidCoord(landscape: LandscapePreset, c: LandscapeCoord): boo
     c.col >= 0 &&
     c.col < cols
   );
+}
+
+/** The direction of a single step from one cell to a neighbor. */
+export function moveDirection(from: LandscapeCoord, to: LandscapeCoord): MoveDirection {
+  if (to.row !== from.row) return to.row < from.row ? "up" : "down";
+  return to.col < from.col ? "left" : "right";
 }
 
 /**
@@ -69,6 +76,8 @@ export function getLandscapeNeighbors(
  * 3. Diagonal Ridge (2D): axis-aligned HC stalls at (2, 2) (h=70) because all N/E/S/W
  *    neighbors are strictly lower even though diagonal (3, 3) climbs to peak (5, 5) = 98!
  * 4. Multi-Modal Rugged (1D): multiple peaks of escalating heights.
+ * 5. Hidden Summit (2D): HC stalls at (0, 2) (h=60). Tabu Search passes the summit (3, 1)
+ *    (h=95) while going left is forbidden, so only the aspiration rule lets it in.
  */
 export const LANDSCAPE_PRESETS: readonly LandscapePreset[] = [
   {
@@ -120,11 +129,29 @@ export const LANDSCAPE_PRESETS: readonly LandscapePreset[] = [
     trapType: "multi_modal",
     kind: "1d",
     description:
-      "Three distinct hills of heights 50, 68, and 96 separated by narrow troughs — ideal for comparing Random-Restart, SA, and Tabu tenure.",
+      "Three distinct hills of heights 50, 68, and 96 separated by narrow troughs. Compare which solvers get past the first two.",
     grid: [[20, 38, 50, 32, 16, 44, 68, 50, 22, 18, 48, 76, 96, 62]],
     start: { row: 0, col: 0 },
     globalMax: { row: 0, col: 12 },
     globalMaxValue: 96,
+  },
+  {
+    id: "hidden-summit",
+    name: "Hidden Summit (2D)",
+    trapType: "local_max",
+    kind: "2d",
+    description:
+      "The way down from the decoy peak (0, 2) = 60 passes the summit (3, 1) = 95 on its left. Tabu Search may not go left at that moment, so it needs the aspiration rule to get there.",
+    grid: [
+      [30, 45, 60, 38, 26],
+      [18, 42, 50, 34, 22],
+      [14, 16, 40, 30, 20],
+      [62, 95, 54, 32, 18],
+      [48, 70, 46, 28, 12],
+    ],
+    start: { row: 0, col: 0 },
+    globalMax: { row: 3, col: 1 },
+    globalMaxValue: 95,
   },
 ];
 

@@ -128,7 +128,7 @@ describe("SMPS Optimization workspaces", () => {
     expect(onMap()).toEqual([51.5, 94]);
   });
 
-  it("renders GA Order Crossover detail and Local Search Tabu queue + 2D ridge grid", async () => {
+  it("renders GA Order Crossover detail and Local Search tabu list + 2D ridge grid", async () => {
     const user = userEvent.setup();
     const { unmount } = renderTsp("genetic-algorithm");
     await user.click(screen.getByRole("button", { name: "Next step" }));
@@ -136,9 +136,10 @@ describe("SMPS Optimization workspaces", () => {
     unmount();
 
     renderLocal("tabu-search");
-    expect(screen.getByLabelText("Tabu memory queue")).toBeInTheDocument();
+    const tabuList = screen.getByRole("group", { name: "Tabu list" });
+    expect(tabuList).toHaveTextContent("Tabu list, oldest first (0/6)Empty");
     await user.click(screen.getByRole("button", { name: "Next step" }));
-    expect(screen.getByText(/Tabu FIFO Memory \(2\/6\)/i)).toBeInTheDocument();
+    expect(tabuList).toHaveTextContent("(1/6)← leftForbidden now: left for 6 more moves.");
 
     await user.selectOptions(
       screen.getByLabelText("Landscape preset"),
@@ -153,5 +154,31 @@ describe("SMPS Optimization workspaces", () => {
     });
     // 1 header row + 4 solvers
     expect(within(compTable).getAllByRole("row")).toHaveLength(5);
+  });
+
+  it("shows how aspiration allows a forbidden move", async () => {
+    const user = userEvent.setup();
+    renderLocal("tabu-search");
+    await user.selectOptions(screen.getByLabelText("Landscape preset"), "hidden-summit");
+    const next = screen.getByRole("button", { name: "Next step" });
+    for (let step = 1; step <= 5; step++) await user.click(next);
+
+    const tabuList = screen.getByRole("group", { name: "Tabu list" });
+    expect(tabuList).toHaveTextContent(
+      "Forbidden now: left for 3 more moves, up for 6 more moves.",
+    );
+    expect(tabuList).not.toHaveTextContent("Aspiration override");
+    expect(
+      screen.getByRole("button", { name: /^95 G T, .* row 3, column 1, global max, tabu$/ }),
+    ).toBeInTheDocument();
+
+    await user.click(next);
+    expect(tabuList).toHaveTextContent("Aspiration override");
+    expect(
+      screen.getAllByText(/^Going left was forbidden, but \(3, 1\) is higher \(95\)/),
+    ).not.toHaveLength(0);
+    expect(
+      screen.getByRole("button", { name: /^95 G CUR, .* global max, current$/ }),
+    ).toBeInTheDocument();
   });
 });

@@ -158,9 +158,9 @@ export const FLASHCARDS: readonly FlashcardItem[] = [
     track: "smps",
     front: "What is the aspiration criterion in Tabu Search?",
     everydayAnswer:
-      "If a 'do not revisit' spot actually beats the all-time best record, allow stepping there anyway!",
+      "A forbidden move is allowed after all if it takes you higher than ever before.",
     examAnswer:
-      "Overrides tabu status when candidate objective value strictly improves upon the global incumbent f(best).",
+      "Overrides the tabu status of a move when it leads to a state u with f(u) > f(best), the best value so far.",
     labHref: "/smps/optimization/local-search/tabu-search",
   },
   {

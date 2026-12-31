@@ -2,8 +2,12 @@ import { describe, expect, it } from "vitest";
 import {
   LANDSCAPE_PRESETS,
   LOCAL_SEARCH_ALGORITHMS,
+  getLandscapeNeighbors,
   getLandscapePresetById,
+  moveDirection,
   runLocalSearchComparison,
+  type LandscapePreset,
+  type MoveDirection,
 } from "@/lib/algorithms/smps/optimization/local-search";
 import {
   TSP_EXACT_MAX_CITIES,
@@ -19,6 +23,7 @@ import {
   solveTspExact,
   tourLength,
 } from "@/lib/algorithms/smps/optimization/tsp";
+import { createSeededRng } from "@/lib/engine/rng";
 import { validateTraceInvariants } from "@/lib/engine/testing";
 
 function bruteForcePermutations(citiesCount: number): number[][] {
@@ -157,7 +162,7 @@ describe("SMPS TSP solvers & Order Crossover (OX)", () => {
 });
 
 describe("SMPS Local & Stochastic Search engine", () => {
-  it("satisfies M3 trace invariants across all 4 solvers and all 4 landscapes", () => {
+  it("satisfies M3 trace invariants across all 4 solvers and all landscapes", () => {
     for (const landscape of LANDSCAPE_PRESETS) {
       for (const alg of LOCAL_SEARCH_ALGORITHMS) {
         const trace = alg.run({ landscape, options: { seed: 42 } });
@@ -172,6 +177,7 @@ describe("SMPS Local & Stochastic Search engine", () => {
       "flat-plateau": "plateau",
       "diagonal-ridge": "ridge",
       "multi-modal": "local_max",
+      "hidden-summit": "local_max",
     };
 
     for (const landscape of LANDSCAPE_PRESETS) {
@@ -196,13 +202,79 @@ describe("SMPS Local & Stochastic Search engine", () => {
     expect(run1.result.metrics.acceptedWorse).toBeGreaterThan(0);
   });
 
-  it("records tabu skips and respects tenure bounds in Tabu Search", () => {
+  const tabu = LOCAL_SEARCH_ALGORITHMS.find((a) => a.metadata.slug === "tabu-search")!;
+
+  it("lets Tabu Search make a forbidden move that beats the best value", () => {
+    const landscape = getLandscapePresetById("hidden-summit");
+    const { steps, result } = tabu.run({ landscape });
+    expect(result.metrics.aspirations).toBe(1);
+
+    const at = steps.findIndex(({ state }) => state.aspiratedKey);
+    expect(steps[at - 1].state.tabuKeys).toContain("3,1");
+    expect(steps[at - 1].state.bestValue).toBe(60);
+    expect(steps[at].state).toMatchObject({ aspiratedKey: "3,1", currentValue: 95 });
+  });
+
+  it("stops when Tabu Search has no allowed move left", () => {
     const landscape = getLandscapePresetById("local-max-trap");
-    const tabu = LOCAL_SEARCH_ALGORITHMS.find((a) => a.metadata.slug === "tabu-search")!;
-    const trace = tabu.run({ landscape, options: { tabuTenure: 6 } });
-    expect(trace.result.metrics.tabuSkips).toBeGreaterThan(0);
-    for (const step of trace.steps) {
-      expect(step.state.tabuKeys.length).toBeLessThanOrEqual(6);
+    const { steps, result } = tabu.run({ landscape, options: { start: { row: 0, col: 5 } } });
+    expect(result).toMatchObject({ bestValue: 55, stopReason: "no_allowed_move" });
+    expect(result.metrics.iterations).toBe(5);
+    expect(steps.at(-1)!.explanation.everyday).toContain("every neighbor was forbidden");
+  });
+
+  it("follows the tabu rules at every step on random landscapes", () => {
+    const wayBack = { up: "down", down: "up", left: "right", right: "left" } as const;
+    const rng = createSeededRng(265);
+    const pick = (count: number) => rng.nextInt(0, count - 1);
+    let aspirations = 0;
+
+    for (let run = 0; run < 1000; run++) {
+      const kind = run % 4 === 0 ? "1d" : "2d";
+      const rows = kind === "1d" ? 1 : 2 + pick(5);
+      const cols = 2 + pick(6);
+      const grid = Array.from({ length: rows }, () => Array.from({ length: cols }, () => pick(100)));
+      const landscape: LandscapePreset = {
+        ...LANDSCAPE_PRESETS[0],
+        kind,
+        grid,
+        globalMaxValue: Math.max(...grid.flat()),
+      };
+      const tenure = 1 + pick(12);
+      const start = { row: pick(rows), col: pick(cols) };
+      const { steps, result } = tabu.run({ landscape, options: { start, tabuTenure: tenure } });
+      const moves = steps.slice(0, -1).map(({ state }) => state);
+      const made: MoveDirection[] = [];
+
+      moves.slice(1).forEach((state, i) => {
+        const before = moves[i];
+        const height = ({ row, col }: typeof start) => grid[row][col];
+        const neighbors = getLandscapeNeighbors(landscape, before.current);
+        const direction = moveDirection(before.current, state.current);
+        const forbidden = before.tabuList!.includes(direction);
+
+        // A forbidden move is only made if it beats the best value so far.
+        expect(Boolean(state.aspiratedKey)).toBe(forbidden);
+        if (forbidden) expect(state.currentValue).toBeGreaterThan(before.bestValue);
+
+        // No neighbor that was left out is both higher and allowed.
+        for (const other of neighbors.filter((n) => height(n) > state.currentValue)) {
+          expect(before.tabuList).toContain(moveDirection(before.current, other));
+          expect(height(other)).toBeLessThanOrEqual(before.bestValue);
+        }
+
+        // The list holds the way back for each of the last moves.
+        made.push(direction);
+        expect(state.tabuList).toEqual(made.slice(-tenure).map((move) => wayBack[move]));
+        expect(state.tabuKeys).toEqual(
+          getLandscapeNeighbors(landscape, state.current)
+            .filter((n) => state.tabuList!.includes(moveDirection(state.current, n)))
+            .map(({ row, col }) => `${row},${col}`),
+        );
+      });
+      if (kind === "1d") expect(result.metrics.aspirations).toBe(0);
+      aspirations += result.metrics.aspirations;
     }
+    expect(aspirations).toBeGreaterThan(0);
   });
 });

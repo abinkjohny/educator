@@ -138,7 +138,7 @@ export function LandscapeVisualizer({
                       fontWeight="700"
                       fill="var(--ed-viz-goal-border)"
                     >
-                      G ({val})
+                      G ({val}){isTabu ? " T" : ""}
                     </text>
                   ) : isTabu ? (
                     <text
@@ -181,7 +181,7 @@ export function LandscapeVisualizer({
     );
   }
 
-  // 2D elevation heatmap grid (Diagonal Ridge preset)
+  // 2D elevation heatmap grid
   const cols = landscape.grid[0].length;
   return (
     <div className="space-y-2">
@@ -201,8 +201,10 @@ export function LandscapeVisualizer({
               const isBest = key === bestKey;
               const isVisited = visitedSet.has(key);
               const isTabu = tabuSet.has(key);
-              const isRidgeDiag = row === col;
-              const marker = isGlobal ? "G" : isCurrent ? "CUR" : isTabu ? "T" : "";
+              const isRidgeDiag = landscape.trapType === "ridge" && row === col;
+              const marker = [isGlobal && "G", isCurrent && "CUR", isTabu && "T"]
+                .filter(Boolean)
+                .join(" ");
 
               return (
                 <div key={key} role="cell" className="contents">
@@ -292,7 +294,7 @@ function Legend() {
           className="inline-block h-2.5 w-2.5 rounded-full border border-dashed"
           style={{ borderColor: "var(--ed-viz-conflict-border)" }}
         />
-        Tabu forbidden (T)
+        Tabu: forbidden now (T)
       </span>
       <span className="inline-flex items-center gap-1.5">
         <span
