@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { DaaLabWorkspace } from "@/components/labs/daa/daa-lab-workspace";
 import { MathFormula } from "@/components/math/math-formula";
 import { LearningModeProvider } from "@/components/learning/learning-mode-provider";
+import { LearningModeSwitcher } from "@/components/learning/learning-mode-switcher";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import type { DaaTopicSlug } from "@/lib/algorithms/daa/types";
 
@@ -11,6 +12,7 @@ function renderDaa(slug: DaaTopicSlug) {
   return render(
     <ThemeProvider>
       <LearningModeProvider>
+        <LearningModeSwitcher />
         <DaaLabWorkspace key={slug} slug={slug} />
       </LearningModeProvider>
     </ThemeProvider>,

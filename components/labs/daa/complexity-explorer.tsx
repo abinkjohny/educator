@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { PracticeQuiz } from "@/components/labs/dsa/practice-quiz";
 import { useLearningMode } from "@/components/learning/learning-mode-provider";
+import { ModeText } from "@/components/learning/mode-text";
 import { MathFormula } from "@/components/math/math-formula";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -106,7 +107,7 @@ export function ComplexityExplorer() {
               </div>
             </CardHeader>
             <CardContent className="text-sm leading-relaxed text-foreground-secondary">
-              {mode === "everyday" ? item.everyday : item.exam}
+              <ModeText everyday={item.everyday} exam={item.exam} />
             </CardContent>
           </Card>
         ))}
@@ -303,7 +304,7 @@ export function ComplexityExplorer() {
               <CardTitle className="text-base">{item.caseName}</CardTitle>
             </CardHeader>
             <CardContent className="text-sm leading-relaxed text-foreground-secondary">
-              {mode === "everyday" ? item.everyday : item.exam}
+              <ModeText everyday={item.everyday} exam={item.exam} />
             </CardContent>
           </Card>
         ))}

@@ -14,7 +14,8 @@ import {
   type GridEditTool,
 } from "@/components/labs/smps/path-search/search-grid-visualizer";
 import { useLearningMode } from "@/components/learning/learning-mode-provider";
-import { LearningModeSwitcher } from "@/components/learning/learning-mode-switcher";
+import { ModeText } from "@/components/learning/mode-text";
+import { PageHeader } from "@/components/shell/page-header";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -249,9 +250,9 @@ export function PathSearchWorkspace({ slug }: PathSearchWorkspaceProps) {
             </div>
           </div>
           <div className="space-y-1.5 rounded-lg border border-border bg-surface-muted p-3">
-            <h4 className="text-xs font-semibold uppercase tracking-wide text-foreground">
+            <h3 className="text-xs font-semibold uppercase tracking-wide text-foreground">
               Common Exam Mistakes
-            </h4>
+            </h3>
             <ul className="list-disc space-y-1 pl-4 text-xs text-foreground-secondary">
               {metadata.exam.commonMistakes.map((m) => (
                 <li key={m}>{m}</li>
@@ -293,19 +294,12 @@ export function PathSearchWorkspace({ slug }: PathSearchWorkspaceProps) {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div className="space-y-2">
-          <h1 className="text-3xl font-bold tracking-tight text-foreground">
-            {metadata.name}
-          </h1>
-          <p className="max-w-3xl text-sm leading-relaxed text-muted sm:text-base">
-            {mode === "everyday"
-              ? metadata.everyday.summary
-              : metadata.exam.formalDefinition}
-          </p>
-        </div>
-        <LearningModeSwitcher />
-      </div>
+      <PageHeader
+        title={metadata.name}
+        summary={
+          <ModeText everyday={metadata.everyday.summary} exam={metadata.exam.formalDefinition} />
+        }
+      />
 
       <SmpsTrackNav active="path-search" />
 

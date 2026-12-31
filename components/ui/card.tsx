@@ -25,12 +25,15 @@ export function CardHeader({
   );
 }
 
-export function CardTitle({
-  className,
-  ...props
-}: HTMLAttributes<HTMLHeadingElement>) {
+export interface CardTitleProps extends HTMLAttributes<HTMLHeadingElement> {
+  /** 3 for a card below a section heading, so that no level is skipped. */
+  level?: 2 | 3;
+}
+
+export function CardTitle({ level = 2, className, ...props }: CardTitleProps) {
+  const Heading = `h${level}` as const;
   return (
-    <h3
+    <Heading
       className={cn("text-base font-semibold leading-snug text-foreground", className)}
       {...props}
     />

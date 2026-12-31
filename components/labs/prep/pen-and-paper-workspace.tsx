@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { useState } from "react";
 import { PracticeQuiz } from "@/components/labs/dsa/practice-quiz";
-import { useLearningMode } from "@/components/learning/learning-mode-provider";
-import { LearningModeSwitcher } from "@/components/learning/learning-mode-switcher";
+import { ModeText } from "@/components/learning/mode-text";
+import { PageHeader } from "@/components/shell/page-header";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -26,7 +26,6 @@ import { PEN_AND_PAPER_EXAMPLES } from "@/lib/prep";
 import { cn } from "@/lib/cn";
 
 export function PenAndPaperWorkspace() {
-  const { mode } = useLearningMode();
   const [selectedId, setSelectedId] = useState(PEN_AND_PAPER_EXAMPLES[0].id);
   const [revealedCount, setRevealedCount] = useState(1);
   const [hideAndPractice, setHideAndPractice] = useState(false);
@@ -46,19 +45,15 @@ export function PenAndPaperWorkspace() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div className="space-y-2">
-          <h1 className="text-3xl font-bold tracking-tight text-foreground">
-            Pen &amp; Paper Worked Examples
-          </h1>
-          <p className="max-w-3xl text-sm leading-relaxed text-muted sm:text-base">
-            {mode === "everyday"
-              ? "Walk step by step through notebook-style worked solutions synced directly to real algorithm runs."
-              : "Practice reconstructing exact exam-ready trace tables, intermediate invariants, and boxed final answers without live animation."}
-          </p>
-        </div>
-        <LearningModeSwitcher />
-      </div>
+      <PageHeader
+        title="Pen &amp; Paper Worked Examples"
+        summary={
+          <ModeText
+            everyday="Walk step by step through notebook-style worked solutions synced directly to real algorithm runs."
+            exam="Practice reconstructing exact exam-ready trace tables, intermediate invariants, and boxed final answers without live animation."
+          />
+        }
+      />
 
       <nav
         aria-label="Pen and Paper topics"

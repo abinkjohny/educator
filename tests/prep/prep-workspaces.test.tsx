@@ -6,12 +6,16 @@ import { GlossaryWorkspace } from "@/components/labs/prep/glossary-workspace";
 import { PenAndPaperWorkspace } from "@/components/labs/prep/pen-and-paper-workspace";
 import { PracticeWorkspace } from "@/components/labs/prep/practice-workspace";
 import { LearningModeProvider } from "@/components/learning/learning-mode-provider";
+import { LearningModeSwitcher } from "@/components/learning/learning-mode-switcher";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 
 function wrap(ui: React.ReactElement) {
   return render(
     <ThemeProvider>
-      <LearningModeProvider>{ui}</LearningModeProvider>
+      <LearningModeProvider>
+        <LearningModeSwitcher />
+        {ui}
+      </LearningModeProvider>
     </ThemeProvider>,
   );
 }

@@ -10,7 +10,8 @@ import { PracticeQuiz } from "@/components/labs/dsa/practice-quiz";
 import { MapColoringVisualizer } from "@/components/labs/smps/advanced/map-coloring-visualizer";
 import { SmpsTrackNav } from "@/components/labs/smps/smps-track-nav";
 import { useLearningMode } from "@/components/learning/learning-mode-provider";
-import { LearningModeSwitcher } from "@/components/learning/learning-mode-switcher";
+import { ModeText } from "@/components/learning/mode-text";
+import { PageHeader } from "@/components/shell/page-header";
 import { Badge } from "@/components/ui/badge";
 import {
   Card,
@@ -87,15 +88,12 @@ export function CspWorkspace({ slug }: CspWorkspaceProps) {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div className="space-y-2">
-          <h1 className="text-3xl font-bold tracking-tight text-foreground">{metadata.name}</h1>
-          <p className="max-w-3xl text-sm leading-relaxed text-muted sm:text-base">
-            {mode === "everyday" ? metadata.everyday.summary : metadata.exam.formalDefinition}
-          </p>
-        </div>
-        <LearningModeSwitcher />
-      </div>
+      <PageHeader
+        title={metadata.name}
+        summary={
+          <ModeText everyday={metadata.everyday.summary} exam={metadata.exam.formalDefinition} />
+        }
+      />
 
       <SmpsTrackNav active="csp" />
 
@@ -150,7 +148,12 @@ export function CspWorkspace({ slug }: CspWorkspaceProps) {
           <Card>
             <CardHeader>
               <CardTitle>{currentStep.label}</CardTitle>
-              <CardDescription>{mode === "everyday" ? currentStep.explanation.everyday : currentStep.explanation.exam}</CardDescription>
+              <CardDescription>
+                <ModeText
+                  everyday={currentStep.explanation.everyday}
+                  exam={currentStep.explanation.exam}
+                />
+              </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <MapColoringVisualizer map={map} state={state} />

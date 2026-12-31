@@ -3,6 +3,7 @@
 import { useMemo, useState, type FormEvent } from "react";
 import { PracticeQuiz } from "@/components/labs/dsa/practice-quiz";
 import { useLearningMode } from "@/components/learning/learning-mode-provider";
+import { ModeBadge } from "@/components/learning/mode-text";
 import { MathFormula } from "@/components/math/math-formula";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -179,6 +180,7 @@ export function MasterTheoremSolver() {
               </p>
             ) : null}
 
+            <ModeBadge />
             <ol className="space-y-3">
               {solution.steps.map((step) => (
                 <li

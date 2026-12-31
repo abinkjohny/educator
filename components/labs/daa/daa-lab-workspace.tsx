@@ -13,7 +13,8 @@ import { MasterTheoremSolver } from "@/components/labs/daa/master-theorem-solver
 import { NQueensBoardVisualizer } from "@/components/labs/daa/nqueens-board-visualizer";
 import { PracticeQuiz } from "@/components/labs/dsa/practice-quiz";
 import { useLearningMode } from "@/components/learning/learning-mode-provider";
-import { LearningModeSwitcher } from "@/components/learning/learning-mode-switcher";
+import { ModeText } from "@/components/learning/mode-text";
+import { PageHeader } from "@/components/shell/page-header";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -154,9 +155,9 @@ function ParadigmStudyTabs({
             <strong>Assumptions:</strong> {metadata.complexity.assumptions}
           </p>
           <div className="space-y-1.5 rounded-lg border border-border bg-surface-muted p-3">
-            <h4 className="text-xs font-semibold uppercase tracking-wide text-foreground">
+            <h3 className="text-xs font-semibold uppercase tracking-wide text-foreground">
               Common Exam Mistakes
-            </h4>
+            </h3>
             <ul className="list-disc space-y-1 pl-4 text-xs text-foreground-secondary">
               {metadata.exam.commonMistakes.map((mistake) => (
                 <li key={mistake}>{mistake}</li>
@@ -550,7 +551,6 @@ function NQueensLabPanel() {
 }
 
 export function DaaLabWorkspace({ slug }: { slug: DaaTopicSlug }) {
-  const { mode } = useLearningMode();
   const topic = getDaaTopicBySlug(slug);
 
   if (!topic) {
@@ -559,17 +559,12 @@ export function DaaLabWorkspace({ slug }: { slug: DaaTopicSlug }) {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div className="space-y-2">
-          <h1 className="text-3xl font-bold tracking-tight text-foreground">
-            {topic.name}
-          </h1>
-          <p className="max-w-3xl text-sm leading-relaxed text-muted sm:text-base">
-            {mode === "everyday" ? topic.everydaySummary : topic.examSummary}
-          </p>
-        </div>
-        <LearningModeSwitcher />
-      </div>
+      <PageHeader
+        title={topic.name}
+        summary={
+          <ModeText everyday={topic.everydaySummary} exam={topic.examSummary} />
+        }
+      />
 
       <nav aria-label="DAA topics" className="flex flex-wrap items-center gap-2">
         {DAA_TOPICS.map((item) => {

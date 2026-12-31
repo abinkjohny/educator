@@ -10,8 +10,9 @@ import { PracticeQuiz } from "@/components/labs/dsa/practice-quiz";
 import { LandscapeVisualizer } from "@/components/labs/smps/optimization/landscape-visualizer";
 import { SmpsTrackNav } from "@/components/labs/smps/smps-track-nav";
 import { useLearningMode } from "@/components/learning/learning-mode-provider";
-import { LearningModeSwitcher } from "@/components/learning/learning-mode-switcher";
+import { ModeText } from "@/components/learning/mode-text";
 import { MathFormula } from "@/components/math/math-formula";
+import { PageHeader } from "@/components/shell/page-header";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -236,19 +237,12 @@ export function LocalSearchWorkspace({ slug }: LocalSearchWorkspaceProps) {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div className="space-y-2">
-          <h1 className="text-3xl font-bold tracking-tight text-foreground">
-            {metadata.name}
-          </h1>
-          <p className="max-w-3xl text-sm leading-relaxed text-muted sm:text-base">
-            {mode === "everyday"
-              ? metadata.everyday.summary
-              : metadata.exam.formalDefinition}
-          </p>
-        </div>
-        <LearningModeSwitcher />
-      </div>
+      <PageHeader
+        title={metadata.name}
+        summary={
+          <ModeText everyday={metadata.everyday.summary} exam={metadata.exam.formalDefinition} />
+        }
+      />
 
       <SmpsTrackNav active="local-search" />
 
@@ -398,9 +392,10 @@ export function LocalSearchWorkspace({ slug }: LocalSearchWorkspaceProps) {
             <CardHeader>
               <CardTitle>{currentStep.label}</CardTitle>
               <CardDescription>
-                {mode === "everyday"
-                  ? currentStep.explanation.everyday
-                  : currentStep.explanation.exam}
+                <ModeText
+                  everyday={currentStep.explanation.everyday}
+                  exam={currentStep.explanation.exam}
+                />
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">

@@ -61,7 +61,7 @@ Components in `components/ui/` consume semantic Tailwind tokens exclusively (enf
 
 - `Button` (`primary`, `secondary`, `outline`, `ghost`, `danger`; `sm`, `md`, `lg`)
 - `Input` & `Select` (native controls with `invalid` / `aria-invalid` styling)
-- `Card` (`CardHeader`, `CardTitle`, `CardDescription`, `CardContent`)
+- `Card` (`CardHeader`, `CardTitle`, `CardDescription`, `CardContent`); `CardTitle` is an `h2`, or an `h3` with `level={3}`
 - `Badge` (`neutral`, `primary`, `accent`, `success`, `warning`, `error`, `info`)
 - `Tabs` (roving `tabIndex`, ArrowLeft/ArrowRight/Home/End keyboard navigation)
 - `Table` (semantic table elements in a `ScrollArea`; set a maximum height with `frameClassName`)
@@ -69,6 +69,24 @@ Components in `components/ui/` consume semantic Tailwind tokens exclusively (enf
 - `Progress` (`role="progressbar"`, `tabular-nums`)
 - `CodeBlock` (light/dark tokens + copy button with safe clipboard fallback)
 - `Dialog` (native HTML `<dialog>` with built-in focus trapping and Escape handling)
+
+## Page Header and Headings
+
+Start every app page with `PageHeader` from `components/shell/`. It has the page's only `h1` (enforced by `tests/shell/page-header.test.tsx`):
+
+```tsx
+<PageHeader
+  title={metadata.name}
+  summary={
+    <ModeText everyday={metadata.everyday.summary} exam={metadata.exam.formalDefinition} />
+  }
+  actions={<Button onClick={handleReset}>Reset workspace</Button>}
+/>
+```
+
+- **Text that depends on the mode:** use `ModeText` from `components/learning/`. It adds a badge with the current mode, so learners can see why the text changed. For a longer block, put one `ModeBadge` above it.
+- **Mode switch:** don't add one to a page. The top bar has it, or the strip below it on small screens.
+- **Heading levels:** go down one level at a time. The browser tests check this on every page.
 
 ## Responsive Layout
 

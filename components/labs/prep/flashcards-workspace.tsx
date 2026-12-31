@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useEffect, useEffectEvent, useMemo, useState } from "react";
 import { useLearningMode } from "@/components/learning/learning-mode-provider";
-import { LearningModeSwitcher } from "@/components/learning/learning-mode-switcher";
+import { ModeBadge } from "@/components/learning/mode-text";
+import { PageHeader } from "@/components/shell/page-header";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -84,17 +85,14 @@ export function FlashcardsWorkspace() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div className="space-y-2">
-          <h1 className="text-3xl font-bold tracking-tight text-foreground">
-            Active-Recall Flashcards
-          </h1>
-          <p className="max-w-3xl text-sm leading-relaxed text-muted sm:text-base">
+      <PageHeader
+        title="Active-Recall Flashcards"
+        summary={
+          <>
             Flip cards to test memory before exams or interviews. Press <kbd className="rounded border border-border px-1 font-mono text-xs">Space</kbd> to reveal and arrow keys to step.
-          </p>
-        </div>
-        <LearningModeSwitcher />
-      </div>
+          </>
+        }
+      />
 
       <Card>
         <CardContent className="flex flex-wrap items-end justify-between gap-4 p-4">
@@ -185,9 +183,7 @@ export function FlashcardsWorkspace() {
           <CardContent className="space-y-4">
             {revealed ? (
               <div className="space-y-2 rounded-xl border border-primary bg-primary-subtle p-4 text-sm text-foreground">
-                <Badge variant={mode === "everyday" ? "primary" : "accent"}>
-                  {mode === "everyday" ? "Everyday" : "Exam / Interview"}
-                </Badge>
+                <ModeBadge />
                 <p className="leading-relaxed">
                   {mode === "everyday"
                     ? activeCard.everydayAnswer
