@@ -18,6 +18,7 @@ educator/
 ├── components/
 │   ├── brand/             # EducatorMark lockup wrapping preserved icon SVG
 │   ├── engine/            # Playback hook, controls, pseudocode, trace table, legend
+│   ├── labs/              # LabPage, LabLayout, LabStudyTabs & AlgorithmNav, shared by all labs
 │   ├── labs/daa/          # Complexity SVG, Activity, Knapsack, N-Queens, Master Theorem UI
 │   ├── labs/dsa/          # Sorting bar & Binary Search visualizers, quiz, workspace
 │   ├── labs/prep/         # Pen & Paper, Practice/Matrix, Flashcards, Glossary UI
@@ -74,7 +75,7 @@ educator/
 ## Engineering Principles
 
 1. Strict TypeScript and explicit domain/algorithm state types.
-2. Separate pure algorithm execution from UI visualization.
+2. Separate pure algorithm execution from UI visualization. Code in `lib/` never imports from `components/` or `app/`, and `bun run lint` rejects it.
 3. Keep Server Components for static/server-rendered content and Client Components for interactive labs.
 4. Keep dependencies minimal and avoid backend/database infrastructure without demonstrated need.
 5. Never execute arbitrary user-provided shell commands or Python code.

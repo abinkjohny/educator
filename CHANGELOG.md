@@ -20,6 +20,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Ver
 
 - The browser remembers a collapsed sidebar, and it is already collapsed when the next page appears (#257).
 - Labs no longer repeat the Everyday / Exam switch from the top bar. Text that depends on it now has a badge with the current mode (#259).
+- All labs share one page layout and one set of study tabs, so a fix to them reaches every lab. They look the same as before (#261).
+- `bun run lint` rejects code in `lib/` that imports from `components/` or `app/` (#261).
 
 ### Fixed
 
