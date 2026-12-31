@@ -6,9 +6,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Ver
 
 ## [Unreleased]
 
+## [1.10.0] - 2026-12-31 (Pre-release)
+
+Completes **M10.2 App Shell and Navigation**: every page has its own title, breadcrumbs show where you are, the mobile menu works by keyboard, and all labs share one layout. No address changed (closes #244).
+
 ### Added
 
-- Every page is now described once, in one list that the sidebar, browser tests, and later page titles and breadcrumbs share. Type checking rejects links to pages that don't exist, and tests fail if the list and the real pages differ (#255).
+- Every page is now described once, in one list that the sidebar, page titles, breadcrumbs, and browser tests share. Type checking rejects links to pages that don't exist, and tests fail if the list and the real pages differ (#255).
 - Every page has its own title and description, so tabs, history, bookmarks, and screen readers can tell them apart (#256).
 - Search engines get a sitemap, a robots file, and one preferred address for each lab that opens at two (#256).
 - Nested pages show breadcrumbs in the top bar, with links to the levels above (#258).
