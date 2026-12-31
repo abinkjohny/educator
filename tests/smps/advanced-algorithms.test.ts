@@ -75,6 +75,46 @@ describe("M8 AO* & Goal Stack Planning (Blocks World)", () => {
     expect(costFlip.result.solutionNodes).toEqual(["A", "C", "F", "D", "G"]);
   });
 
+  it("shows the engine's costs in the worked example of AO*", () => {
+    const [preset] = AND_OR_PRESETS;
+    const { inputLabel, steps, finalAnswer } = aoStarDefinition.metadata.workedExample;
+    const trace = aoStarDefinition.run(preset);
+    const expansions = trace.steps.filter(({ label }) => label.startsWith("Expand"));
+    expect(steps!.rows).toHaveLength(expansions.length);
+
+    const [throughB, throughCAndD] = preset.nodes[0].connectors;
+    steps!.rows.forEach(([step, newCost, viaB, viaCAndD, costOfA], i) => {
+      const { label, state } = expansions[i];
+      const { costs } = state;
+      expect(label).toMatch(new RegExp(`^${step}\\b`));
+      expect(viaB).toBe(`${throughB.cost} + ${costs.B} = ${throughB.cost + costs.B}`);
+      expect(viaCAndD).toBe(
+        `${throughCAndD.cost} + ${costs.C} + ${costs.D} = ${throughCAndD.cost + costs.C + costs.D}`,
+      );
+      expect(costOfA).toMatch(new RegExp(`^${state.rootCost}, `));
+      expect(costOfA.includes("solved")).toBe(state.solved.includes("A"));
+      if (costOfA.includes("through")) {
+        const names = { [throughB.id]: "B", [throughCAndD.id]: "C and D" };
+        expect(costOfA).toBe(`${state.rootCost}, through ${names[state.markedConnector.A]}`);
+      }
+
+      const node = preset.nodes.find(({ id }) => id === step.at(-1))!;
+      if (node.id !== "A") {
+        const [{ cost, targets }] = node.connectors;
+        expect(newCost).toBe(`${node.id} = ${cost} + ${costs[targets[0]]} = ${costs[node.id]}`);
+      }
+    });
+
+    // The input lists everything that is needed to follow the steps by hand.
+    for (const { id, terminal, heuristic, connectors } of preset.nodes) {
+      if (id !== "A") expect(inputLabel.split(terminal ? "End nodes" : "Estimates")[1]).toContain(`${id} ${heuristic}`);
+      for (const { targets, cost } of connectors) {
+        expect(inputLabel).toContain(`${id} to ${targets.join(" and ")} (${cost})`);
+      }
+    }
+    expect(finalAnswer).toContain(`Total cost ${trace.result.rootCost}.`);
+  });
+
   it("generates STRIPS-verified Blocks World plans across all scenarios", () => {
     for (const preset of BLOCKS_WORLD_PRESETS) {
       const trace = goalStackPlanningDefinition.run(preset);

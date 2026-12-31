@@ -5,7 +5,7 @@ import type { TraceTableColumn } from "@/components/engine/trace-table";
 import { useTracePlayback } from "@/components/engine/use-trace-playback";
 import { AlgorithmNav, type AlgorithmNavItem } from "@/components/labs/algorithm-nav";
 import { LabLayout, LabPage } from "@/components/labs/lab-layout";
-import { LabStudyTabs } from "@/components/labs/lab-study-tabs";
+import { LabStudyTabs, type LabStudyTabsProps } from "@/components/labs/lab-study-tabs";
 import { AndOrGraphVisualizer } from "@/components/labs/smps/advanced/and-or-graph-visualizer";
 import { BlocksWorldVisualizer } from "@/components/labs/smps/advanced/blocks-world-visualizer";
 import { SmpsTrackNav } from "@/components/labs/smps/smps-track-nav";
@@ -105,7 +105,7 @@ function BlocksWorldView() {
   const metadata = goalStackPlanningDefinition.metadata;
 
   return (
-    <PlanningLab metadata={metadata}>
+    <PlanningLab metadata={metadata} hide={["worked-example"]}>
       <LabLayout
         name={metadata.name}
         steps={trace.steps}
@@ -139,9 +139,11 @@ function BlocksWorldView() {
 
 function PlanningLab({
   metadata,
+  hide,
   children,
 }: {
   metadata: PlanningMetadata;
+  hide?: LabStudyTabsProps["hide"];
   children: ReactNode;
 }) {
   return (
@@ -165,7 +167,7 @@ function PlanningLab({
       <LabStudyTabs
         metadata={metadata}
         pythonFile={`${metadata.slug.replaceAll("-", "_")}.py`}
-        hide={["worked-example"]}
+        hide={hide}
         compact
       />
     </LabPage>

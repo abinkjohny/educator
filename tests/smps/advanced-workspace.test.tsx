@@ -47,6 +47,11 @@ describe("M8 Advanced SMPS workspaces", () => {
     expect(screen.getByRole("img", { name: /AND-OR graph Cost-Flipping/i })).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Next step" }));
     expect(screen.getAllByText(/flip root plan|Expand B/i).length).toBeGreaterThanOrEqual(1);
+
+    await user.click(screen.getByRole("tab", { name: "Worked Example" }));
+    const example = screen.getByRole("table", { name: "Steps of the worked example" });
+    expect(within(example).getAllByRole("row")).toHaveLength(5);
+    expect(within(example).getByText("7, through C and D")).toBeInTheDocument();
     unmount();
 
     wrap(<PlanningWorkspace slug="goal-stack-planning" />);
