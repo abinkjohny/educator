@@ -48,7 +48,7 @@ educator/
 │   └── ...                # theme, learning-mode, cn
 ├── public/brand/          # Preserved educator_icon.svg & educator_logo.svg
 ├── styles/
-│   ├── tokens.css         # Base brand, type, spacing, radii & motion tokens
+│   ├── tokens.css         # Fonts, radii & motion tokens
 │   └── themes/            # light.css, dark.css, visualization.css
 ├── e2e/                   # Playwright journeys, phone layout & axe checks
 ├── tests/                 # Vitest + React Testing Library + WCAG contrast tests
@@ -70,7 +70,7 @@ educator/
 - **TypeScript `^5`** with `strict: true`
 - **Tailwind CSS `4.3.3`** via `@tailwindcss/turbopack`
 - **Lucide React `^1.96.0`** for icons
-- State lives in React state and context. Zustand is installed but not used, and [#262](https://github.com/abinkjohny/educator/issues/262) removes it
+- State lives in React state and context, without a state library
 
 ## Engineering Principles
 
