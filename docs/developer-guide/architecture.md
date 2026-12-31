@@ -23,10 +23,10 @@ educator/
 │   ├── labs/prep/         # Pen & Paper, Practice/Matrix, Flashcards, Glossary UI
 │   ├── labs/shell/        # Sandboxed terminal, composer, VFS tree viewer, missions
 │   ├── labs/smps/         # Path Search, TSP/Local Search, Adversarial, AO*/Planning, CSP
-│   ├── learning/          # LearningModeProvider & LearningModeSwitcher
+│   ├── learning/          # LearningModeProvider, LearningModeSwitcher & ModeText
 │   ├── marketing/         # Public homepage sections, SiteHeader & SiteFooter
 │   ├── math/              # Theme-aware KaTeX MathFormula renderer
-│   ├── shell/             # AppShell & TrackPlaceholder
+│   ├── shell/             # AppShell, Breadcrumbs, PageHeader & TrackPlaceholder
 │   ├── theme/             # ThemeProvider, ThemeSwitcher, ThemeToggle
 │   └── ui/                # Semantic-token UI primitives
 ├── docs/                  # Zensical User Guide & Developer Guide

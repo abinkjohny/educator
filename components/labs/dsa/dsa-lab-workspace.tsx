@@ -10,7 +10,8 @@ import { ArrayBarVisualizer } from "@/components/labs/dsa/array-bar-visualizer";
 import { BinarySearchVisualizer } from "@/components/labs/dsa/binary-search-visualizer";
 import { PracticeQuiz } from "@/components/labs/dsa/practice-quiz";
 import { useLearningMode } from "@/components/learning/learning-mode-provider";
-import { LearningModeSwitcher } from "@/components/learning/learning-mode-switcher";
+import { ModeText } from "@/components/learning/mode-text";
+import { PageHeader } from "@/components/shell/page-header";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -358,9 +359,9 @@ function MetadataTabs({ metadata }: { metadata: DsaAlgorithmMetadata }) {
 
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <div className="space-y-2 rounded-lg border border-border bg-surface-muted p-3">
-              <h4 className="text-xs font-semibold uppercase tracking-wide text-foreground">
+              <h3 className="text-xs font-semibold uppercase tracking-wide text-foreground">
                 Common Exam Mistakes
-              </h4>
+              </h3>
               <ul className="list-disc space-y-1 pl-4 text-xs text-foreground-secondary">
                 {metadata.exam.commonMistakes.map((item) => (
                   <li key={item}>{item}</li>
@@ -369,9 +370,9 @@ function MetadataTabs({ metadata }: { metadata: DsaAlgorithmMetadata }) {
             </div>
 
             <div className="space-y-2 rounded-lg border border-border bg-surface-muted p-3">
-              <h4 className="text-xs font-semibold uppercase tracking-wide text-foreground">
+              <h3 className="text-xs font-semibold uppercase tracking-wide text-foreground">
                 Guarantees &amp; Applications
-              </h4>
+              </h3>
               {metadata.completeness ? (
                 <p className="text-xs text-foreground-secondary">
                   <strong>Complete:</strong>{" "}
@@ -437,7 +438,6 @@ function MetadataTabs({ metadata }: { metadata: DsaAlgorithmMetadata }) {
 
 export function DsaLabWorkspace({ slug }: DsaLabWorkspaceProps) {
   const entry = getDsaAlgorithmBySlug(slug);
-  const { mode } = useLearningMode();
   const initialValues = getDefaultValuesForSlug(slug);
 
   const [values, setValues] = useState<number[]>(initialValues);
@@ -506,19 +506,12 @@ export function DsaLabWorkspace({ slug }: DsaLabWorkspaceProps) {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div className="space-y-2">
-          <h1 className="text-3xl font-bold tracking-tight text-foreground">
-            {metadata.name}
-          </h1>
-          <p className="max-w-3xl text-sm leading-relaxed text-muted sm:text-base">
-            {mode === "everyday"
-              ? metadata.everyday.summary
-              : metadata.exam.formalDefinition}
-          </p>
-        </div>
-        <LearningModeSwitcher />
-      </div>
+      <PageHeader
+        title={metadata.name}
+        summary={
+          <ModeText everyday={metadata.everyday.summary} exam={metadata.exam.formalDefinition} />
+        }
+      />
 
       <nav
         aria-label="DSA algorithms"

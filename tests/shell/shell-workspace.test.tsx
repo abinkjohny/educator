@@ -3,12 +3,14 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it } from "vitest";
 import { ShellWorkspace } from "@/components/labs/shell/shell-workspace";
 import { LearningModeProvider } from "@/components/learning/learning-mode-provider";
+import { LearningModeSwitcher } from "@/components/learning/learning-mode-switcher";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 
 function renderShell() {
   return render(
     <ThemeProvider>
       <LearningModeProvider>
+        <LearningModeSwitcher />
         <ShellWorkspace />
       </LearningModeProvider>
     </ThemeProvider>,

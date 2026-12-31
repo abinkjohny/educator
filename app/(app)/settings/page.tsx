@@ -1,4 +1,5 @@
 import { LearningModeSwitcher } from "@/components/learning/learning-mode-switcher";
+import { PageHeader } from "@/components/shell/page-header";
 import { ThemeSwitcher } from "@/components/theme/theme-switcher";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import {
@@ -16,15 +17,10 @@ export const metadata = pageMetadata("/settings");
 export default function SettingsPage() {
   return (
     <div className="space-y-6">
-      <div className="space-y-2">
-        <h1 className="text-3xl font-bold tracking-tight text-foreground">
-          Settings
-        </h1>
-        <p className="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
-          Preferences are stored locally in your browser with no account
-          required and sync across open tabs where supported.
-        </p>
-      </div>
+      <PageHeader
+        title="Settings"
+        summary="Preferences are stored locally in your browser with no account required and sync across open tabs where supported."
+      />
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <Card>

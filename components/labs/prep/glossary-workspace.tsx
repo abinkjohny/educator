@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useLearningMode } from "@/components/learning/learning-mode-provider";
-import { LearningModeSwitcher } from "@/components/learning/learning-mode-switcher";
+import { PageHeader } from "@/components/shell/page-header";
 import { Badge } from "@/components/ui/badge";
 import {
   Card,
@@ -36,17 +36,10 @@ export function GlossaryWorkspace() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div className="space-y-2">
-          <h1 className="text-3xl font-bold tracking-tight text-foreground">
-            Computer Science Glossary
-          </h1>
-          <p className="max-w-3xl text-sm leading-relaxed text-muted sm:text-base">
-            Every key term pairs a plain-English Everyday intuition with a crisp formal definition ready for exams and interviews.
-          </p>
-        </div>
-        <LearningModeSwitcher />
-      </div>
+      <PageHeader
+        title="Computer Science Glossary"
+        summary="Every key term pairs a plain-English Everyday intuition with a crisp formal definition ready for exams and interviews."
+      />
 
       <Card>
         <CardContent className="flex flex-wrap items-end gap-3 p-4">
@@ -95,6 +88,9 @@ export function GlossaryWorkspace() {
                   <Badge variant="neutral">{item.track.toUpperCase()}</Badge>
                 </div>
                 <CardDescription>
+                  <span className="font-semibold text-foreground">
+                    {mode === "everyday" ? "Everyday: " : "Formal: "}
+                  </span>
                   {mode === "everyday" ? item.everyday : item.formal}
                 </CardDescription>
               </CardHeader>

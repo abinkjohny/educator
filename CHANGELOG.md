@@ -16,11 +16,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Ver
 ### Changed
 
 - The browser remembers a collapsed sidebar, and it is already collapsed when the next page appears (#257).
+- Labs no longer repeat the Everyday / Exam switch from the top bar. Text that depends on it now has a badge with the current mode (#259).
 
 ### Fixed
 
 - The sidebar stays in view while a long page scrolls (#257).
 - The menu on small screens now keeps keyboard focus inside, stops the page behind it from scrolling, and returns focus to the menu button when it closes. It also closes when the window becomes wide enough for the sidebar (#257).
+- Headings no longer skip a level, so screen reader users can move through a page by its headings (#259).
 
 ## [1.9.0] - 2026-12-30 (Pre-release)
 

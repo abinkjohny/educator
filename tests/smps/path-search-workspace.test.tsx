@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it } from "vitest";
 import { PathSearchWorkspace } from "@/components/labs/smps/path-search/path-search-workspace";
 import { LearningModeProvider } from "@/components/learning/learning-mode-provider";
+import { LearningModeSwitcher } from "@/components/learning/learning-mode-switcher";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import type { SearchAlgorithmSlug } from "@/lib/algorithms/smps/path-search/types";
 
@@ -10,6 +11,7 @@ function renderWorkspace(slug: SearchAlgorithmSlug) {
   return render(
     <ThemeProvider>
       <LearningModeProvider>
+        <LearningModeSwitcher />
         <PathSearchWorkspace key={slug} slug={slug} />
       </LearningModeProvider>
     </ThemeProvider>,

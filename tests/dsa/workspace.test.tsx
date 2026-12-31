@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it } from "vitest";
 import { DsaLabWorkspace } from "@/components/labs/dsa/dsa-lab-workspace";
 import { LearningModeProvider } from "@/components/learning/learning-mode-provider";
+import { LearningModeSwitcher } from "@/components/learning/learning-mode-switcher";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import type { DsaAlgorithmSlug } from "@/lib/algorithms/dsa/types";
 
@@ -10,6 +11,7 @@ function renderWorkspace(slug: DsaAlgorithmSlug) {
   return render(
     <ThemeProvider>
       <LearningModeProvider>
+        <LearningModeSwitcher />
         <DsaLabWorkspace key={slug} slug={slug} />
       </LearningModeProvider>
     </ThemeProvider>,

@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { LocalSearchWorkspace } from "@/components/labs/smps/optimization/local-search-workspace";
 import { TspWorkspace } from "@/components/labs/smps/optimization/tsp-workspace";
 import { LearningModeProvider } from "@/components/learning/learning-mode-provider";
+import { LearningModeSwitcher } from "@/components/learning/learning-mode-switcher";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import type { LocalSearchSlug } from "@/lib/algorithms/smps/optimization/local-search";
 import { TSP_PRESETS, type TspSolverSlug } from "@/lib/algorithms/smps/optimization/tsp";
@@ -12,6 +13,7 @@ function renderTsp(slug: TspSolverSlug) {
   return render(
     <ThemeProvider>
       <LearningModeProvider>
+        <LearningModeSwitcher />
         <TspWorkspace key={slug} slug={slug} />
       </LearningModeProvider>
     </ThemeProvider>,
@@ -22,6 +24,7 @@ function renderLocal(slug: LocalSearchSlug) {
   return render(
     <ThemeProvider>
       <LearningModeProvider>
+        <LearningModeSwitcher />
         <LocalSearchWorkspace key={slug} slug={slug} />
       </LearningModeProvider>
     </ThemeProvider>,

@@ -78,7 +78,7 @@ export function TracksSection() {
                     {status === "ready" ? "Ready" : `Planned · ${milestone}`}
                   </Badge>
                 </div>
-                <CardTitle className="pt-2">{title}</CardTitle>
+                <CardTitle level={3} className="pt-2">{title}</CardTitle>
                 <CardDescription>{summary}</CardDescription>
               </CardHeader>
               <CardContent className="mt-auto pt-3">

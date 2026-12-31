@@ -25,7 +25,7 @@ export function ModeComparisonSection() {
               <div className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-accent-subtle text-accent-text">
                 <BookOpen className="h-4 w-4" aria-hidden="true" />
               </div>
-              <CardTitle className="pt-2">Everyday Mode</CardTitle>
+              <CardTitle level={3} className="pt-2">Everyday Mode</CardTitle>
             </CardHeader>
             <CardContent className="space-y-3 text-sm text-foreground-secondary">
               <p>
@@ -45,7 +45,7 @@ export function ModeComparisonSection() {
               <div className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-primary-subtle text-primary-text">
                 <GraduationCap className="h-4 w-4" aria-hidden="true" />
               </div>
-              <CardTitle className="pt-2">Exam / Interview Mode</CardTitle>
+              <CardTitle level={3} className="pt-2">Exam / Interview Mode</CardTitle>
             </CardHeader>
             <CardContent className="space-y-3 text-sm text-foreground-secondary">
               <p>

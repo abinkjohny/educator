@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowLeft, ExternalLink } from "lucide-react";
+import { PageHeader } from "@/components/shell/page-header";
 import {
   Card,
   CardContent,
@@ -30,14 +31,10 @@ export function TrackPlaceholder({
 }: TrackPlaceholderProps) {
   return (
     <div className="space-y-6">
-      <div className="space-y-2">
-        <h1 className="text-3xl font-bold tracking-tight text-foreground">
-          {title}
-        </h1>
-        <p className="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
-          {summary}
-        </p>
-      </div>
+      <PageHeader
+        title={title}
+        summary={summary}
+      />
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <Card>
