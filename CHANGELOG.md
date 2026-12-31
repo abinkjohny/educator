@@ -22,6 +22,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Ver
 - Labs no longer repeat the Everyday / Exam switch from the top bar. Text that depends on it now has a badge with the current mode (#259).
 - All labs share one page layout and one set of study tabs, so a fix to them reaches every lab. They look the same as before (#261).
 - `bun run lint` rejects code in `lib/` that imports from `components/` or `app/` (#261).
+- Pages no longer show milestone codes or technical terms such as "M3 engine". Pages that aren't ready yet say **Coming soon** (#262).
 
 ### Fixed
 
@@ -29,6 +30,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Ver
 - The menu on small screens now keeps keyboard focus inside, stops the page behind it from scrolling, and returns focus to the menu button when it closes. It also closes when the window becomes wide enough for the sidebar (#257).
 - Headings no longer skip a level, so screen reader users can move through a page by its headings (#259).
 - Unknown labs answer with status 404, not 200 (#260).
+- Explanations no longer show stray asterisks around words (#262).
+
+### Removed
+
+- Unused parts: the `zustand` and `@types/katex` packages, five images from the project template, and 37 design tokens (#262).
 
 ## [1.9.0] - 2026-12-30 (Pre-release)
 

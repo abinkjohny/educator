@@ -12,19 +12,19 @@ educator is split into two seamless areas sharing the same appearance mode (`Lig
 
 All 11 workspace routes share a collapsible desktop sidebar, responsive tablet/mobile drawer, skip-to-content link, and consistent top-bar controls:
 
-| Route | Purpose | Milestone |
-|---|---|---|
-| `/dashboard` | Hub linking every track, prep tool, and settings | M2 (Ready) |
-| `/dsa` | Sorting algorithms & Binary Search (`/dsa/[algorithm]`) | M4 (Ready) |
-| `/daa` | Complexity, Greedy, DP, Backtracking & Master Theorem (`/daa/[topic]`) | M5 (Ready) |
-| `/smps` | Path search (9 algos, M6), TSP & Local Search (`/smps/optimization/**`, M7), and Minimax, Alpha-Beta, AO*, Blocks World & CSP (`/smps/advanced/**`, M8) | M6–M8 (Ready) |
-| `/shell` | Safe virtual Linux terminal simulator (composer, tree viewer, 6 guided missions) | M9 (Ready) |
-| `/pen-and-paper` | Hand-solved trace tables & reveal-next-step practice | M10 (Ready) |
-| `/practice` | Quizzes, 33-algorithm revision matrix & read-only Python templates | M10 (Ready) |
-| `/flashcards` | Active-recall flashcards & missed-card queue | M10 (Ready) |
-| `/glossary` | Paired formal & beginner CS definitions | M10 (Ready) |
-| `/progress` | Guest-first local persistence overview | M11 (Planned) |
-| `/settings` | Live Appearance Mode, Explanation Depth & Design System preview | M2 (Ready) |
+| Route | Purpose |
+|---|---|
+| `/dashboard` | Hub linking every track, prep tool, and settings |
+| `/dsa` | Sorting algorithms & Binary Search (`/dsa/[algorithm]`) |
+| `/daa` | Complexity, Greedy, DP, Backtracking & Master Theorem (`/daa/[topic]`) |
+| `/smps` | Path search (9 algorithms), TSP & Local Search (`/smps/optimization/**`), and Minimax, Alpha-Beta, AO*, Blocks World & CSP (`/smps/advanced/**`) |
+| `/shell` | Safe virtual Linux terminal simulator (composer, tree viewer, 6 guided missions) |
+| `/pen-and-paper` | Hand-solved trace tables & reveal-next-step practice |
+| `/practice` | Quizzes, 33-algorithm revision matrix & read-only Python templates |
+| `/flashcards` | Active-recall flashcards & missed-card queue |
+| `/glossary` | Paired formal & beginner CS definitions |
+| `/progress` | Coming soon: your completed labs, quiz results, and flashcards |
+| `/settings` | Appearance mode and explanation depth, with a live preview |
 
 ### Sidebar and Menu
 

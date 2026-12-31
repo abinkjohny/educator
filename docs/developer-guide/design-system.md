@@ -15,7 +15,7 @@ To preserve the original SVG files byte-for-byte while supporting dark mode, `co
 
 ```mermaid
 flowchart LR
-  Tokens["styles/tokens.css\n(Brand, Type, Space, Motion)"] --> Globals["app/globals.css\n(@theme inline + @custom-variant dark)"]
+  Tokens["styles/tokens.css\n(Fonts, Radii, Motion)"] --> Globals["app/globals.css\n(@theme inline + @custom-variant dark)"]
   Light["styles/themes/light.css\n(:root / data-theme=light)"] --> Globals
   Dark["styles/themes/dark.css\n(data-theme=dark)"] --> Globals
   Viz["styles/themes/visualization.css\n(11 semantic viz states)"] --> Globals
