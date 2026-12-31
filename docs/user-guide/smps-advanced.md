@@ -6,7 +6,7 @@ The **Advanced SMPS Lab** (`/smps/advanced`) completes the university AI/SMPS cu
 
 - **Minimax (`minimax`):** Exact two-player zero-sum backup across alternating MAX (`▲`) and MIN (`▼`) plies. Evaluates every terminal leaf.
 - **Alpha-Beta Pruning (`alpha-beta`):** Tracks inherited `(alpha, beta)` bounds and skips remaining siblings whenever `alpha >= beta`, guaranteeing the exact same root score as Minimax.
-- **Presets & Editing:** Compare Classic 3-Ply Exam (`2` leaves pruned), High-Pruning Ordered (`4` pruned), and Worst-Order (`0` pruned), or edit any leaf value inline to verify root equivalence live.
+- **Presets & Editing:** Compare Classic Exam Tree (2-ply: one MAX move, then one MIN reply; `2` leaves pruned), High-Pruning Ordered (`4` pruned), and Worst-Order (`0` pruned), or edit any leaf value inline to verify root equivalence live.
 
 ## Decomposition & Planning (`/smps/advanced/planning/[algorithm]`)
 
