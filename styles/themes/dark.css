@@ -39,12 +39,10 @@
 
   /* Semantic status */
   --ed-success: #34d399;
-  --ed-success-foreground: #022c22;
   --ed-success-text: #34d399;
   --ed-success-subtle: #0a2e22;
 
   --ed-warning: #fbbf24;
-  --ed-warning-foreground: #451a03;
   --ed-warning-text: #fbbf24;
   --ed-warning-subtle: #332307;
 
@@ -54,7 +52,6 @@
   --ed-error-subtle: #381214;
 
   --ed-info: #38bdf8;
-  --ed-info-foreground: #082f49;
   --ed-info-text: #38bdf8;
   --ed-info-subtle: #0c263b;
 

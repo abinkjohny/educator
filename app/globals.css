@@ -36,12 +36,10 @@
   --color-focus-ring: var(--ed-focus-ring);
 
   --color-success: var(--ed-success);
-  --color-success-foreground: var(--ed-success-foreground);
   --color-success-text: var(--ed-success-text);
   --color-success-subtle: var(--ed-success-subtle);
 
   --color-warning: var(--ed-warning);
-  --color-warning-foreground: var(--ed-warning-foreground);
   --color-warning-text: var(--ed-warning-text);
   --color-warning-subtle: var(--ed-warning-subtle);
 
@@ -51,7 +49,6 @@
   --color-error-subtle: var(--ed-error-subtle);
 
   --color-info: var(--ed-info);
-  --color-info-foreground: var(--ed-info-foreground);
   --color-info-text: var(--ed-info-text);
   --color-info-subtle: var(--ed-info-subtle);
 
