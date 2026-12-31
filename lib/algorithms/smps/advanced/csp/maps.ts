@@ -9,7 +9,7 @@ export const CSP_MAP_PRESETS: readonly CspMapPreset[] = [
     id: "australia",
     name: "Australia (7 regions, 3 colors)",
     description:
-      "The classic Russell & Norvig map-coloring CSP (WA, NT, SA, Q, NSW, V, T) with 3 colors — Tasmania (T) is disconnected so degree and MRV shine.",
+      "The classic Russell & Norvig map-coloring CSP (WA, NT, SA, Q, NSW, V, T) with 3 colors. MRV starts with SA, which has the most neighbors (5). Tasmania (T) has none, so any color fits.",
     defaultColors: 3,
     regions: [
       { id: "WA", label: "WA", x: 16, y: 46 },
@@ -36,7 +36,7 @@ export const CSP_MAP_PRESETS: readonly CspMapPreset[] = [
     id: "ring-hub",
     name: "Hub & Rim (5 regions, 3 colors)",
     description:
-      "A central hub connected to all 4 rim nodes; with 3 colors Backtracking hits conflicts early while Forward Checking + MRV cut wasted branches.",
+      "A central hub connected to all 4 rim nodes. With 3 colors, Backtracking tries 4 colors that conflict. Forward Checking and MRV try none, because they cross those colors out first.",
     defaultColors: 3,
     regions: [
       { id: "N", label: "N", x: 50, y: 18 },

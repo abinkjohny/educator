@@ -67,7 +67,7 @@ export const TSP_PRESETS: readonly TspPreset[] = [
     id: "clustered-10",
     name: "Clustered Hubs (10 cities)",
     description:
-      "Two tight neighborhoods linked across a gap (`n = 10` exceeds exact oracle cap so solvers compete without brute-force reference).",
+      "Four small groups of cities with gaps between them. The exact answer is only computed for up to 9 cities, so here the solvers compete with each other.",
     cities: [
       { id: 0, label: "A", x: 16, y: 26 },
       { id: 1, label: "B", x: 28, y: 18 },

@@ -93,10 +93,10 @@ const METADATA: LocalSearchMetadata = {
   pythonTemplate: PYTHON_TEMPLATE,
   workedExample: {
     title: "Escaping Local Maximum Trap",
-    inputLabel: "5 seeded restarts on Local Maximum Trap",
+    inputLabel: "Local Maximum Trap (6 climbs, seed 42)",
     summary:
-      "Restart 1 climbs from x=1 and stalls at 55; subsequent seeded restarts land inside the right-hand basin and climb straight to 95.",
-    finalAnswer: "Best peak across all restarts returned.",
+      "Climb 1 starts at x=1 and stops at 55. Climb 2 starts at x=6 and stops at 55 too. Climb 3 starts at x=9, on the slope of the highest peak, and reaches 95.",
+    finalAnswer: "Best value of all climbs: 95 at x=10.",
   },
   practiceQuestions: [
     {

@@ -109,10 +109,10 @@ export const IDA_STAR_METADATA: SmpsAlgorithmMetadata = {
         threshold = t`,
   workedExample: {
     title: "Tight memory optimal search",
-    inputLabel: "Tiny Exam Grid (Manhattan heuristic)",
+    inputLabel: "Weighted Terrain Trap preset (Manhattan heuristic)",
     summary:
-      "IDA* begins at threshold = h(start) = 6 and raises the f-bound directly to the smallest exceeded score until Goal is reached optimally.",
-    finalAnswer: "Matches A*/Dijkstra optimal cost using O(bd) space",
+      "IDA* starts with threshold h(start) = 6 and finds no path within it. The smallest f above 6 is 8, so it searches again with 8, and then with 10, where it reaches Goal.",
+    finalAnswer: "Cost 10 after 3 rounds, the same as A* and Dijkstra, using O(bd) space",
   },
   practiceQuestions: [
     {

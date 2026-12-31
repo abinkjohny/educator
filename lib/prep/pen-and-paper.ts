@@ -1,4 +1,5 @@
 import {
+  ACTIVITY_PRESETS,
   activitySelectionDefinition,
   knapsack01Definition,
   KNAPSACK_PRESETS,
@@ -57,14 +58,8 @@ function buildPenAndPaperCatalog(): PenAndPaperExample[] {
     values: [8, 4, 6, 2, 5],
   });
 
-  const greedyTrace = activitySelectionDefinition.run({
-    activities: [
-      { id: "E1", start: 0, finish: 10 },
-      { id: "E2", start: 1, finish: 3 },
-      { id: "E3", start: 4, finish: 6 },
-      { id: "E4", start: 7, finish: 9 },
-    ],
-  });
+  const { activities } = ACTIVITY_PRESETS[1]; // Short-vs-Early Trap
+  const greedyTrace = activitySelectionDefinition.run({ activities });
 
   const knapPreset = KNAPSACK_PRESETS[1]; // Greedy Fails (W=6)
   const knapTrace = knapsack01Definition.run({
@@ -169,7 +164,7 @@ function buildPenAndPaperCatalog(): PenAndPaperExample[] {
         "Selects the maximum number of non-overlapping intervals by always picking the earliest finish time next.",
       analogy:
         "Booking the most talks at a conference by choosing whichever compatible talk ends soonest.",
-      problemStatement: "Schedule max non-overlapping jobs from E1[0,10), E2[1,3), E3[4,6), E4[7,9).",
+      problemStatement: `Schedule max non-overlapping jobs from ${activities.map((a) => `${a.id}[${a.start},${a.finish})`).join(", ")}.`,
       drawingInstructions: [
         "Draw a number line from 0 to 10.",
         "Plot each interval as a bar sorted by finish time (right edge).",
@@ -181,7 +176,7 @@ function buildPenAndPaperCatalog(): PenAndPaperExample[] {
       ),
       finalAnswer: `${greedyTrace.result.count} activities: [${greedyTrace.result.selectedIds.join(", ")}]`,
       commonMistakes: [
-        "Sorting by shortest duration or earliest start time instead of earliest finish time.",
+        "Sorting by shortest duration (2 jobs here) or earliest start time (1 job) instead of earliest finish time.",
       ],
       practiceQuestion: activitySelectionDefinition.metadata.practiceQuestions[0],
     },
@@ -194,7 +189,7 @@ function buildPenAndPaperCatalog(): PenAndPaperExample[] {
         "Fills a 2D table dp[i][w] deciding whether to take or skip item i under remaining capacity w.",
       analogy:
         "Packing a school bag by checking small weight limits first and reusing those best combos.",
-      problemStatement: `Maximize value for W=${knapPreset.capacity} with items A(4,5), B(3,4), C(3,4).`,
+      problemStatement: `Maximize value for W=${knapPreset.capacity} with these items (weight, value): ${knapPreset.items.map((item) => `${item.id}(${item.weight},${item.value})`).join(", ")}.`,
       drawingInstructions: [
         "Draw a grid with rows i = 0..n and columns w = 0..W.",
         "Fill row 0 and column 0 with zeros.",
@@ -206,6 +201,7 @@ function buildPenAndPaperCatalog(): PenAndPaperExample[] {
       ),
       finalAnswer: `Max value = ${knapTrace.result.maxValue} using [${knapTrace.result.selectedItemIds.join(", ")}]`,
       commonMistakes: [
+        "Taking the best value per weight first. That picks A and stops at 6.",
         "Reusing the same row (which solves Unbounded Knapsack instead of 0/1!).",
         "Thinking O(n·W) is truly polynomial in input bit size.",
       ],

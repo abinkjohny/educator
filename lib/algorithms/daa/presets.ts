@@ -13,6 +13,7 @@ export const MAX_NQUEENS = 6;
 export interface ActivityPreset {
   readonly id: string;
   readonly label: string;
+  readonly description: string;
   readonly activities: readonly ActivityItem[];
 }
 
@@ -20,6 +21,7 @@ export const ACTIVITY_PRESETS: readonly ActivityPreset[] = [
   {
     id: "classic",
     label: "Classic Exam",
+    description: "Eight activities that compete for one room. At most 3 of them fit.",
     activities: [
       { id: "A1", start: 1, finish: 4 },
       { id: "A2", start: 3, finish: 5 },
@@ -34,16 +36,21 @@ export const ACTIVITY_PRESETS: readonly ActivityPreset[] = [
   {
     id: "greedy-trap",
     label: "Short-vs-Early Trap",
+    description:
+      "Picking the earliest finish fits 3 activities. Picking the shortest first fits 2, and picking the earliest start fits 1.",
     activities: [
-      { id: "E1", start: 0, finish: 10 },
-      { id: "E2", start: 1, finish: 3 },
-      { id: "E3", start: 4, finish: 6 },
-      { id: "E4", start: 7, finish: 9 },
+      { id: "E1", start: 0, finish: 9 },
+      { id: "E2", start: 1, finish: 4 },
+      { id: "E3", start: 3, finish: 5 },
+      { id: "E4", start: 4, finish: 8 },
+      { id: "E5", start: 8, finish: 10 },
     ],
   },
   {
     id: "disjoint",
     label: "No Overlaps",
+    description:
+      "All 4 activities fit, because each one starts at the moment the one before it ends.",
     activities: [
       { id: "D1", start: 0, finish: 2 },
       { id: "D2", start: 2, finish: 4 },
@@ -54,6 +61,7 @@ export const ACTIVITY_PRESETS: readonly ActivityPreset[] = [
   {
     id: "single",
     label: "Single",
+    description: "One activity, so there is nothing to compare.",
     activities: [{ id: "S1", start: 2, finish: 5 }],
   },
 ] as const;
@@ -61,6 +69,7 @@ export const ACTIVITY_PRESETS: readonly ActivityPreset[] = [
 export interface KnapsackPreset {
   readonly id: string;
   readonly label: string;
+  readonly description: string;
   readonly capacity: number;
   readonly items: readonly KnapsackItem[];
 }
@@ -69,6 +78,8 @@ export const KNAPSACK_PRESETS: readonly KnapsackPreset[] = [
   {
     id: "classic",
     label: "Classic (W=7)",
+    description:
+      "The best value is 9. Greedy takes the best value per weight first and gets 8.",
     capacity: 7,
     items: [
       { id: "I1", weight: 1, value: 1 },
@@ -80,9 +91,11 @@ export const KNAPSACK_PRESETS: readonly KnapsackPreset[] = [
   {
     id: "greedy-fails",
     label: "Greedy Fails (W=6)",
+    description:
+      "A has the best value per weight, but it leaves no room for B or C. Greedy gets 6, and the best value is 8.",
     capacity: 6,
     items: [
-      { id: "A", weight: 4, value: 5 },
+      { id: "A", weight: 4, value: 6 },
       { id: "B", weight: 3, value: 4 },
       { id: "C", weight: 3, value: 4 },
     ],
@@ -90,6 +103,8 @@ export const KNAPSACK_PRESETS: readonly KnapsackPreset[] = [
   {
     id: "overweight",
     label: "Overweight Item",
+    description:
+      "X is worth the most, but it weighs 8 and the bag holds only 5. The best value is 14, without X.",
     capacity: 5,
     items: [
       { id: "X", weight: 8, value: 20 },
@@ -100,6 +115,7 @@ export const KNAPSACK_PRESETS: readonly KnapsackPreset[] = [
   {
     id: "zero-capacity",
     label: "Zero Capacity",
+    description: "The bag holds nothing, so the best value is 0.",
     capacity: 0,
     items: [
       { id: "A", weight: 2, value: 10 },

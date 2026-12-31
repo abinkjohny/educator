@@ -92,9 +92,9 @@ export const KNAPSACK_METADATA: DaaAlgorithmMetadata = {
     return dp[n][capacity], selected`,
   workedExample: {
     title: "Why DP beats Greedy on W=6",
-    inputLabel: "W=6, items: A(wt=4,val=5), B(wt=3,val=4), C(wt=3,val=4)",
+    inputLabel: "W=6, items: A(wt=4,val=6), B(wt=3,val=4), C(wt=3,val=4)",
     summary:
-      "Value/weight ratio favors B(1.33)=C(1.33) over A(1.25), while taking A alone leaves room for neither B nor C. DP computes dp[3][6] = max(5, 4+4) = 8.",
+      "Greedy takes A first, because its value per weight is 1.5 and that of B and C is 1.33. A leaves 2 units of room, too little for B or C, so Greedy stops at 6. DP computes dp[3][6] = max(6, 4 + 4) = 8.",
     finalAnswer: "Max value = 8 (items B, C)",
   },
   practiceQuestions: [
