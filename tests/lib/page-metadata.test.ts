@@ -25,8 +25,8 @@ describe("page metadata", () => {
     }
   });
 
-  it("is empty for an address without a page", () => {
-    expect(pageMetadata("/dsa/unknown")).toEqual({});
-    expect(pageMetadata("/smps/advanced/csp")).toEqual({});
+  it("says so if there is no page at the address", () => {
+    expect(pageMetadata("/dsa/unknown")).toEqual({ title: "Page not found" });
+    expect(pageMetadata("/smps/advanced/csp")).toEqual({ title: "Page not found" });
   });
 });

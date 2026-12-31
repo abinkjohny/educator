@@ -110,4 +110,37 @@ describe("M10 Exam & Interview Preparation workspaces", () => {
     await user.selectOptions(screen.getByLabelText("Glossary track filter"), "shell");
     expect(screen.getByText(/No glossary entries match/i)).toBeInTheDocument();
   });
+
+  it("offers to clear filters that match nothing, then moves focus to a filter", async () => {
+    const user = userEvent.setup();
+    const clear = async (message: string) => {
+      expect(screen.getByRole("status")).toHaveTextContent(message);
+      await user.click(screen.getByRole("button", { name: "Clear filters" }));
+      expect(screen.queryByRole("status")).not.toBeInTheDocument();
+    };
+
+    const glossary = wrap(<GlossaryWorkspace />);
+    const search = screen.getByLabelText("Search glossary terms");
+    await user.type(search, "admissible");
+    await user.selectOptions(screen.getByLabelText("Glossary track filter"), "shell");
+    await clear("No glossary entries match these filters.");
+    expect(search).toHaveFocus();
+    expect(search).toHaveValue("");
+    expect(screen.getByLabelText("Glossary track filter")).toHaveValue("all");
+    glossary.unmount();
+
+    const flashcards = wrap(<FlashcardsWorkspace />);
+    await user.click(screen.getByRole("button", { name: /Missed/ }));
+    await clear("No cards match these filters.");
+    expect(screen.getByLabelText("Flashcard track filter")).toHaveFocus();
+    expect(screen.getByText(/^Card 1 \//)).toBeInTheDocument();
+    flashcards.unmount();
+
+    wrap(<PracticeWorkspace />);
+    await user.selectOptions(screen.getByLabelText("Quiz track filter"), "shell");
+    await user.selectOptions(screen.getByLabelText("Quiz category filter"), "tracing");
+    await clear("No questions match these filters.");
+    expect(screen.getByLabelText("Quiz track filter")).toHaveFocus();
+    expect(screen.getAllByRole("group").length).toBeGreaterThan(10);
+  });
 });

@@ -12,6 +12,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Ver
 - Every page has its own title and description, so tabs, history, bookmarks, and screen readers can tell them apart (#256).
 - Search engines get a sitemap, a robots file, and one preferred address for each lab that opens at two (#256).
 - Nested pages show breadcrumbs in the top bar, with links to the levels above (#258).
+- Unknown addresses show a **Page not found** page with the sidebar and links to each track (#260).
+- If a page crashes, a message with **Try again** takes its place, and the sidebar keeps working (#260).
+- Glossary, flashcard, and quiz filters that match nothing offer **Clear filters**. The quiz page was blank before (#260).
 
 ### Changed
 
@@ -23,6 +26,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Ver
 - The sidebar stays in view while a long page scrolls (#257).
 - The menu on small screens now keeps keyboard focus inside, stops the page behind it from scrolling, and returns focus to the menu button when it closes. It also closes when the window becomes wide enough for the sidebar (#257).
 - Headings no longer skip a level, so screen reader users can move through a page by its headings (#259).
+- Unknown labs answer with status 404, not 200 (#260).
 
 ## [1.9.0] - 2026-12-30 (Pre-release)
 
