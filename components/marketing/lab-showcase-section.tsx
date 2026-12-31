@@ -1,27 +1,21 @@
-import { Badge } from "@/components/ui/badge";
-
 const LAB_PREVIEW = [
   {
     title: "Path Search Race",
-    milestone: "M6",
     detail:
       "Compare BFS, DFS, DB-DFS, DFID, Dijkstra, Greedy Best-First, A*, Weighted A*, and IDA* on editable grids with OPEN, CLOSED, and path counts.",
   },
   {
     title: "TSP & Local Search",
-    milestone: "M7",
     detail:
       "Experiment with Nearest Neighbor, 2-Opt, Simulated Annealing, Genetic Algorithm (OX), Ant Colony Optimization, Hill Climbing, and Tabu Search.",
   },
   {
     title: "Adversarial, Planning & CSP",
-    milestone: "M8",
     detail:
       "Inspect Minimax, Alpha-Beta pruning cuts, AO* AND-OR graphs, Blocks World goal stacks, and Map Coloring with Forward Checking and MRV.",
   },
   {
     title: "Sandboxed Shell Missions",
-    milestone: "M9",
     detail:
       "Compose safe virtual commands with pipes and redirection inside a strict parser allowlist — never touching the host operating system.",
   },
@@ -48,9 +42,8 @@ export function LabShowcaseSection() {
             Every visual state has one consistent meaning
           </h2>
           <p className="text-sm leading-relaxed text-muted sm:text-base">
-            Consistent semantic tokens paired with text labels, borders, and
-            patterns ensure colour is never the only carrier of meaning across
-            labs.
+            Each state also has a text label, a border, or a pattern, so you
+            never have to rely on colour alone.
           </p>
         </div>
 
@@ -69,12 +62,7 @@ export function LabShowcaseSection() {
               key={lab.title}
               className="rounded-xl border border-border bg-background p-5 space-y-2"
             >
-              <div className="flex items-center justify-between gap-2">
-                <h3 className="text-base font-semibold text-foreground">
-                  {lab.title}
-                </h3>
-                <Badge variant="neutral">{lab.milestone}</Badge>
-              </div>
+              <h3 className="text-base font-semibold text-foreground">{lab.title}</h3>
               <p className="text-sm leading-relaxed text-muted">{lab.detail}</p>
             </div>
           ))}

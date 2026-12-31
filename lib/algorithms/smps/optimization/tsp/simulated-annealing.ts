@@ -80,7 +80,7 @@ const METADATA: TspMetadata = {
     formalDefinition:
       "A probabilistic trajectory metaheuristic that proposes a neighbor tour (here via 2-opt reversal), always accepts improving moves (Delta <= 0), and accepts worsening moves (Delta > 0) with Metropolis probability P = exp(-Delta / T) while decreasing T according to a cooling schedule.",
     properties: [
-      "Reproducible when driven by a seeded PRNG (`createSeededRng`).",
+      "Reproducible when the random numbers come from a seed.",
       "Tracks best-so-far tour separately because current tour may temporarily worsen.",
       "High T favors exploration; low T behaves like randomized hill climbing (exploitation).",
       "Asymptotically optimal only under impractical logarithmic cooling schedules.",

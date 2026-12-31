@@ -45,7 +45,7 @@ export const GREEDY_BFS_METADATA: SmpsAlgorithmMetadata = {
   supportsWeight: false,
   everyday: {
     summary:
-      "Always sprint toward whichever square *looks* closest to Goal, ignoring how far you already walked or how expensive the path is.",
+      "Always sprint toward whichever square looks closest to Goal, ignoring how far you already walked or how expensive the path is.",
     analogy:
       "Like walking straight toward a landmark skyscraper without checking for a river or fence — super fast in an open park, easily fooled by dead ends.",
   },

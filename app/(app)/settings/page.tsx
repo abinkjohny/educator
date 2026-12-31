@@ -40,7 +40,7 @@ export default function SettingsPage() {
           <CardHeader>
             <CardTitle>Explanation Depth</CardTitle>
             <CardDescription>
-              Default reading mode used across previews and upcoming labs.
+              How labs and study pages explain things: in plain words, or as in an exam.
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -51,10 +51,9 @@ export default function SettingsPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Design System Preview</CardTitle>
+          <CardTitle>Preview</CardTitle>
           <CardDescription>
-            Live M1 semantic UI primitives rendered with the active appearance
-            mode.
+            See how buttons, forms, code, and tables look with your settings.
           </CardDescription>
         </CardHeader>
         <CardContent>

@@ -134,7 +134,7 @@ export function PenAndPaperWorkspace() {
         <CardHeader>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <CardTitle>Engine-Aligned Trace Table</CardTitle>
+              <CardTitle>Trace Table</CardTitle>
               <CardDescription>
                 Showing {visibleCount} / {example.rows.length} steps generated directly from live execution.
               </CardDescription>

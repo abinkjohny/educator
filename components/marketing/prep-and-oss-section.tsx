@@ -19,16 +19,15 @@ export function PrepAndOssSection() {
               Pen &amp; Paper Worked Examples
             </h2>
             <p className="text-sm leading-relaxed text-muted">
-              University exams are still solved by hand. Planned for Milestone
-              M10, every major algorithm pairs live execution with reveal-next-step
-              trace tables, hide-and-practice drills, boxed answers, drawing
-              guides, and common mistake callouts.
+              University exams are still solved by hand. Reveal a trace table
+              step by step or hide it to practise, then compare your work with
+              drawing guides, final answers, and common mistakes.
             </p>
             <Link
               href="/pen-and-paper"
               className="inline-flex items-center gap-1.5 text-sm font-medium text-primary-text hover:underline"
             >
-              <span>Explore Pen &amp; Paper roadmap</span>
+              <span>Open Pen &amp; Paper</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
@@ -50,7 +49,7 @@ export function PrepAndOssSection() {
               href="/practice"
               className="inline-flex items-center gap-1.5 text-sm font-medium text-primary-text hover:underline"
             >
-              <span>Explore Prep roadmap</span>
+              <span>Open practice quizzes</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>

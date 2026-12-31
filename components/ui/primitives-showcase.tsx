@@ -74,7 +74,7 @@ export function PrimitivesShowcase() {
         </label>
       </div>
 
-      <Progress value={68} label="Design system foundation" />
+      <Progress value={68} label="Sample progress" />
 
       <Tabs
         ariaLabel="Explanation preview"
@@ -121,11 +121,11 @@ export function PrimitivesShowcase() {
       <Dialog
         open={dialogOpen}
         onClose={() => setDialogOpen(false)}
-        title="Accessible Native Dialog"
+        title="Sample Dialog"
       >
         <p className="mb-4">
-          This dialog uses the browser&apos;s native <code>&lt;dialog&gt;</code>{" "}
-          element and semantic theme tokens for both light and dark modes.
+          Dialogs follow your appearance setting too. Close this one with the
+          button or the Escape key.
         </p>
         <Button onClick={() => setDialogOpen(false)}>Close</Button>
       </Dialog>

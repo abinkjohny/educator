@@ -7,18 +7,16 @@ export default function ProgressPage() {
   return (
     <TrackPlaceholder
       title="Learning Progress"
-      milestone="M11"
       issueNumber={39}
-      summary="Guest-first local persistence (versioned IndexedDB storage abstraction) tracking completed modules, quiz results, and flashcard state."
+      summary="This page isn't ready yet. It will show your completed labs, quiz results, and flashcards."
       plannedTopics={[
-        "Completed modules & streak overview",
-        "Quiz scores & topic review",
-        "Flashcard mastery state",
-        "Local export & reset controls",
-        "Deferred optional WorkOS AuthKit boundary",
+        "Completed labs and your streak",
+        "Quiz scores and topics to review",
+        "Flashcards you know, and those to repeat",
+        "Export or delete your data",
       ]}
-      everydayNote="Keep your learning progress saved privately in your browser — no account required."
-      examNote="Clean versioned storage abstraction keeps guest access mandatory even if optional cloud sync is approved later."
+      everydayNote="Your progress stays private in your browser. You don't need an account."
+      examNote="See at a glance which topics to revise before an exam or interview."
     />
   );
 }

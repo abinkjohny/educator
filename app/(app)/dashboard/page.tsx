@@ -35,7 +35,7 @@ export default function DashboardPage() {
                     <Icon className="h-4 w-4" aria-hidden="true" />
                   </span>
                   <Badge variant={item.status === "ready" ? "success" : "neutral"}>
-                    {item.status === "ready" ? "Ready" : item.milestone}
+                    {item.status === "ready" ? "Ready" : "Coming soon"}
                   </Badge>
                 </div>
                 <CardTitle className="pt-2">{item.label}</CardTitle>
