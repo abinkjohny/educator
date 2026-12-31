@@ -104,11 +104,11 @@ def greedy_best_first(grid, start, goal, h_fn):
                 heapq.heappush(pq, (h_fn(nbr, goal), nbr))
     return []`,
   workedExample: {
-    title: "Pulled into a C-shaped trap",
+    title: "Pulled into a dead end",
     inputLabel: "Greedy Detour Trap preset (Manhattan heuristic)",
     summary:
-      "Greedy walks straight into the pocket facing Goal because h(n) keeps dropping — then must back out around the wall, producing extra expansions compared to open maps.",
-    finalAnswer: "Finds Goal (not guaranteed optimal)",
+      "h(n) falls from 6 at Start to 4 at (2, 2), so Greedy walks into the pocket in front of the wall. It then has to go around the wall, but its path still leads through the pocket: 16 steps. A* also counts the steps so far and finds a path with 12.",
+    finalAnswer: "Cost 16, while the best path costs 12 (A*)",
   },
   practiceQuestions: [
     {

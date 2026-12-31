@@ -232,14 +232,15 @@ export const SEARCH_GRID_PRESETS: readonly SearchGridPreset[] = [
   {
     id: "detour-trap",
     label: "Greedy Detour Trap",
-    description: "C-shaped wall pulls Greedy Best-First into a dead end before escaping.",
+    description:
+      "A wall hides the goal. Greedy Best-First walks into the pocket in front of it and ends with cost 16, while A* finds the best path, cost 12.",
     defaultDepthLimit: 14,
     grid: {
       rows: 6,
       cols: 7,
-      start: { row: 2, col: 1 },
-      goal: { row: 2, col: 5 },
-      walls: ["1,3", "2,3", "3,3", "1,2", "3,2"],
+      start: { row: 2, col: 0 },
+      goal: { row: 2, col: 6 },
+      walls: ["0,3", "1,3", "2,3", "3,3", "4,3", "4,2", "2,1"],
       weights: {},
     },
   },

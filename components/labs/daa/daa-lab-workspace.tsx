@@ -176,6 +176,10 @@ function GreedyLabPanel() {
                 </Button>
               ))}
             </div>
+            <p className="text-sm text-foreground-secondary">
+              {ACTIVITY_PRESETS.find((preset) => preset.activities === activities)?.description ??
+                "Your own activities."}
+            </p>
             <form onSubmit={handleApply} className="flex flex-col gap-3 sm:flex-row">
               <Input
                 value={rawInput}
@@ -243,8 +247,7 @@ function KnapsackLabPanel() {
           <CardHeader>
             <CardTitle>Knapsack Presets</CardTitle>
             <CardDescription>
-              Compare classic DP optimization, a case where Greedy fails, overweight
-              items, and zero capacity.
+              {preset.description}
             </CardDescription>
           </CardHeader>
           <CardContent className="flex flex-wrap gap-2">
