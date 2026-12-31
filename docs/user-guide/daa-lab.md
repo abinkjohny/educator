@@ -12,6 +12,16 @@ The **DAA Learning Lab** (`/daa`) covers asymptotic complexity analysis, three f
 | Backtracking: N-Queens | `/daa/backtracking` | Interactive `1×1` to `6×6` chessboard, conflict pruning, backtracks, unsatisfiability proof for `n=2, 3`, exact counts |
 | Master Theorem Solver | `/daa/master-theorem` | `T(n) = aT(n/b) + Θ(n^d log^k n)`, Cases 1–3 + extended Case 2, regularity check, non-applicable gap example |
 
+## Presets that Show Why a Rule Fails
+
+In the Greedy and Knapsack labs, a short text says what the chosen preset shows. Two presets are built to defeat a rule that sounds right:
+
+| Preset | Rule that sounds right | Result | Best result |
+|---|---|---|---|
+| **Short-vs-Early Trap** (Greedy) | Shortest activity first | 2 activities | 3, with the earliest finish first |
+| **Short-vs-Early Trap** (Greedy) | Earliest start first | 1 activity | 3, with the earliest finish first |
+| **Greedy Fails (W=6)** (Knapsack) | Best value per weight first | Value 6 | Value 8 |
+
 ## Mathematical Caveats Emphasized
 
 - **Pseudo-polynomial DP:** 0/1 Knapsack runs in `O(n·W)`, which depends on the numeric value of capacity `W` — exponential in `W`'s binary encoding length.

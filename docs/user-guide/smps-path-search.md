@@ -19,7 +19,7 @@ The **SMPS Path Search Lab** (`/smps` and `/smps/path-search/[algorithm]`) imple
 ## Interactive Controls
 
 - **Editable grid:** Toggle **Walls** (`WALL`), **Heavy Terrain (`w=3`)**, or move **Start (`S`)** / **Goal (`G`)** using pointer or keyboard (`Enter`/`Space`).
-- **Curated presets:** *Classic Maze*, *Weighted Terrain Trap* (BFS picks cost 16 vs Dijkstra/A*/IDA* cost 10), *Open Field*, *Greedy Detour Trap*, *Unreachable Goal*, and *Tiny Exam Grid*.
+- **Curated presets:** *Classic Maze*, *Weighted Terrain Trap* (BFS picks cost 16 vs Dijkstra/A*/IDA* cost 10), *Open Field*, *Greedy Detour Trap* (Greedy Best-First ends with cost 16, A* with 12), *Unreachable Goal*, and *Tiny Exam Grid*.
 - **Heuristics:** *Manhattan (L1)*, *Euclidean (L2)*, *Chebyshev (L∞)*, and *Zero (h = 0)* — all admissible & consistent on 4-directional grids with cost `>= 1`.
 - **Parameters:** Adjust DB-DFS depth limit `L`, Weighted A* factor `w` (`1.0`–`5.0`), and optional cell `f`-score overlay.
 - **Algorithm Race:** Runs all 9 real algorithm definitions on the active grid to compare Outcome, Path Cost, Hops, Expanded Nodes, Max Frontier, and Trace Steps side by side.
