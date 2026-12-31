@@ -126,7 +126,7 @@ export const NQUEENS_METADATA: DaaAlgorithmMetadata = {
       prompt: "Which board sizes below have ZERO valid N-Queens solutions?",
       options: [
         { label: "n = 1 and n = 4", explanation: "n=1 has 1 solution; n=4 has 2 solutions." },
-        { label: "n = 2 and n = 3", explanation: "Correct: every queen on a 2×2 or 3×3 board attacks every remaining square." },
+        { label: "n = 2 and n = 3", explanation: "Correct: on 2×2, any queen attacks every other square. On 3×3, a corner or edge queen leaves only two free squares, and those attack each other. A center queen leaves none. So at most two queens fit." },
         { label: "n = 5 only", explanation: "n=5 has 10 valid solutions." },
         { label: "n = 6 only", explanation: "n=6 has 4 valid solutions." },
       ],

@@ -65,7 +65,16 @@ describe("DAA lab workspace", () => {
     expect(
       screen.getByText("Case 3 (Root-heavy)", { selector: "span" }),
     ).toBeInTheDocument();
-    expect(screen.getByText(/Regularity check holds/i)).toBeInTheDocument();
+    expect(screen.getByText(/2 \/ 2² = 0\.5 < 1, so it holds/)).toBeInTheDocument();
+    expect(screen.queryByText(/Close to the boundary/)).not.toBeInTheDocument();
+
+    for (const [name, value] of [["a", "3"], ["d", "1.585"]]) {
+      const input = screen.getByLabelText(`Parameter ${name}`);
+      await user.clear(input);
+      await user.type(input, value);
+    }
+    await user.click(screen.getByRole("button", { name: "Solve" }));
+    expect(screen.getByText(/enter 1\.5849625007 to get Case 2/)).toBeInTheDocument();
 
     const inputB = screen.getByLabelText("Parameter b");
     await user.clear(inputB);
