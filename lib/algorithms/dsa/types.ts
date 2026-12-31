@@ -18,6 +18,18 @@ export interface SortingMetrics {
   readonly writes: number;
 }
 
+/** Values that a sort keeps outside the array, so it can overwrite their slots. */
+export interface HeldValues {
+  readonly name: "Left" | "Right" | "Key";
+  readonly values: readonly number[];
+  /** The array slot that the first value belongs below. */
+  readonly startIndex: number;
+  /** How many values, from the front, are already back in the array. */
+  readonly used: number;
+  /** Whether this step compares the first value that isn't back yet. */
+  readonly comparing: boolean;
+}
+
 export interface SortingState {
   readonly array: readonly number[];
   /** Indices currently being compared or operated on. */
@@ -30,8 +42,10 @@ export interface SortingState {
   readonly frontierRange?: readonly [number, number];
   /** Optional active pivot index (quick sort). */
   readonly pivotIndex?: number;
-  /** Optional active key index/value note (insertion sort). */
-  readonly keyIndex?: number;
+  /** Set by sorts that hold values outside the array, also while they hold none. */
+  readonly held?: readonly HeldValues[];
+  /** Slots that show an old value. The value itself is in `held` or in another slot. */
+  readonly staleIndices?: readonly number[];
   readonly metrics: SortingMetrics;
 }
 

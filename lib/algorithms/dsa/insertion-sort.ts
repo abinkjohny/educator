@@ -138,6 +138,7 @@ export const insertionSortDefinition: AlgorithmDefinition<
           activeIndices: [],
           swappedIndices: [],
           sortedIndices: n === 1 ? [0] : [],
+          held: [],
           metrics: { comparisons, writes },
         },
         explanation: {
@@ -162,6 +163,7 @@ export const insertionSortDefinition: AlgorithmDefinition<
         activeIndices: [],
         swappedIndices: [],
         sortedIndices: [0],
+        held: [],
         metrics: { comparisons, writes },
       },
       explanation: {
@@ -176,6 +178,13 @@ export const insertionSortDefinition: AlgorithmDefinition<
       const key = arr[i];
       let j = i - 1;
 
+      /** The key is held outside the array, so its slot is free. A shift moves the free slot left. */
+      const holdKey = (freeSlot: number, comparing = false) => ({
+        sortedIndices: prefixIndices(i + 1).filter((index) => index !== freeSlot),
+        held: [{ name: "Key", values: [key], startIndex: freeSlot, used: 0, comparing } as const],
+        staleIndices: [freeSlot],
+      });
+
       builder.record({
         kind: "assign",
         label: `Pick key = ${key}`,
@@ -183,8 +192,7 @@ export const insertionSortDefinition: AlgorithmDefinition<
           array: [...arr],
           activeIndices: [i],
           swappedIndices: [],
-          sortedIndices: prefixIndices(i),
-          keyIndex: i,
+          ...holdKey(i),
           metrics: { comparisons, writes },
         },
         explanation: {
@@ -205,8 +213,7 @@ export const insertionSortDefinition: AlgorithmDefinition<
             array: [...arr],
             activeIndices: [j],
             swappedIndices: [],
-            sortedIndices: prefixIndices(i),
-            keyIndex: i,
+            ...holdKey(j + 1, true),
             metrics: { comparisons, writes },
           },
           explanation: {
@@ -231,7 +238,7 @@ export const insertionSortDefinition: AlgorithmDefinition<
             array: [...arr],
             activeIndices: [],
             swappedIndices: [j + 1],
-            sortedIndices: prefixIndices(i),
+            ...holdKey(j),
             metrics: { comparisons, writes },
           },
           explanation: {
@@ -254,6 +261,7 @@ export const insertionSortDefinition: AlgorithmDefinition<
           activeIndices: [],
           swappedIndices: [j + 1],
           sortedIndices: prefixIndices(i + 1),
+          held: [{ name: "Key", values: [key], startIndex: j + 1, used: 1, comparing: false }],
           metrics: { comparisons, writes },
         },
         explanation: {
@@ -273,6 +281,7 @@ export const insertionSortDefinition: AlgorithmDefinition<
         activeIndices: [],
         swappedIndices: [],
         sortedIndices: prefixIndices(n),
+        held: [],
         metrics: { comparisons, writes },
       },
       explanation: {

@@ -60,6 +60,39 @@ describe("DSA lab workspace", () => {
     expect(screen.getByRole("alert")).toHaveTextContent(/not a valid integer/i);
   });
 
+  it.each([
+    ["bubble-sort", "Bubble Sort"],
+    ["insertion-sort", "Insertion Sort"],
+    ["merge-sort", "Merge Sort"],
+    ["quick-sort", "Quick Sort"],
+  ] as const)("shows the compared values as the current ones in %s", async (slug, name) => {
+    const user = userEvent.setup();
+    renderWorkspace(slug);
+    const input = screen.getByLabelText("Custom array input");
+    await user.clear(input);
+    await user.type(input, "5, 3, 8, 1");
+    await user.click(screen.getByRole("button", { name: "Apply" }));
+
+    const picture = screen.getByRole("region", { name: `${name} visualization` });
+    const table = screen.getByRole("table", { name: `${name} execution trace` });
+    const next = screen.getByRole("button", { name: "Next step" });
+    let comparisons = 0;
+    while (!next.hasAttribute("disabled")) {
+      await user.click(next);
+      const step = table.querySelector("tr[aria-current]")?.textContent ?? "";
+      const named = step.match(/Compare (-?\d+)(?: and | > | <= )(-?\d+)/);
+      if (!named) continue;
+      comparisons += 1;
+      const lit = within(picture)
+        .getAllByRole("listitem")
+        .map((item) => item.getAttribute("aria-label") ?? "")
+        .filter((label) => /, (current|pivot)$/i.test(label))
+        .map((label) => label.replace(/^Index \d+, value /, "").split(",")[0]);
+      expect(lit).toEqual(named.slice(1));
+    }
+    expect(comparisons).toBeGreaterThan(3);
+  });
+
   it("renders worked example, read-only Python template, and practice quiz feedback", async () => {
     const user = userEvent.setup();
     renderWorkspace("merge-sort");
