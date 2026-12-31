@@ -68,6 +68,7 @@ Components in `components/ui/` consume semantic Tailwind tokens exclusively (enf
 - `ScrollArea` (scroll container that is a named tab stop while its content does not fit)
 - `Progress` (`role="progressbar"`, `tabular-nums`)
 - `CodeBlock` (light/dark tokens + copy button with safe clipboard fallback)
+- `EmptyState` (message and **Clear filters** button, for a list whose filters match nothing)
 - `Dialog` (native HTML `<dialog>` with built-in focus trapping and Escape handling)
 
 ## Page Header and Headings
@@ -87,6 +88,18 @@ Start every app page with `PageHeader` from `components/shell/`. It has the page
 - **Text that depends on the mode:** use `ModeText` from `components/learning/`. It adds a badge with the current mode, so learners can see why the text changed. For a longer block, put one `ModeBadge` above it.
 - **Mode switch:** don't add one to a page. The top bar has it, or the strip below it on small screens.
 - **Heading levels:** go down one level at a time. The browser tests check this on every page.
+
+## When Something Goes Wrong
+
+| Situation | What learners see | File |
+|---|---|---|
+| Unknown lab, such as `/dsa/unknown` | **Page not found**, with the sidebar and links to each track | `app/(app)/not-found.tsx` |
+| Address without any route | The same page | `app/not-found.tsx` |
+| A page crashes while rendering | **Something went wrong**, with **Try again**. The sidebar keeps working, and the error is logged to the console | `app/(app)/error.tsx` |
+| Filters match nothing | `EmptyState` with **Clear filters** | The page itself |
+
+- Next.js sends both not-found pages along with every page, so keep them small.
+- `EmptyState` disappears when the filters are cleared. Move focus to a filter in `onClear`, so keyboard users don't lose their place.
 
 ## Responsive Layout
 

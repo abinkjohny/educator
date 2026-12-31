@@ -183,9 +183,9 @@ export function AppShell({ crumbs, children }: AppShellProps) {
               <span className="truncate text-sm font-semibold text-foreground sm:text-base">
                 {trail[0].label}
               </span>
-            ) : (
+            ) : trail.length > 0 ? (
               <Breadcrumbs trail={trail} pathname={pathname} />
-            )}
+            ) : null}
           </div>
 
           <div className="flex shrink-0 items-center gap-2">

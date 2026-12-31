@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { ModeText } from "@/components/learning/mode-text";
 import { PageHeader } from "@/components/shell/page-header";
 import { Badge } from "@/components/ui/badge";
@@ -14,6 +14,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { CodeBlock } from "@/components/ui/code-block";
+import { EmptyState } from "@/components/ui/empty-state";
 import { Select } from "@/components/ui/select";
 import {
   Table,
@@ -33,6 +34,7 @@ import { cn } from "@/lib/cn";
 
 export function PracticeWorkspace() {
   const [trackFilter, setTrackFilter] = useState("all");
+  const trackRef = useRef<HTMLSelectElement>(null);
   const [categoryFilter, setCategoryFilter] = useState("all");
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [matrixTrack, setMatrixTrack] = useState("all");
@@ -71,6 +73,7 @@ export function PracticeWorkspace() {
               <label className="space-y-1 text-xs font-medium text-foreground">
                 Track
                 <Select
+                  ref={trackRef}
                   aria-label="Quiz track filter"
                   value={trackFilter}
                   onChange={(e) => setTrackFilter(e.target.value)}
@@ -109,6 +112,17 @@ export function PracticeWorkspace() {
             </div>
           </div>
 
+          {filteredQuestions.length === 0 ? (
+            <EmptyState
+              onClear={() => {
+                setTrackFilter("all");
+                setCategoryFilter("all");
+                trackRef.current?.focus();
+              }}
+            >
+              No questions match these filters.
+            </EmptyState>
+          ) : null}
           <div className="space-y-4">
             {filteredQuestions.map((question, idx) => {
               const pick = answers[question.id];

@@ -59,6 +59,7 @@ The command builds the app and serves it on port `3100`. To skip the build while
 
 | File | What it checks |
 |---|---|
+| `e2e/errors.spec.ts` | Unknown addresses answer 404 and keep the sidebar, and a crashed lab can start again |
 | `e2e/journeys.spec.ts` | Playing a trace, saving a shell file, using a lab with **Tab** and **Space** only, reloading in the dark theme, and dragging and adding TSP cities |
 | `e2e/pages.spec.ts` | Every page: no sideways scrolling, cut-off breadcrumbs, or second mode switch from 320 px to 1280 px, no console errors, no links to missing pages, and no critical or serious [axe](https://github.com/dequelabs/axe-core) issue or skipped heading level in either theme |
 | `e2e/shell.spec.ts` | The sidebar stays in view and stays collapsed after a reload, the menu keeps focus and scrolling to itself, and breadcrumbs lead back up |

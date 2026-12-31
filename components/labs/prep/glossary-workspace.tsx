@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { useLearningMode } from "@/components/learning/learning-mode-provider";
 import { PageHeader } from "@/components/shell/page-header";
 import { Badge } from "@/components/ui/badge";
@@ -12,6 +12,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { EmptyState } from "@/components/ui/empty-state";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
 import { GLOSSARY_TERMS } from "@/lib/prep";
@@ -20,6 +21,7 @@ export function GlossaryWorkspace() {
   const { mode } = useLearningMode();
   const [query, setQuery] = useState("");
   const [track, setTrack] = useState("all");
+  const searchRef = useRef<HTMLInputElement>(null);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -46,6 +48,7 @@ export function GlossaryWorkspace() {
           <label className="min-w-[220px] flex-1 space-y-1 text-xs font-medium text-foreground">
             Search terms
             <Input
+              ref={searchRef}
               aria-label="Search glossary terms"
               placeholder="e.g. heuristic, pruning, stable, pipe..."
               value={query}
@@ -73,11 +76,15 @@ export function GlossaryWorkspace() {
       </Card>
 
       {filtered.length === 0 ? (
-        <Card>
-          <CardContent className="p-8 text-center text-sm text-muted">
-            No glossary entries match &ldquo;{query}&rdquo;.
-          </CardContent>
-        </Card>
+        <EmptyState
+          onClear={() => {
+            setQuery("");
+            setTrack("all");
+            searchRef.current?.focus();
+          }}
+        >
+          No glossary entries match these filters.
+        </EmptyState>
       ) : (
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
           {filtered.map((item) => (

@@ -22,10 +22,10 @@ function titleOf(entry: PageEntry): string {
   return isShared && group ? `${entry.label} (${group.label})` : entry.label;
 }
 
-/** Title, description, and canonical link of a page. Empty if there is no such page. */
+/** Title, description, and canonical link of a page. An unknown address only gets a title. */
 export function pageMetadata(path: string): Metadata {
   const entry = PAGES.find((candidate) => candidate.path === path);
-  if (!entry?.hasPage) return {};
+  if (!entry?.hasPage) return { title: "Page not found" };
   return {
     title: path === "/" ? { absolute: SITE_TITLE } : titleOf(entry),
     description: shorten(entry.description),

@@ -57,6 +57,12 @@ describe("application shell", () => {
     expect(within(screen.getByRole("banner")).getByText("DSA")).toBeInTheDocument();
   });
 
+  it("has no breadcrumbs at an address outside every track", () => {
+    address.current = "/unknown";
+    renderShell();
+    expect(screen.queryByRole("navigation", { name: "Breadcrumb" })).not.toBeInTheDocument();
+  });
+
   it("links the levels above a nested page, except those without a page", () => {
     address.current = "/smps/optimization/tsp/two-opt";
     renderShell();

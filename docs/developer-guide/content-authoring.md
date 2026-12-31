@@ -21,6 +21,8 @@ Every algorithm lab in **educator** separates pure execution logic from React UI
 
 ## Adding a Page
 
+Pages in `app/(app)/` are built ahead of time. The build fails if one needs data from the request, such as cookies (`ensureStatic` in `app/(app)/layout.tsx`).
+
 Every page is described once, and `lib/pages.ts` puts the full list together:
 
 | Page | Where to describe it |

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useEffectEvent, useMemo, useState } from "react";
+import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
 import { useLearningMode } from "@/components/learning/learning-mode-provider";
 import { ModeBadge } from "@/components/learning/mode-text";
 import { PageHeader } from "@/components/shell/page-header";
@@ -14,6 +14,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { EmptyState } from "@/components/ui/empty-state";
 import { Progress } from "@/components/ui/progress";
 import { Select } from "@/components/ui/select";
 import {
@@ -33,6 +34,7 @@ export function FlashcardsWorkspace() {
     createInitialDeckState(),
   );
   const [track, setTrack] = useState("all");
+  const trackRef = useRef<HTMLSelectElement>(null);
   const [missedOnly, setMissedOnly] = useState(false);
   const [index, setIndex] = useState(0);
   const [revealed, setRevealed] = useState(false);
@@ -100,6 +102,7 @@ export function FlashcardsWorkspace() {
             <label className="w-40 space-y-1 text-xs font-medium text-foreground">
               Track
               <Select
+                ref={trackRef}
                 aria-label="Flashcard track filter"
                 value={track}
                 onChange={(e) => {
@@ -238,11 +241,15 @@ export function FlashcardsWorkspace() {
           </CardContent>
         </Card>
       ) : (
-        <Card>
-          <CardContent className="p-8 text-center text-sm text-muted">
-            No cards match the current filter. Toggle off <strong>Missed / Review Again</strong> or choose another track.
-          </CardContent>
-        </Card>
+        <EmptyState
+          onClear={() => {
+            setTrack("all");
+            setMissedOnly(false);
+            trackRef.current?.focus();
+          }}
+        >
+          No cards match these filters.
+        </EmptyState>
       )}
     </div>
   );
