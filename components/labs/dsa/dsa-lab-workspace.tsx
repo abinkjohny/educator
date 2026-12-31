@@ -4,7 +4,7 @@ import { useMemo, useState, type FormEvent } from "react";
 import type { TraceTableColumn } from "@/components/engine/trace-table";
 import { useTracePlayback } from "@/components/engine/use-trace-playback";
 import { AlgorithmNav, type AlgorithmNavItem } from "@/components/labs/algorithm-nav";
-import { ArrayBarVisualizer } from "@/components/labs/dsa/array-bar-visualizer";
+import { ArrayBarVisualizer, type BarMark } from "@/components/labs/dsa/array-bar-visualizer";
 import { BinarySearchVisualizer } from "@/components/labs/dsa/binary-search-visualizer";
 import { LabLayout, LabPage } from "@/components/labs/lab-layout";
 import { ComplexityTable, LabStudyTabs, PlainList } from "@/components/labs/lab-study-tabs";
@@ -41,6 +41,25 @@ const DSA_NAV: readonly AlgorithmNavItem[] = DSA_ALGORITHMS.map(({ slug, definit
   href: `/dsa/${slug}`,
 }));
 
+interface SortView {
+  readonly legend: readonly BarMark[];
+  readonly note?: string;
+}
+
+/** How the picture explains each sort. */
+const SORT_VIEWS: Record<Exclude<DsaAlgorithmSlug, "binary-search">, SortView> = {
+  "bubble-sort": { legend: ["CUR", "SWAP", "RNG", "OK"] },
+  "insertion-sort": {
+    legend: ["CUR", "NEW", "OLD", "OK"],
+    note: "The key waits outside the array while larger values move one slot to the right. The dashed bar is the slot that is free for the next value.",
+  },
+  "merge-sort": {
+    legend: ["CUR", "NEW", "OLD", "RNG", "OK"],
+    note: "A merge first copies both halves to Left and Right. It then compares the first value left in each copy and writes the smaller one back into the array. Dashed bars are old values that the merge will overwrite.",
+  },
+  "quick-sort": { legend: ["CUR", "SWAP", "PIV", "RNG", "OK"] },
+};
+
 const SORTING_COLUMNS: readonly TraceTableColumn<SortingState>[] = [
   {
     id: "label",
@@ -53,6 +72,11 @@ const SORTING_COLUMNS: readonly TraceTableColumn<SortingState>[] = [
     render: (step) => (
       <span className="tabular-nums font-mono text-foreground-secondary">
         [{step.state.array.join(", ")}]
+        {step.state.held?.map(({ name, values, used }) => (
+          <span key={name} className="block text-muted">
+            {name}: {values.slice(used).join(", ") || "none left"}
+          </span>
+        ))}
       </span>
     ),
   },
@@ -95,9 +119,11 @@ function getDefaultValuesForSlug(slug: DsaAlgorithmSlug): number[] {
 function SortingLabPanel({
   definition,
   values,
+  view,
 }: {
   definition: SortingAlgorithmDefinition;
   values: readonly number[];
+  view: SortView;
 }) {
   const trace = useMemo(() => definition.run({ values }), [definition, values]);
   const playback = useTracePlayback(trace.steps);
@@ -117,6 +143,8 @@ function SortingLabPanel({
         visual={
           <ArrayBarVisualizer
             state={currentStep.state}
+            legend={view.legend}
+            note={view.note}
             label={`${definition.metadata.name} visualization`}
             isComplete={currentStep.isComplete}
           />
@@ -364,7 +392,11 @@ export function DsaLabWorkspace({ slug }: DsaLabWorkspaceProps) {
       </Card>
 
       {entry.category === "sorting" ? (
-        <SortingLabPanel definition={entry.definition} values={values} />
+        <SortingLabPanel
+          definition={entry.definition}
+          values={values}
+          view={SORT_VIEWS[entry.slug]}
+        />
       ) : (
         <BinarySearchLabPanel
           definition={entry.definition}

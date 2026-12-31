@@ -130,6 +130,57 @@ describe("DSA sorting algorithms correctness and invariants", () => {
   });
 });
 
+describe("what each sorting step shows", () => {
+  // Fixed seed, so a failure can be repeated.
+  let seed = 263;
+  const random = (limit: number) => {
+    seed = (seed * 1103515245 + 12345) % 2147483648;
+    return Math.floor((seed / 2147483648) * limit);
+  };
+  const arrays = Array.from({ length: 1000 }, () =>
+    Array.from({ length: random(MAX_DSA_ARRAY_LENGTH + 1) }, () => random(199) - 99),
+  );
+
+  for (const algorithm of SORTING_ALGORITHMS) {
+    it(`${algorithm.metadata.name} highlights the values that it compares`, () => {
+      let comparisons = 0;
+      for (const values of arrays) {
+        for (const { kind, label, state } of algorithm.run({ values }).steps) {
+          if (kind !== "compare") continue;
+          comparisons += 1;
+          const highlighted = [
+            ...state.activeIndices.map((index) => state.array[index]),
+            ...(state.held ?? [])
+              .filter(({ comparing }) => comparing)
+              .map((held) => held.values[held.used]),
+            ...(state.pivotIndex === undefined ? [] : [state.array[state.pivotIndex]]),
+          ];
+          const named = label.match(/-?\d+/g)?.map(Number);
+          if (String(highlighted) !== String(named)) {
+            expect.fail(`[${values}]: "${label}" highlights ${highlighted.join(" and ")}`);
+          }
+        }
+      }
+      expect(comparisons).toBeGreaterThan(10_000);
+    });
+
+    it(`${algorithm.metadata.name} always shows every value exactly once`, () => {
+      const sorted = (values: readonly number[]) => String([...values].sort((a, b) => a - b));
+      for (const values of arrays) {
+        for (const { label, state } of algorithm.run({ values }).steps) {
+          const shown = [
+            ...state.array.filter((_, index) => !state.staleIndices?.includes(index)),
+            ...(state.held ?? []).flatMap((held) => held.values.slice(held.used)),
+          ];
+          if (sorted(shown) !== sorted(values)) {
+            expect.fail(`[${values}]: "${label}" shows ${shown.join(", ")}`);
+          }
+        }
+      }
+    });
+  }
+});
+
 describe("Binary Search correctness, validation, and invariants", () => {
   const sorted = [-20, -4, 0, 6, 9, 15, 29];
 

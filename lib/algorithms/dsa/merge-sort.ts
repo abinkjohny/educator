@@ -149,6 +149,7 @@ export const mergeSortDefinition: AlgorithmDefinition<
           activeIndices: [],
           swappedIndices: [],
           sortedIndices: n === 1 ? [0] : [],
+          held: [],
           metrics: { comparisons, writes },
         },
         explanation: {
@@ -174,6 +175,7 @@ export const mergeSortDefinition: AlgorithmDefinition<
         swappedIndices: [],
         sortedIndices: [],
         frontierRange: [0, n - 1],
+        held: [],
         metrics: { comparisons, writes },
       },
       explanation: {
@@ -188,49 +190,67 @@ export const mergeSortDefinition: AlgorithmDefinition<
       const left = arr.slice(lo, mid + 1);
       const right = arr.slice(mid + 1, hi + 1);
       const isFinalMerge = lo === 0 && hi === n - 1;
+      /** Next unused value in each copy, and the next slot to write. */
+      let i = 0;
+      let j = 0;
+      let k = lo;
+
+      const snapshot = (step: { comparing?: boolean; written?: number }): SortingState => ({
+        array: [...arr],
+        activeIndices: [],
+        swappedIndices: step.written === undefined ? [] : [step.written],
+        sortedIndices: isFinalMerge ? allIndices(k) : [],
+        frontierRange: [lo, hi],
+        held: [
+          { name: "Left", values: left, startIndex: lo, used: i, comparing: step.comparing ?? false },
+          {
+            name: "Right",
+            values: right,
+            startIndex: mid + 1,
+            used: j,
+            comparing: step.comparing ?? false,
+          },
+        ],
+        staleIndices: allIndices(hi + 1).slice(k),
+        metrics: { comparisons, writes },
+      });
+
+      const write = (value: number): number => {
+        const slot = k;
+        arr[slot] = value;
+        k += 1;
+        writes += 1;
+        return slot;
+      };
 
       builder.record({
         kind: "assign",
         label: `Prepare merge [${lo}..${mid}] + [${mid + 1}..${hi}]`,
-        state: {
-          array: [...arr],
-          activeIndices: [],
-          swappedIndices: [],
-          sortedIndices: [],
-          frontierRange: [lo, hi],
-          metrics: { comparisons, writes },
-        },
+        state: snapshot({}),
         explanation: {
-          everyday: `Zip together the sorted left slice [${left.join(", ")}] and right slice [${right.join(", ")}].`,
+          everyday: `Copy the sorted left slice [${left.join(", ")}] and right slice [${right.join(", ")}], then zip the copies together.`,
           exam: `Copy left=arr[${lo}..${mid}] (len=${left.length}) and right=arr[${mid + 1}..${hi}] (len=${right.length}).`,
         },
         pseudocodeLine: 6,
         highlights: ["frontier"],
       });
 
-      let i = 0;
-      let j = 0;
-      let k = lo;
-
       while (i < left.length && j < right.length) {
         comparisons += 1;
         const takeLeft = left[i] <= right[j];
+        const leftRest = left.slice(i).join(", ");
+        const rightRest = right.slice(j).join(", ");
         builder.record({
           kind: "compare",
           label: `Compare ${left[i]} and ${right[j]}`,
-          state: {
-            array: [...arr],
-            activeIndices: [lo + i, mid + 1 + j],
-            swappedIndices: [],
-            sortedIndices: [],
-            frontierRange: [lo, hi],
-            metrics: { comparisons, writes },
-          },
+          state: snapshot({ comparing: true }),
           explanation: {
-            everyday: takeLeft
-              ? `${left[i]} <= ${right[j]}, so pick ${left[i]} from the left half next.`
-              : `${right[j]} < ${left[i]}, so pick ${right[j]} from the right half next.`,
-            exam: `Compare left[${i}] (${left[i]}) <= right[${j}] (${right[j]}): ${String(takeLeft)} (<= preserves stability).`,
+            everyday: `Left [${leftRest}], right [${rightRest}]. ${
+              takeLeft
+                ? `${left[i]} <= ${right[j]}, so pick ${left[i]} from the left half next.`
+                : `${right[j]} < ${left[i]}, so pick ${right[j]} from the right half next.`
+            }`,
+            exam: `Compare left[${i}] (${left[i]}) <= right[${j}] (${right[j]}): ${String(takeLeft)} (<= preserves stability). Remaining: left [${leftRest}], right [${rightRest}].`,
           },
           pseudocodeLine: 7,
           highlights: ["current", "frontier"],
@@ -242,78 +262,53 @@ export const mergeSortDefinition: AlgorithmDefinition<
         } else {
           j += 1;
         }
-        arr[k] = chosen;
-        writes += 1;
+        const slot = write(chosen);
 
         builder.record({
           kind: "update",
-          label: `Write ${chosen} to index ${k}`,
-          state: {
-            array: [...arr],
-            activeIndices: [],
-            swappedIndices: [k],
-            sortedIndices: isFinalMerge ? Array.from({ length: k + 1 }, (_, idx) => idx) : [],
-            frontierRange: [lo, hi],
-            metrics: { comparisons, writes },
-          },
+          label: `Write ${chosen} to index ${slot}`,
+          state: snapshot({ written: slot }),
           explanation: {
-            everyday: `Place ${chosen} into slot ${k} of the merged slice.`,
-            exam: `arr[${k}] = ${chosen} (writes=${writes}).`,
+            everyday: `Place ${chosen} into slot ${slot} of the merged slice.`,
+            exam: `arr[${slot}] = ${chosen} (writes=${writes}).`,
           },
           pseudocodeLine: 8,
           highlights: [isFinalMerge ? "visited" : "frontier"],
         });
-        k += 1;
       }
 
       while (i < left.length) {
-        arr[k] = left[i];
-        writes += 1;
+        const value = left[i];
+        i += 1;
+        const slot = write(value);
         builder.record({
           kind: "update",
-          label: `Copy leftover ${left[i]} to index ${k}`,
-          state: {
-            array: [...arr],
-            activeIndices: [],
-            swappedIndices: [k],
-            sortedIndices: isFinalMerge ? Array.from({ length: k + 1 }, (_, idx) => idx) : [],
-            frontierRange: [lo, hi],
-            metrics: { comparisons, writes },
-          },
+          label: `Copy leftover ${value} to index ${slot}`,
+          state: snapshot({ written: slot }),
           explanation: {
-            everyday: `Right half is empty, so copy remaining left value ${left[i]} to slot ${k}.`,
-            exam: `Drain left[${i}] (${left[i]}) -> arr[${k}].`,
+            everyday: `Right half is empty, so copy remaining left value ${value} to slot ${slot}.`,
+            exam: `Drain left[${i - 1}] (${value}) -> arr[${slot}].`,
           },
           pseudocodeLine: 9,
           highlights: [isFinalMerge ? "visited" : "frontier"],
         });
-        i += 1;
-        k += 1;
       }
 
       while (j < right.length) {
-        arr[k] = right[j];
-        writes += 1;
+        const value = right[j];
+        j += 1;
+        const slot = write(value);
         builder.record({
           kind: "update",
-          label: `Copy leftover ${right[j]} to index ${k}`,
-          state: {
-            array: [...arr],
-            activeIndices: [],
-            swappedIndices: [k],
-            sortedIndices: isFinalMerge ? Array.from({ length: k + 1 }, (_, idx) => idx) : [],
-            frontierRange: [lo, hi],
-            metrics: { comparisons, writes },
-          },
+          label: `Copy leftover ${value} to index ${slot}`,
+          state: snapshot({ written: slot }),
           explanation: {
-            everyday: `Left half is empty, so copy remaining right value ${right[j]} to slot ${k}.`,
-            exam: `Drain right[${j}] (${right[j]}) -> arr[${k}].`,
+            everyday: `Left half is empty, so copy remaining right value ${value} to slot ${slot}.`,
+            exam: `Drain right[${j - 1}] (${value}) -> arr[${slot}].`,
           },
           pseudocodeLine: 9,
           highlights: [isFinalMerge ? "visited" : "frontier"],
         });
-        j += 1;
-        k += 1;
       }
     }
 
@@ -331,6 +326,7 @@ export const mergeSortDefinition: AlgorithmDefinition<
           swappedIndices: [],
           sortedIndices: [],
           frontierRange: [lo, hi],
+          held: [],
           metrics: { comparisons, writes },
         },
         explanation: {
@@ -356,6 +352,7 @@ export const mergeSortDefinition: AlgorithmDefinition<
         activeIndices: [],
         swappedIndices: [],
         sortedIndices: allIndices(n),
+        held: [],
         metrics: { comparisons, writes },
       },
       explanation: {
