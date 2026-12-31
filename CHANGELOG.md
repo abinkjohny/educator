@@ -6,16 +6,22 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Ver
 
 ## [Unreleased]
 
+### Added
+
+- **Hidden Summit (2D)**, a landscape on which Tabu Search needs the aspiration rule to reach the highest peak (#265).
+
 ### Changed
 
 - Sorting labs have a legend that matches the marks on their bars. Slots written by Merge Sort and Insertion Sort are marked `NEW`, not `SWAP` (#263).
 - Presets in the Greedy and Knapsack labs say what they show (#264).
+- The Tabu Search lab lists forbidden directions instead of visited cells, and says for how many more moves each one stays forbidden (#265).
 
 ### Fixed
 
 - Merge Sort and Insertion Sort highlight the values that they compare. Both hold values outside the array while they overwrite it, and the bars showed whatever was left in the slots. The held values now appear below the bars, and old values are marked `OLD` (#263).
 - **Greedy Fails**, **Greedy Detour Trap**, and **Short-vs-Early Trap** now show what their names say. Before, taking the best value per weight, Greedy Best-First, and taking the shortest activity first each found the best answer there (#264).
 - The descriptions of the Australia, Hub & Rim, and Clustered Hubs presets, and the worked examples of IDA* and Random-Restart, match what the labs show (#264).
+- The aspiration rule in Tabu Search can apply. The tabu list held visited cells, which can never beat the best value so far, so the rule in the text never did anything. The list now holds recent moves (#265).
 
 ## [1.10.0] - 2026-12-31 (Pre-release)
 
