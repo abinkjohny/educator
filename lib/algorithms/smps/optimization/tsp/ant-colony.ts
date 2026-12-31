@@ -89,7 +89,7 @@ const METADATA: TspMetadata = {
     formalDefinition:
       "A swarm-intelligence metaheuristic where artificial ants construct Hamiltonian tours probabilistically using P(i->j) proportional to tau(i,j)^alpha * eta(i,j)^beta with visibility eta = 1/d(i,j). After each iteration pheromones evaporate by factor (1 - rho) and ants deposit Q / L_k symmetrically.",
     properties: [
-      "Reproducible from a numeric seed via `createSeededRng`.",
+      "Reproducible from a numeric seed.",
       "Alpha controls pheromone weight (exploitation); beta controls inverse-distance weight (greedy heuristic).",
       "Evaporation rho prevents premature lock-in on early suboptimal routes.",
       "Pheromone floor guarantees strictly positive, finite weights.",

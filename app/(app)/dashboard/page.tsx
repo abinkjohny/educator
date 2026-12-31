@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { PageHeader } from "@/components/shell/page-header";
 import { Badge } from "@/components/ui/badge";
 import {
   Card,
@@ -9,21 +10,19 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { APP_NAV_ITEMS } from "@/lib/navigation";
+import { pageMetadata } from "@/lib/page-metadata";
+
+export const metadata = pageMetadata("/dashboard");
 
 export default function DashboardPage() {
   const destinations = APP_NAV_ITEMS.filter((item) => item.href !== "/dashboard");
 
   return (
     <div className="space-y-6">
-      <div className="space-y-2">
-        <h1 className="text-3xl font-bold tracking-tight text-foreground">
-          Dashboard
-        </h1>
-        <p className="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
-          Use the sidebar to switch between interactive laboratories, revision
-          tools, and preferences. No sign-in is required.
-        </p>
-      </div>
+      <PageHeader
+        title="Dashboard"
+        summary="Use the sidebar to switch between interactive laboratories, revision tools, and preferences. No sign-in is required."
+      />
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {destinations.map((item) => {
@@ -36,7 +35,7 @@ export default function DashboardPage() {
                     <Icon className="h-4 w-4" aria-hidden="true" />
                   </span>
                   <Badge variant={item.status === "ready" ? "success" : "neutral"}>
-                    {item.status === "ready" ? "Ready" : item.milestone}
+                    {item.status === "ready" ? "Ready" : "Coming soon"}
                   </Badge>
                 </div>
                 <CardTitle className="pt-2">{item.label}</CardTitle>

@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
-import { useLearningMode } from "@/components/learning/learning-mode-provider";
-import { LearningModeSwitcher } from "@/components/learning/learning-mode-switcher";
+import { useMemo, useRef, useState } from "react";
+import { ModeText } from "@/components/learning/mode-text";
+import { PageHeader } from "@/components/shell/page-header";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -14,6 +14,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { CodeBlock } from "@/components/ui/code-block";
+import { EmptyState } from "@/components/ui/empty-state";
 import { Select } from "@/components/ui/select";
 import {
   Table,
@@ -32,8 +33,8 @@ import {
 import { cn } from "@/lib/cn";
 
 export function PracticeWorkspace() {
-  const { mode } = useLearningMode();
   const [trackFilter, setTrackFilter] = useState("all");
+  const trackRef = useRef<HTMLSelectElement>(null);
   const [categoryFilter, setCategoryFilter] = useState("all");
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [matrixTrack, setMatrixTrack] = useState("all");
@@ -72,6 +73,7 @@ export function PracticeWorkspace() {
               <label className="space-y-1 text-xs font-medium text-foreground">
                 Track
                 <Select
+                  ref={trackRef}
                   aria-label="Quiz track filter"
                   value={trackFilter}
                   onChange={(e) => setTrackFilter(e.target.value)}
@@ -110,6 +112,17 @@ export function PracticeWorkspace() {
             </div>
           </div>
 
+          {filteredQuestions.length === 0 ? (
+            <EmptyState
+              onClear={() => {
+                setTrackFilter("all");
+                setCategoryFilter("all");
+                trackRef.current?.focus();
+              }}
+            >
+              No questions match these filters.
+            </EmptyState>
+          ) : null}
           <div className="space-y-4">
             {filteredQuestions.map((question, idx) => {
               const pick = answers[question.id];
@@ -265,19 +278,15 @@ export function PracticeWorkspace() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div className="space-y-2">
-          <h1 className="text-3xl font-bold tracking-tight text-foreground">
-            Practice Quizzes &amp; Revision Matrix
-          </h1>
-          <p className="max-w-3xl text-sm leading-relaxed text-muted sm:text-base">
-            {mode === "everyday"
-              ? "Drill concepts gently with plain-English feedback for every answer choice, plus a quick cheat-sheet comparing every algorithm."
-              : "Cross-track exam/interview quiz bank, live Revision Matrix aggregated from all 33 implemented algorithms, and read-only Python templates."}
-          </p>
-        </div>
-        <LearningModeSwitcher />
-      </div>
+      <PageHeader
+        title="Practice Quizzes &amp; Revision Matrix"
+        summary={
+          <ModeText
+            everyday="Drill concepts gently with plain-English feedback for every answer choice, plus a quick cheat-sheet comparing every algorithm."
+            exam="Cross-track exam/interview quiz bank, live Revision Matrix aggregated from all 33 implemented algorithms, and read-only Python templates."
+          />
+        }
+      />
 
       <Tabs items={tabs} ariaLabel="Practice preparation sections" />
     </div>

@@ -32,7 +32,7 @@ export function InteractivePreview() {
             Live Preview · Binary Search
           </p>
           <p className="text-xs text-muted">
-            Powered by M3 engine · Target:{" "}
+            Target:{" "}
             <strong className="font-mono text-foreground">{target}</strong>
           </p>
         </div>

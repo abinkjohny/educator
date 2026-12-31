@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { useLearningMode } from "@/components/learning/learning-mode-provider";
-import { LearningModeSwitcher } from "@/components/learning/learning-mode-switcher";
+import { PageHeader } from "@/components/shell/page-header";
 import { Badge } from "@/components/ui/badge";
 import {
   Card,
@@ -12,6 +12,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { EmptyState } from "@/components/ui/empty-state";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
 import { GLOSSARY_TERMS } from "@/lib/prep";
@@ -20,6 +21,7 @@ export function GlossaryWorkspace() {
   const { mode } = useLearningMode();
   const [query, setQuery] = useState("");
   const [track, setTrack] = useState("all");
+  const searchRef = useRef<HTMLInputElement>(null);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -36,23 +38,17 @@ export function GlossaryWorkspace() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div className="space-y-2">
-          <h1 className="text-3xl font-bold tracking-tight text-foreground">
-            Computer Science Glossary
-          </h1>
-          <p className="max-w-3xl text-sm leading-relaxed text-muted sm:text-base">
-            Every key term pairs a plain-English Everyday intuition with a crisp formal definition ready for exams and interviews.
-          </p>
-        </div>
-        <LearningModeSwitcher />
-      </div>
+      <PageHeader
+        title="Computer Science Glossary"
+        summary="Every key term pairs a plain-English Everyday intuition with a crisp formal definition ready for exams and interviews."
+      />
 
       <Card>
         <CardContent className="flex flex-wrap items-end gap-3 p-4">
           <label className="min-w-[220px] flex-1 space-y-1 text-xs font-medium text-foreground">
             Search terms
             <Input
+              ref={searchRef}
               aria-label="Search glossary terms"
               placeholder="e.g. heuristic, pruning, stable, pipe..."
               value={query}
@@ -80,11 +76,15 @@ export function GlossaryWorkspace() {
       </Card>
 
       {filtered.length === 0 ? (
-        <Card>
-          <CardContent className="p-8 text-center text-sm text-muted">
-            No glossary entries match &ldquo;{query}&rdquo;.
-          </CardContent>
-        </Card>
+        <EmptyState
+          onClear={() => {
+            setQuery("");
+            setTrack("all");
+            searchRef.current?.focus();
+          }}
+        >
+          No glossary entries match these filters.
+        </EmptyState>
       ) : (
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
           {filtered.map((item) => (
@@ -95,6 +95,9 @@ export function GlossaryWorkspace() {
                   <Badge variant="neutral">{item.track.toUpperCase()}</Badge>
                 </div>
                 <CardDescription>
+                  <span className="font-semibold text-foreground">
+                    {mode === "everyday" ? "Everyday: " : "Formal: "}
+                  </span>
                   {mode === "everyday" ? item.everyday : item.formal}
                 </CardDescription>
               </CardHeader>

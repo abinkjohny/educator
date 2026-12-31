@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useEffectEvent, useMemo, useState } from "react";
+import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
 import { useLearningMode } from "@/components/learning/learning-mode-provider";
-import { LearningModeSwitcher } from "@/components/learning/learning-mode-switcher";
+import { ModeBadge } from "@/components/learning/mode-text";
+import { PageHeader } from "@/components/shell/page-header";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -13,6 +14,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { EmptyState } from "@/components/ui/empty-state";
 import { Progress } from "@/components/ui/progress";
 import { Select } from "@/components/ui/select";
 import {
@@ -32,6 +34,7 @@ export function FlashcardsWorkspace() {
     createInitialDeckState(),
   );
   const [track, setTrack] = useState("all");
+  const trackRef = useRef<HTMLSelectElement>(null);
   const [missedOnly, setMissedOnly] = useState(false);
   const [index, setIndex] = useState(0);
   const [revealed, setRevealed] = useState(false);
@@ -84,17 +87,14 @@ export function FlashcardsWorkspace() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div className="space-y-2">
-          <h1 className="text-3xl font-bold tracking-tight text-foreground">
-            Active-Recall Flashcards
-          </h1>
-          <p className="max-w-3xl text-sm leading-relaxed text-muted sm:text-base">
+      <PageHeader
+        title="Active-Recall Flashcards"
+        summary={
+          <>
             Flip cards to test memory before exams or interviews. Press <kbd className="rounded border border-border px-1 font-mono text-xs">Space</kbd> to reveal and arrow keys to step.
-          </p>
-        </div>
-        <LearningModeSwitcher />
-      </div>
+          </>
+        }
+      />
 
       <Card>
         <CardContent className="flex flex-wrap items-end justify-between gap-4 p-4">
@@ -102,6 +102,7 @@ export function FlashcardsWorkspace() {
             <label className="w-40 space-y-1 text-xs font-medium text-foreground">
               Track
               <Select
+                ref={trackRef}
                 aria-label="Flashcard track filter"
                 value={track}
                 onChange={(e) => {
@@ -185,9 +186,7 @@ export function FlashcardsWorkspace() {
           <CardContent className="space-y-4">
             {revealed ? (
               <div className="space-y-2 rounded-xl border border-primary bg-primary-subtle p-4 text-sm text-foreground">
-                <Badge variant={mode === "everyday" ? "primary" : "accent"}>
-                  {mode === "everyday" ? "Everyday" : "Exam / Interview"}
-                </Badge>
+                <ModeBadge />
                 <p className="leading-relaxed">
                   {mode === "everyday"
                     ? activeCard.everydayAnswer
@@ -242,11 +241,15 @@ export function FlashcardsWorkspace() {
           </CardContent>
         </Card>
       ) : (
-        <Card>
-          <CardContent className="p-8 text-center text-sm text-muted">
-            No cards match the current filter. Toggle off <strong>Missed / Review Again</strong> or choose another track.
-          </CardContent>
-        </Card>
+        <EmptyState
+          onClear={() => {
+            setTrack("all");
+            setMissedOnly(false);
+            trackRef.current?.focus();
+          }}
+        >
+          No cards match these filters.
+        </EmptyState>
       )}
     </div>
   );

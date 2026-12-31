@@ -223,7 +223,7 @@ export const ASTAR_METADATA: SmpsAlgorithmMetadata = {
   supportsWeight: false,
   everyday: {
     summary:
-      "Balance how far you have *already walked* (g) with a smart *estimate of what's left* (h) — optimal AND far faster than blind search.",
+      "Balance how far you have already walked (g) with a smart estimate of what's left (h) — optimal AND far faster than blind search.",
     analogy:
       "Like a smart GPS checking both miles already driven and straight-line miles still left before deciding which highway exit to inspect next.",
   },

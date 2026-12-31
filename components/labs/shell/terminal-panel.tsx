@@ -1,6 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
+import { ModeBadge } from "@/components/learning/mode-text";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -163,9 +164,7 @@ export function TerminalPanel({
         {latest ? (
           <div className="rounded-lg border border-border bg-surface p-3 text-xs">
             <div className="mb-1 flex items-center gap-2">
-              <Badge variant={mode === "everyday" ? "primary" : "accent"}>
-                {mode === "everyday" ? "Everyday" : "Exam / Interview"}
-              </Badge>
+              <ModeBadge />
               <span className="font-semibold text-foreground">Instant Explanation</span>
             </div>
             <p className="leading-relaxed text-foreground-secondary">

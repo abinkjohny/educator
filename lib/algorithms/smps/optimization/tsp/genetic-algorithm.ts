@@ -106,7 +106,7 @@ const METADATA: TspMetadata = {
     properties: [
       "OX guarantees valid permutations whenever both parents are valid permutations.",
       "Elitism guarantees monotonically non-increasing best-so-far tour length.",
-      "Reproducible from a single numeric seed via `createSeededRng`.",
+      "Reproducible from a single numeric seed.",
       "Population diversity counters premature convergence better than single-point hill climbing.",
     ],
     commonMistakes: [

@@ -1,4 +1,5 @@
 import type { PracticeQuestion } from "@/lib/algorithms/dsa/types";
+import type { PageHref } from "@/lib/navigation";
 
 export type PrepTrack = "dsa" | "daa" | "smps" | "shell";
 
@@ -21,7 +22,7 @@ export interface PenAndPaperExample {
   readonly id: string;
   readonly title: string;
   readonly track: PrepTrack;
-  readonly labHref: string;
+  readonly labHref: PageHref;
   readonly whatIsIt: string;
   readonly analogy: string;
   readonly problemStatement: string;
@@ -50,7 +51,7 @@ export interface RevisionMatrixRow {
   readonly optimality: string;
   readonly dataStructure: string;
   readonly pitfalls: string;
-  readonly labHref: string;
+  readonly labHref: PageHref;
   readonly pythonTemplate: string;
 }
 
@@ -60,7 +61,7 @@ export interface FlashcardItem {
   readonly front: string;
   readonly everydayAnswer: string;
   readonly examAnswer: string;
-  readonly labHref: string;
+  readonly labHref: PageHref;
 }
 
 export type FlashcardMark = "known" | "review_again";
@@ -75,5 +76,5 @@ export interface GlossaryTerm {
   readonly track: PrepTrack;
   readonly everyday: string;
   readonly formal: string;
-  readonly labHref: string;
+  readonly labHref: PageHref;
 }

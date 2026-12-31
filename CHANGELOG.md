@@ -6,6 +6,40 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Ver
 
 ## [Unreleased]
 
+## [1.10.0] - 2026-12-31 (Pre-release)
+
+Completes **M10.2 App Shell and Navigation**: every page has its own title, breadcrumbs show where you are, the mobile menu works by keyboard, and all labs share one layout. No address changed (closes #244).
+
+### Added
+
+- Every page is now described once, in one list that the sidebar, page titles, breadcrumbs, and browser tests share. Type checking rejects links to pages that don't exist, and tests fail if the list and the real pages differ (#255).
+- Every page has its own title and description, so tabs, history, bookmarks, and screen readers can tell them apart (#256).
+- Search engines get a sitemap, a robots file, and one preferred address for each lab that opens at two (#256).
+- Nested pages show breadcrumbs in the top bar, with links to the levels above (#258).
+- Unknown addresses show a **Page not found** page with the sidebar and links to each track (#260).
+- If a page crashes, a message with **Try again** takes its place, and the sidebar keeps working (#260).
+- Glossary, flashcard, and quiz filters that match nothing offer **Clear filters**. The quiz page was blank before (#260).
+
+### Changed
+
+- The browser remembers a collapsed sidebar, and it is already collapsed when the next page appears (#257).
+- Labs no longer repeat the Everyday / Exam switch from the top bar. Text that depends on it now has a badge with the current mode (#259).
+- All labs share one page layout and one set of study tabs, so a fix to them reaches every lab. They look the same as before (#261).
+- `bun run lint` rejects code in `lib/` that imports from `components/` or `app/` (#261).
+- Pages no longer show milestone codes or technical terms such as "M3 engine". Pages that aren't ready yet say **Coming soon** (#262).
+
+### Fixed
+
+- The sidebar stays in view while a long page scrolls (#257).
+- The menu on small screens now keeps keyboard focus inside, stops the page behind it from scrolling, and returns focus to the menu button when it closes. It also closes when the window becomes wide enough for the sidebar (#257).
+- Headings no longer skip a level, so screen reader users can move through a page by its headings (#259).
+- Unknown labs answer with status 404, not 200 (#260).
+- Explanations no longer show stray asterisks around words (#262).
+
+### Removed
+
+- Unused parts: the `zustand` and `@types/katex` packages, five images from the project template, and 37 design tokens (#262).
+
 ## [1.9.0] - 2026-12-30 (Pre-release)
 
 Completes **M10.1 Stabilisation**: repairs to playback, the terminal lab, keyboard use, phone layout, and accessibility found after v1.8.0, with browser tests so they stay fixed (closes #243).

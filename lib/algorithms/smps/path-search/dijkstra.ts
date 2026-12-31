@@ -46,7 +46,7 @@ export const DIJKSTRA_METADATA: SmpsAlgorithmMetadata = {
   supportsWeight: false,
   everyday: {
     summary:
-      "Always expand the cell with the smallest *total cost paid so far*, taking detours around expensive mud when the detour is cheaper overall.",
+      "Always expand the cell with the smallest total cost paid so far, taking detours around expensive mud when the detour is cheaper overall.",
     analogy:
       "Like a GPS ignoring a short jammed mud road because taking a slightly longer clear highway costs less fuel.",
   },
@@ -61,7 +61,7 @@ export const DIJKSTRA_METADATA: SmpsAlgorithmMetadata = {
     ],
     commonMistakes: [
       "Using Dijkstra with negative edge weights (use Bellman-Ford instead)",
-      "Stopping as soon as Goal is *generated* instead of when Goal is *popped* with minimum g",
+      "Stopping as soon as Goal is generated, instead of when Goal is popped with minimum g",
     ],
     applications: [
       "Road navigation, network routing (OSPF), and weighted state-space planning",

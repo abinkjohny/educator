@@ -40,12 +40,10 @@
 
   /* Semantic status */
   --ed-success: #047857;
-  --ed-success-foreground: #ffffff;
   --ed-success-text: #047857;
   --ed-success-subtle: #ecfdf5;
 
   --ed-warning: #b45309;
-  --ed-warning-foreground: #ffffff;
   --ed-warning-text: #b05108;
   --ed-warning-subtle: #fffbeb;
 
@@ -55,7 +53,6 @@
   --ed-error-subtle: #fef2f2;
 
   --ed-info: #0369a1;
-  --ed-info-foreground: #ffffff;
   --ed-info-text: #0369a1;
   --ed-info-subtle: #f0f9ff;
 

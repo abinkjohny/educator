@@ -18,15 +18,16 @@ educator/
 ├── components/
 │   ├── brand/             # EducatorMark lockup wrapping preserved icon SVG
 │   ├── engine/            # Playback hook, controls, pseudocode, trace table, legend
+│   ├── labs/              # LabPage, LabLayout, LabStudyTabs & AlgorithmNav, shared by all labs
 │   ├── labs/daa/          # Complexity SVG, Activity, Knapsack, N-Queens, Master Theorem UI
 │   ├── labs/dsa/          # Sorting bar & Binary Search visualizers, quiz, workspace
 │   ├── labs/prep/         # Pen & Paper, Practice/Matrix, Flashcards, Glossary UI
 │   ├── labs/shell/        # Sandboxed terminal, composer, VFS tree viewer, missions
 │   ├── labs/smps/         # Path Search, TSP/Local Search, Adversarial, AO*/Planning, CSP
-│   ├── learning/          # LearningModeProvider & LearningModeSwitcher
+│   ├── learning/          # LearningModeProvider, LearningModeSwitcher & ModeText
 │   ├── marketing/         # Public homepage sections, SiteHeader & SiteFooter
 │   ├── math/              # Theme-aware KaTeX MathFormula renderer
-│   ├── shell/             # AppShell & TrackPlaceholder
+│   ├── shell/             # AppShell, Breadcrumbs, PageHeader & TrackPlaceholder
 │   ├── theme/             # ThemeProvider, ThemeSwitcher, ThemeToggle
 │   └── ui/                # Semantic-token UI primitives
 ├── docs/                  # Zensical User Guide & Developer Guide
@@ -38,10 +39,16 @@ educator/
 │   ├── prep/              # Pen & Paper, Quizzes, Revision Matrix, Flashcards, Glossary
 │   ├── preview/           # Homepage preview delegating to shared Binary Search module
 │   ├── shell/             # Sandboxed VFS, parser, allowlist executor, missions, composer
-│   └── ...                # theme, learning-mode, navigation, cn
+│   ├── breadcrumbs.ts     # The levels above a page
+│   ├── navigation.ts      # Sidebar pages, link types & GitHub links
+│   ├── pages.ts           # Every page, from navigation and the lab registries
+│   ├── page-metadata.ts   # Page titles, descriptions & canonical links
+│   ├── sidebar.ts         # Remembers a collapsed sidebar
+│   ├── site.ts            # Site name & public address
+│   └── ...                # theme, learning-mode, cn
 ├── public/brand/          # Preserved educator_icon.svg & educator_logo.svg
 ├── styles/
-│   ├── tokens.css         # Base brand, type, spacing, radii & motion tokens
+│   ├── tokens.css         # Fonts, radii & motion tokens
 │   └── themes/            # light.css, dark.css, visualization.css
 ├── e2e/                   # Playwright journeys, phone layout & axe checks
 ├── tests/                 # Vitest + React Testing Library + WCAG contrast tests
@@ -63,12 +70,12 @@ educator/
 - **TypeScript `^5`** with `strict: true`
 - **Tailwind CSS `4.3.3`** via `@tailwindcss/turbopack`
 - **Lucide React `^1.96.0`** for icons
-- State lives in React state and context. Zustand is installed but not used, and [#262](https://github.com/abinkjohny/educator/issues/262) removes it
+- State lives in React state and context, without a state library
 
 ## Engineering Principles
 
 1. Strict TypeScript and explicit domain/algorithm state types.
-2. Separate pure algorithm execution from UI visualization.
+2. Separate pure algorithm execution from UI visualization. Code in `lib/` never imports from `components/` or `app/`, and `bun run lint` rejects it.
 3. Keep Server Components for static/server-rendered content and Client Components for interactive labs.
 4. Keep dependencies minimal and avoid backend/database infrastructure without demonstrated need.
 5. Never execute arbitrary user-provided shell commands or Python code.

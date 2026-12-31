@@ -1,9 +1,27 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import { open } from "./open";
 import { ROUTES } from "./routes";
 
-test.describe("phone width", () => {
+/** Breadcrumbs that leave the header or run into the buttons on its right. */
+function crumbsOutsideHeader(page: Page) {
+  return page
+    .getByRole("navigation", { name: "Breadcrumb" })
+    .getByRole("listitem")
+    .evaluateAll((items) =>
+      items
+        .filter((item) => {
+          const header = item.closest("header")!;
+          const { bottom } = header.getBoundingClientRect();
+          const { left } = header.lastElementChild!.getBoundingClientRect();
+          const box = item.getBoundingClientRect();
+          return box.top < 0 || box.bottom > bottom || box.right > left;
+        })
+        .map((item) => item.textContent),
+    );
+}
+
+test.describe("layout", () => {
   for (const route of ROUTES) {
     test(route, async ({ page }) => {
       const errors: string[] = [];
@@ -14,11 +32,21 @@ test.describe("phone width", () => {
 
       await page.setViewportSize({ width: 320, height: 800 });
       await open(page, route);
-      for (const width of [320, 390]) {
+      for (const width of [320, 390, 768, 1024, 1280]) {
         await page.setViewportSize({ width, height: 800 });
         const pageWidth = await page.evaluate(() => document.documentElement.scrollWidth);
-        expect(pageWidth, `page width on a ${width} px screen`).toBeLessThanOrEqual(width);
+        expect(pageWidth, `page width in a ${width} px window`).toBeLessThanOrEqual(width);
+        expect(await crumbsOutsideHeader(page), `crumbs in a ${width} px window`).toEqual([]);
+        // Settings also has the switch as a preference.
+        await expect(
+          page.getByRole("radiogroup", { name: "Explanation depth" }).filter({ visible: true }),
+          `mode switches in a ${width} px window`,
+        ).toHaveCount(route === "/settings" ? 2 : 1);
       }
+      const links = await page
+        .locator('a[href^="/"]')
+        .evaluateAll((anchors) => anchors.map((anchor) => (anchor as HTMLAnchorElement).pathname));
+      expect(links.filter((link) => !ROUTES.includes(link)), "links to missing pages").toEqual([]);
       expect(errors).toEqual([]);
     });
   }
@@ -41,7 +69,10 @@ for (const colorScheme of ["light", "dark"] as const) {
           .options({ rules: { "label-content-name-mismatch": { enabled: true } } })
           .analyze();
         const serious = violations
-          .filter(({ impact }) => impact === "critical" || impact === "serious")
+          .filter(
+            ({ id, impact }) =>
+              impact === "critical" || impact === "serious" || id === "heading-order",
+          )
           .flatMap(({ id, nodes }) =>
             nodes.map((node) => `${id}: ${node.target.join(" ")} (${node.failureSummary})`),
           );

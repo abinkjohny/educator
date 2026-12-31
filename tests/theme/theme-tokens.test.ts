@@ -128,13 +128,10 @@ describe("design token architecture", () => {
       ["--ed-secondary-foreground", "--ed-secondary"],
       ["--ed-secondary-foreground", "--ed-secondary-hover"],
       ["--ed-accent-text", "--ed-surface"],
-      ["--ed-success-foreground", "--ed-success"],
       ["--ed-success-text", "--ed-surface"],
-      ["--ed-warning-foreground", "--ed-warning"],
       ["--ed-warning-text", "--ed-surface"],
       ["--ed-error-foreground", "--ed-error"],
       ["--ed-error-text", "--ed-surface"],
-      ["--ed-info-foreground", "--ed-info"],
       ["--ed-info-text", "--ed-surface"],
       ["--ed-code-fg", "--ed-code-bg"],
     ];
@@ -232,5 +229,34 @@ describe("design token architecture", () => {
       const content = readFileSync(file, "utf8");
       expect(content, `${file} contains hard-coded hex colour`).not.toMatch(hexRegex);
     }
+  });
+
+  it("has no token that nothing uses", () => {
+    const read = (folder: string, pattern: RegExp) =>
+      readdirSync(folder, { recursive: true, encoding: "utf8" })
+        .filter((file) => pattern.test(file))
+        .map((file) => readFileSync(join(folder, file), "utf8"))
+        .join("\n");
+    const globals = readFileSync("app/globals.css", "utf8");
+    const code = read("app", /\.tsx$/) + read("components", /\.tsx?$/) + read("lib", /\.ts$/);
+
+    // `--color-muted: var(--ed-muted);` lets a class such as `text-muted` use the token.
+    const classNames = new Map<string, string>();
+    const styles = (globals + read("styles", /\.css$/)).replace(
+      /--(?:color|font|radius|shadow)-([\w-]+): var\((--ed-[\w-]+)\);/g,
+      (_, name: string, token: string) => {
+        classNames.set(token, name);
+        return "";
+      },
+    );
+    const defined = new Set(styles.match(/--ed-[\w-]+(?=\s*:)/g));
+    expect(defined.size).toBeGreaterThan(80);
+
+    const unused = [...defined].filter((token) => {
+      if (`${styles}${code}`.includes(`var(${token})`)) return false;
+      const name = classNames.get(token);
+      return !name || !new RegExp(`[a-z]-${name}(?![\\w-])`).test(code);
+    });
+    expect(unused).toEqual([]);
   });
 });

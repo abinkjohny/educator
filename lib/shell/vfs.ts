@@ -64,7 +64,7 @@ export function createInitialVfs(): VfsState {
         logs: dirNode("logs", {
           "study.log": fileNode(
             "study.log",
-            "INFO started DSA lab\nWARN skipped bubble sort edge case\nINFO completed Binary Search quiz\nERROR invalid unsorted input rejected\nINFO started A* search race\nERROR depth limit reached on DB-DFS\nINFO completed M8 CSP Australia\n",
+            "INFO started DSA lab\nWARN skipped bubble sort edge case\nINFO completed Binary Search quiz\nERROR invalid unsorted input rejected\nINFO started A* search race\nERROR depth limit reached on DB-DFS\nINFO completed CSP map of Australia\n",
           ),
         }),
         projects: dirNode("projects", {

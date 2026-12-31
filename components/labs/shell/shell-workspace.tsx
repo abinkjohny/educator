@@ -6,7 +6,8 @@ import { MissionPanel } from "@/components/labs/shell/mission-panel";
 import { TerminalPanel } from "@/components/labs/shell/terminal-panel";
 import { VfsTreeViewer } from "@/components/labs/shell/vfs-tree-viewer";
 import { useLearningMode } from "@/components/learning/learning-mode-provider";
-import { LearningModeSwitcher } from "@/components/learning/learning-mode-switcher";
+import { ModeText } from "@/components/learning/mode-text";
+import { PageHeader } from "@/components/shell/page-header";
 import { Button } from "@/components/ui/button";
 import {
   createInitialVfs,
@@ -68,24 +69,20 @@ export function ShellWorkspace() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div className="space-y-2">
-          <h1 className="text-3xl font-bold tracking-tight text-foreground">
-            Safe Virtual Linux Terminal
-          </h1>
-          <p className="max-w-3xl text-sm leading-relaxed text-muted sm:text-base">
-            {mode === "everyday"
-              ? "Practice real Linux commands safely inside your browser by typing or clicking building blocks, and watch virtual folders and files update live."
-              : "Sandboxed browser-only VFS simulator enforcing a restricted tokenizer, explicit command allowlist, traversal clamping, ReDoS-safe literal grep, and resource quotas."}
-          </p>
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
+      <PageHeader
+        title="Safe Virtual Linux Terminal"
+        summary={
+          <ModeText
+            everyday="Practice real Linux commands safely inside your browser by typing or clicking building blocks, and watch virtual folders and files update live."
+            exam="Sandboxed browser-only VFS simulator enforcing a restricted tokenizer, explicit command allowlist, traversal clamping, ReDoS-safe literal grep, and resource quotas."
+          />
+        }
+        actions={
           <Button size="sm" variant="outline" onClick={handleReset}>
             Reset workspace
           </Button>
-          <LearningModeSwitcher />
-        </div>
-      </div>
+        }
+      />
 
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
         <div className="space-y-4 xl:col-span-8">

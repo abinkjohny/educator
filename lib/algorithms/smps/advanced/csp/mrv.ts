@@ -54,7 +54,7 @@ const METADATA: CspMetadata = {
       "Complete and sound on finite CSPs.",
     ],
     commonMistakes: [
-      "Forgetting that MRV chooses which *variable* to assign next (unlike LCV which orders *values*).",
+      "Forgetting that MRV chooses which variable to assign next (unlike LCV, which orders values).",
       "Evaluating MRV without Forward Checking (static domain sizes never shrink!).",
     ],
     applications: [
@@ -92,7 +92,7 @@ const METADATA: CspMetadata = {
         {
           label: "It intentionally picks illegal colors first.",
           explanation:
-            "Incorrect. MRV selects a *variable*, and only tries legal colors in its remaining domain.",
+            "Incorrect. MRV selects a variable, and only tries legal colors in its remaining domain.",
         },
         {
           label: "It always skips isolated regions like Tasmania permanently.",
