@@ -1,7 +1,25 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import { open } from "./open";
 import { ROUTES } from "./routes";
+
+/** Breadcrumbs that leave the header or run into the buttons on its right. */
+function crumbsOutsideHeader(page: Page) {
+  return page
+    .getByRole("navigation", { name: "Breadcrumb" })
+    .getByRole("listitem")
+    .evaluateAll((items) =>
+      items
+        .filter((item) => {
+          const header = item.closest("header")!;
+          const { bottom } = header.getBoundingClientRect();
+          const { left } = header.lastElementChild!.getBoundingClientRect();
+          const box = item.getBoundingClientRect();
+          return box.top < 0 || box.bottom > bottom || box.right > left;
+        })
+        .map((item) => item.textContent),
+    );
+}
 
 test.describe("phone width", () => {
   for (const route of ROUTES) {
@@ -18,6 +36,7 @@ test.describe("phone width", () => {
         await page.setViewportSize({ width, height: 800 });
         const pageWidth = await page.evaluate(() => document.documentElement.scrollWidth);
         expect(pageWidth, `page width on a ${width} px screen`).toBeLessThanOrEqual(width);
+        expect(await crumbsOutsideHeader(page), `crumbs on a ${width} px screen`).toEqual([]);
       }
       const links = await page
         .locator('a[href^="/"]')

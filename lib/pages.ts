@@ -9,6 +9,7 @@ import {
 import { LOCAL_SEARCH_ALGORITHMS } from "@/lib/algorithms/smps/optimization/local-search";
 import { TSP_SOLVERS } from "@/lib/algorithms/smps/optimization/tsp";
 import { PATH_SEARCH_ALGORITHMS } from "@/lib/algorithms/smps/path-search";
+import type { Crumb } from "@/lib/breadcrumbs";
 import type { AlgorithmMetadata } from "@/lib/engine/metadata";
 import {
   APP_NAV_ITEMS,
@@ -145,3 +146,10 @@ export const PAGES: readonly PageEntry[] = [
   ),
   ...CSP_ALGORITHMS.map(({ metadata }) => lab(`/smps/advanced/csp/${metadata.slug}`, metadata)),
 ];
+
+/** The page list, cut down to what the header needs in the browser. */
+export const CRUMBS: readonly Crumb[] = PAGES.map((entry) => ({
+  path: entry.path,
+  label: entry.label,
+  href: entry.hasPage ? entry.path : null,
+}));

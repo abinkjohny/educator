@@ -31,6 +31,7 @@ Every page is described once, and `lib/pages.ts` puts the full list together:
 
 If part of an address has no page of its own, such as `/smps/advanced/csp`, add it with `levelWithoutPage`. `bun run test` fails if a page has no entry, an entry has no page, or such a level is missing.
 
+- **Breadcrumbs:** they come from the list, so a new entry needs no other change.
 - **Title and description:** export them from the page file. The label becomes the title, and long descriptions are shortened at a sentence:
 
     ```tsx

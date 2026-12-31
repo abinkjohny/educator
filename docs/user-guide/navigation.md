@@ -33,6 +33,13 @@ All 11 workspace routes share a collapsible desktop sidebar, responsive tablet/m
 - **On smaller screens**, the menu button in the top bar opens the same list. Close it with `Escape`, the close button, or a tap beside it.
 - While the menu is open, `Tab` stays inside it and the page behind it doesn't scroll. When you close it, focus returns to the menu button.
 
+### Breadcrumbs
+
+Inside a track, the top bar shows where you are, for example **AI: SMPS / Optimization / TSP / Nearest Neighbor**.
+
+- Select a level to go up to it. Levels without a page of their own, such as **TSP**, are plain text.
+- When the top bar is short of room, the first levels move into the **…** menu.
+
 ## Keyboard Shortcuts & Controls
 
 - **Appearance Mode** (`Light` / `Dark` / `System`) and **Explanation Depth** (`Everyday` / `Exam / Interview`) radio groups support **Arrow**, **Home**, and **End** keys.

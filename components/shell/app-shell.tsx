@@ -6,9 +6,11 @@ import { usePathname } from "next/navigation";
 import { Menu, PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import { EducatorMark } from "@/components/brand/educator-mark";
 import { LearningModeSwitcher } from "@/components/learning/learning-mode-switcher";
+import { Breadcrumbs } from "@/components/shell/breadcrumbs";
 import { ThemeSwitcher } from "@/components/theme/theme-switcher";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { Dialog } from "@/components/ui/dialog";
+import { trailTo, type Crumb } from "@/lib/breadcrumbs";
 import { cn } from "@/lib/cn";
 import {
   APP_NAV_GROUPS,
@@ -78,17 +80,20 @@ function SidebarNav({
   );
 }
 
-export function AppShell({ children }: { children: ReactNode }) {
+export interface AppShellProps {
+  /** Every page, for the breadcrumbs. */
+  crumbs: readonly Crumb[];
+  children: ReactNode;
+}
+
+export function AppShell({ crumbs, children }: AppShellProps) {
   const pathname = usePathname() ?? "/dashboard";
   const collapsed = useSyncExternalStore(subscribeToSidebar, isSidebarCollapsed, () => false);
   const [menuOpen, setMenuOpen] = useState(false);
   const closeMenu = () => setMenuOpen(false);
 
-  const activeItem = APP_NAV_ITEMS.find(
-    (item) =>
-      pathname === item.href ||
-      (item.href !== "/dashboard" && pathname.startsWith(`${item.href}/`)),
-  );
+  const trail = trailTo(pathname, crumbs);
+  const isTopLevel = trail[0]?.path === pathname;
 
   // An open menu blocks the page behind it, so it can't stay once the sidebar shows.
   useEffect(() => {
@@ -165,7 +170,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       {/* Main Column */}
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-3 border-b border-border bg-surface px-4 sm:px-6 lg:px-10 xl:px-12">
-          <div className="flex min-w-0 items-center gap-3">
+          <div className="flex min-w-0 flex-1 items-center gap-3">
             <button
               type="button"
               onClick={() => setMenuOpen(true)}
@@ -174,9 +179,13 @@ export function AppShell({ children }: { children: ReactNode }) {
             >
               <Menu className="h-4 w-4" aria-hidden="true" />
             </button>
-            <span className="truncate text-sm font-semibold text-foreground sm:text-base">
-              {activeItem?.label ?? "Workspace"}
-            </span>
+            {isTopLevel ? (
+              <span className="truncate text-sm font-semibold text-foreground sm:text-base">
+                {trail[0].label}
+              </span>
+            ) : (
+              <Breadcrumbs trail={trail} pathname={pathname} />
+            )}
           </div>
 
           <div className="flex shrink-0 items-center gap-2">

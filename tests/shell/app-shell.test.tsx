@@ -4,16 +4,19 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { LearningModeProvider } from "@/components/learning/learning-mode-provider";
 import { AppShell } from "@/components/shell/app-shell";
 import { ThemeProvider } from "@/components/theme/theme-provider";
+import { CRUMBS } from "@/lib/pages";
+
+const address = vi.hoisted(() => ({ current: "/dsa" }));
 
 vi.mock("next/navigation", () => ({
-  usePathname: () => "/dsa",
+  usePathname: () => address.current,
 }));
 
 function renderShell() {
   return render(
     <ThemeProvider>
       <LearningModeProvider>
-        <AppShell>
+        <AppShell crumbs={CRUMBS}>
           <h1>DSA Content</h1>
         </AppShell>
       </LearningModeProvider>
@@ -23,6 +26,7 @@ function renderShell() {
 
 describe("application shell", () => {
   beforeEach(() => {
+    address.current = "/dsa";
     window.localStorage.clear();
     delete document.documentElement.dataset.sidebar;
   });
@@ -45,6 +49,26 @@ describe("application shell", () => {
     expect(screen.getByRole("button", { name: "Collapse sidebar" })).toBeInTheDocument();
     expect(document.documentElement).not.toHaveAttribute("data-sidebar");
     expect(window.localStorage.getItem("educator-sidebar")).toBe("expanded");
+  });
+
+  it("shows only the name of a top-level page", () => {
+    renderShell();
+    expect(screen.queryByRole("navigation", { name: "Breadcrumb" })).not.toBeInTheDocument();
+    expect(within(screen.getByRole("banner")).getByText("DSA")).toBeInTheDocument();
+  });
+
+  it("links the levels above a nested page, except those without a page", () => {
+    address.current = "/smps/optimization/tsp/two-opt";
+    renderShell();
+    const breadcrumb = within(screen.getByRole("navigation", { name: "Breadcrumb" }));
+
+    expect(breadcrumb.getByRole("link", { name: "Optimization" })).toHaveAttribute(
+      "href",
+      "/smps/optimization",
+    );
+    expect(breadcrumb.getByText("TSP")).toBeInTheDocument();
+    expect(breadcrumb.queryByRole("link", { name: "TSP" })).not.toBeInTheDocument();
+    expect(breadcrumb.getByText("2-Opt Local Search")).toHaveAttribute("aria-current", "page");
   });
 
   describe("mobile menu", () => {
