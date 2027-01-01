@@ -40,6 +40,52 @@ describe("M10 Exam & Interview Preparation workspaces", () => {
     expect(screen.getByText(/Final Answer:/i)).toBeInTheDocument();
   });
 
+  it("starts at the first step when revealing a hidden solution", async () => {
+    const user = userEvent.setup();
+    wrap(<PenAndPaperWorkspace />);
+    await user.click(screen.getByRole("button", { name: "Reveal all" }));
+    await user.click(screen.getByRole("button", { name: "Hide & practice" }));
+    await user.click(screen.getByRole("button", { name: "Reveal next step" }));
+    expect(screen.getByText(/Showing 1 \//)).toBeInTheDocument();
+    expect(screen.queryByText(/Final Answer:/i)).not.toBeInTheDocument();
+  });
+
+  it("reveals the full search trace and labels grouped Knapsack steps", async () => {
+    const user = userEvent.setup();
+    wrap(<PenAndPaperWorkspace />);
+
+    await user.click(screen.getByRole("button", { name: /BFS on Tiny Exam Grid/ }));
+    await user.click(screen.getByRole("button", { name: "Reveal all" }));
+    const bfs = within(screen.getByRole("table"));
+    expect(bfs.getAllByRole("row")).toHaveLength(15); // header and 14 steps
+    expect(bfs.getByRole("columnheader", { name: "Queue" })).toBeInTheDocument();
+    expect(bfs.getAllByRole("row")[2]).toHaveTextContent("(0,1), (1,0)");
+
+    await user.click(screen.getByRole("button", { name: /A\* Search/ }));
+    await user.click(screen.getByRole("button", { name: "Reveal next step" }));
+    const astar = within(screen.getByRole("table"));
+    expect(astar.getAllByRole("row")).toHaveLength(3);
+    expect(astar.getAllByRole("columnheader").map((cell) => cell.textContent))
+      .toEqual(["Step", "Action", "Current", "g", "h", "f", "Open", "Note"]);
+
+    await user.click(screen.getByRole("button", { name: /Knapsack/ }));
+    await user.click(screen.getByRole("button", { name: "Reveal all" }));
+    expect(screen.getByRole("cell", { name: "2–8" })).toBeInTheDocument();
+    expect(screen.getByRole("cell", { name: "23" })).toBeInTheDocument();
+  });
+
+  it("reveals the bounds alongside all 14 Alpha-Beta steps", async () => {
+    const user = userEvent.setup();
+    wrap(<PenAndPaperWorkspace />);
+    await user.click(screen.getByRole("button", { name: /Alpha-Beta Pruning/ }));
+    await user.click(screen.getByRole("button", { name: "Reveal all" }));
+
+    const table = within(screen.getByRole("table"));
+    expect(table.getAllByRole("row")).toHaveLength(15);
+    expect(table.getAllByRole("columnheader").map((cell) => cell.textContent))
+      .toEqual(["Step", "Action", "Node", "α", "β", "Pruned", "Note"]);
+  });
+
   it("filters Quizzes, scores answers, and renders Revision Matrix & Python Templates", async () => {
     const user = userEvent.setup();
     wrap(<PracticeWorkspace />);

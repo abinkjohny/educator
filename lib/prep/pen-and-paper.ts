@@ -3,6 +3,7 @@ import {
   activitySelectionDefinition,
   knapsack01Definition,
   KNAPSACK_PRESETS,
+  type KnapsackState,
 } from "@/lib/algorithms/daa";
 import {
   binarySearchDefinition,
@@ -11,37 +12,106 @@ import {
 } from "@/lib/algorithms/dsa";
 import {
   alphaBetaDefinition,
+  type AdversarialState,
   getGameTreePresetById,
   minimaxDefinition,
 } from "@/lib/algorithms/smps/advanced/adversarial";
 import {
   astarDefinition,
   bfsDefinition,
+  coordKey,
+  type GridCoord,
   SEARCH_GRID_PRESETS,
+  type SearchState,
 } from "@/lib/algorithms/smps/path-search";
 import type { PenAndPaperExample, PenAndPaperRow } from "@/lib/prep/types";
 
-function compactRows<TState>(
-  steps: readonly { label: string; state: TState; explanation: { exam: string } }[],
-  formatSnapshot: (state: TState) => string,
-  maxRows = 12,
+type ExamStep<TState> = { label: string; state: TState; explanation: { exam: string } };
+
+function traceRows<TState>(
+  steps: readonly ExamStep<TState>[],
+  formatSnapshot: (state: TState, previous?: TState) => PenAndPaperRow["snapshot"],
+  formatNote?: (state: TState) => string | undefined,
 ): PenAndPaperRow[] {
-  if (steps.length <= maxRows) {
-    return steps.map((step, idx) => ({
-      stepNumber: idx + 1,
-      action: step.label,
-      snapshot: formatSnapshot(step.state),
-      note: step.explanation.exam,
-    }));
-  }
-  const stride = Math.ceil((steps.length - 1) / (maxRows - 1));
-  const picked = steps.filter((_, idx) => idx === 0 || idx === steps.length - 1 || idx % stride === 0);
-  return picked.map((step, idx) => ({
+  return steps.map((step, idx) => ({
     stepNumber: idx + 1,
     action: step.label,
-    snapshot: formatSnapshot(step.state),
-    note: step.explanation.exam,
+    snapshot: formatSnapshot(step.state, steps[idx - 1]?.state),
+    note: formatNote?.(step.state) ?? step.explanation.exam,
   }));
+}
+
+function knapsackRows(steps: readonly ExamStep<KnapsackState>[]): PenAndPaperRow[] {
+  return steps.flatMap<PenAndPaperRow>(({ state, label, explanation }, idx) => {
+    const stepNumber = idx + 1;
+    const cell = state.currentCell;
+    if (state.phase === "fill") {
+      if (!cell || cell.col !== state.capacity) return [];
+
+      return [{
+        stepNumber: stepNumber - state.capacity,
+        endStepNumber: stepNumber,
+        action: `Fill row ${cell.row} (item ${state.items[cell.row - 1].id})`,
+        snapshot: `dp[${cell.row}] = [${state.table[cell.row].join(", ")}]`,
+        note: "For each capacity, copy the value above or take the item if it fits and improves the value.",
+      }];
+    }
+    const snapshot = state.phase === "init"
+      ? `dp[0] = [${state.table[0].join(", ")}]`
+      : `Traceback: ${state.tracebackCells.map(({ row, col }) => `dp[${row}][${col}]`).join(" → ")}`;
+    return [{ stepNumber, action: label, snapshot, note: explanation.exam }];
+  });
+}
+
+function formatCell(cell: GridCoord): string {
+  return `(${coordKey(cell)})`;
+}
+
+function bfsNote({ current, open, outcome, scores }: SearchState): string | undefined {
+  if (outcome !== "searching") return undefined;
+  if (!current) return "Put Start in Queue and mark Start in Visited (depth 0).";
+
+  const depth = scores[coordKey(current)].g;
+  return `Pop ${formatCell(current)} at depth ${depth}. Queue size=${open.length}, Visited size=${Object.keys(scores).length}.`;
+}
+
+function astarSnapshot({ current, open, scores }: SearchState): PenAndPaperRow["snapshot"] {
+  const currentScore = current ? scores[coordKey(current)] : undefined;
+  return {
+    Current: current ? formatCell(current) : "—",
+    g: currentScore?.g.toString() ?? "—",
+    h: currentScore?.h.toString() ?? "—",
+    f: currentScore?.f.toString() ?? "—",
+    Open: open.map((cell) => {
+      const { g, h, f } = scores[coordKey(cell)];
+      return `${formatCell(cell)} (g=${g}, h=${h}, f=${f})`;
+    }).join(", ") || "—",
+  };
+}
+
+function formatBound(value: number): string {
+  if (value === -Infinity) return "-∞";
+  if (value === Infinity) return "+∞";
+  return value.toString();
+}
+
+function alphaBetaSnapshot(
+  state: AdversarialState,
+  previous?: AdversarialState,
+): PenAndPaperRow["snapshot"] {
+  const { activeNodeId, nodeBounds, prunedLeaves } = state;
+  const changedNodes = Object.keys(nodeBounds).filter((id) => {
+    const prior = previous?.nodeBounds[id];
+    const { alpha, beta } = nodeBounds[id];
+    return id !== activeNodeId && prior && (prior.alpha !== alpha || prior.beta !== beta);
+  });
+  const nodes = activeNodeId ? [activeNodeId, ...changedNodes] : changedNodes;
+  return {
+    Node: nodes.join(", ") || "—",
+    α: nodes.map((id) => formatBound(nodeBounds[id].alpha)).join(", ") || "—",
+    β: nodes.map((id) => formatBound(nodeBounds[id].beta)).join(", ") || "—",
+    Pruned: prunedLeaves.join(", ") || "—",
+  };
 }
 
 function buildPenAndPaperCatalog(): PenAndPaperExample[] {
@@ -55,7 +125,7 @@ function buildPenAndPaperCatalog(): PenAndPaperExample[] {
   });
 
   const insertionTrace = insertionSortDefinition.run({
-    values: [8, 4, 6, 2, 5],
+    values: [8, 4, 6],
   });
 
   const { activities } = ACTIVITY_PRESETS[1]; // Short-vs-Early Trap
@@ -67,8 +137,9 @@ function buildPenAndPaperCatalog(): PenAndPaperExample[] {
     items: knapPreset.items,
   });
 
-  const weightedGrid = SEARCH_GRID_PRESETS[1].grid;
-  const bfsTrace = bfsDefinition.run({ grid: weightedGrid });
+  const examGrid = SEARCH_GRID_PRESETS.find(({ id }) => id === "tiny-exam")!.grid;
+  const weightedGrid = SEARCH_GRID_PRESETS.find(({ id }) => id === "weighted-trap")!.grid;
+  const bfsTrace = bfsDefinition.run({ grid: examGrid });
   const astarTrace = astarDefinition.run({
     grid: weightedGrid,
     options: { heuristic: "manhattan" },
@@ -94,7 +165,7 @@ function buildPenAndPaperCatalog(): PenAndPaperExample[] {
         "Write three columns: lo, mid = floor((lo+hi)/2), hi.",
         "Strike out the discarded half after every comparison.",
       ],
-      rows: compactRows(
+      rows: traceRows(
         bsTrace.steps,
         (s) => `lo=${s.low}, mid=${s.mid ?? "-"}, hi=${s.high}`,
       ),
@@ -119,7 +190,7 @@ function buildPenAndPaperCatalog(): PenAndPaperExample[] {
         "Write one array row per comparison or swap.",
         "Draw a vertical wall before the sorted suffix on the right after each pass.",
       ],
-      rows: compactRows(
+      rows: traceRows(
         bubbleTrace.steps,
         (s) => `[${s.array.join(", ")}] (cmp=${s.metrics.comparisons})`,
       ),
@@ -139,14 +210,17 @@ function buildPenAndPaperCatalog(): PenAndPaperExample[] {
         "Grows a sorted prefix on the left by sliding each new key left until it sits in order.",
       analogy:
         "Sorting playing cards in your hand one card at a time.",
-      problemStatement: "Sort [8, 4, 6, 2, 5] ascending using Insertion Sort.",
+      problemStatement: "Sort [8, 4, 6] ascending using Insertion Sort.",
       drawingInstructions: [
         "Box the sorted left prefix `[0..i-1]`.",
         "Circle the active `key` and draw arrows showing values shifted right.",
       ],
-      rows: compactRows(
+      rows: traceRows(
         insertionTrace.steps,
-        (s) => `[${s.array.join(", ")}] (writes=${s.metrics.writes})`,
+        (s) => {
+          const key = s.held?.find(({ name, used }) => name === "Key" && used === 0)?.values[0];
+          return `[${s.array.join(", ")}] (${key === undefined ? "" : `key=${key}, `}writes=${s.metrics.writes})`;
+        },
       ),
       finalAnswer: `[${insertionTrace.result.sorted.join(", ")}]`,
       commonMistakes: [
@@ -170,7 +244,7 @@ function buildPenAndPaperCatalog(): PenAndPaperExample[] {
         "Plot each interval as a bar sorted by finish time (right edge).",
         "Draw a vertical dashed cursor line at `last_finish`.",
       ],
-      rows: compactRows(
+      rows: traceRows(
         greedyTrace.steps,
         (s) => `lastFinish=${s.lastFinish ?? "none"}, chosen=[${s.selectedIds.join(",")}]`,
       ),
@@ -193,12 +267,10 @@ function buildPenAndPaperCatalog(): PenAndPaperExample[] {
       drawingInstructions: [
         "Draw a grid with rows i = 0..n and columns w = 0..W.",
         "Fill row 0 and column 0 with zeros.",
+        "Complete each item row from capacity 0 through W. The trace groups these consecutive cell updates into one table row.",
         "Circle the diagonal cell `dp[i-1][w-wt_i]` whenever taking item i wins.",
       ],
-      rows: compactRows(
-        knapTrace.steps,
-        (s) => `best=${s.table[s.table.length - 1]?.[knapPreset.capacity] ?? 0}, picked=[${s.selectedItemIds.join(",")}]`,
-      ),
+      rows: knapsackRows(knapTrace.steps),
       finalAnswer: `Max value = ${knapTrace.result.maxValue} using [${knapTrace.result.selectedItemIds.join(", ")}]`,
       commonMistakes: [
         "Taking the best value per weight first. That picks A and stops at 6.",
@@ -208,8 +280,8 @@ function buildPenAndPaperCatalog(): PenAndPaperExample[] {
       practiceQuestion: knapsack01Definition.metadata.practiceQuestions[0],
     },
     {
-      id: "pp-bfs-weighted-trap",
-      title: "BFS on Weighted Terrain Trap",
+      id: "pp-bfs-tiny-exam",
+      title: "BFS on Tiny Exam Grid",
       track: "smps",
       labHref: "/smps/path-search/bfs",
       whatIsIt:
@@ -217,16 +289,18 @@ function buildPenAndPaperCatalog(): PenAndPaperExample[] {
       analogy:
         "Counting road intersections on a map without checking whether a shortcut is knee-deep mud.",
       problemStatement:
-        "Trace BFS from Start to Goal on the Weighted Terrain Trap (mud cells cost 3).",
+        "Trace BFS from Start to Goal on Tiny Exam Grid.",
       drawingInstructions: [
-        "Sketch the 5×7 grid, shade mud cells with cost 3.",
-        "Maintain two horizontal lists: OPEN (FIFO queue) and CLOSED (visited set).",
+        `Draw a ${examGrid.rows}×${examGrid.cols} grid with zero-based (row, column) coordinates. Mark Start ${formatCell(examGrid.start)}, Goal ${formatCell(examGrid.goal)}, and walls at ${examGrid.walls.map((key) => `(${key})`).join(", ")}. Each move costs 1.`,
+        "Record the current cell and the FIFO queue from front to back. Mark cells visited as soon as they enter the queue.",
+        "Check neighbors in north, east, south, west order.",
       ],
-      rows: compactRows(
-        bfsTrace.steps,
-        (s) => `exp=${s.metrics.expanded}, open=${s.open.length}, cost=${s.metrics.pathCost}`,
-      ),
-      finalAnswer: `BFS path hops=${bfsTrace.result.pathLength}, cost=${bfsTrace.result.pathCost} (suboptimal vs cost 10!)`,
+      rows: traceRows(bfsTrace.steps, (s) => ({
+        Current: s.current ? formatCell(s.current) : "—",
+        Queue: s.open.map(formatCell).join(", ") || "—",
+        Visited: Object.keys(s.scores).map((key) => `(${key})`).join(", ") || "—",
+      }), bfsNote),
+      finalAnswer: `BFS path hops=${bfsTrace.result.pathLength}, cost=${bfsTrace.result.pathCost}`,
       commonMistakes: [
         "Assuming BFS always returns the lowest-cost path on weighted graphs.",
       ],
@@ -242,16 +316,15 @@ function buildPenAndPaperCatalog(): PenAndPaperExample[] {
       analogy:
         "Using your car odometer (g) plus a straight-line GPS estimate (h) to pick the next turn.",
       problemStatement:
-        "Find the optimal weighted route on Weighted Terrain Trap using Manhattan heuristic.",
+        "Find a lowest-cost route on Weighted Terrain Trap using the Manhattan heuristic.",
       drawingInstructions: [
-        "Write g, h, and f = g+h inside each discovered cell.",
-        "Always pop the minimum-f cell from OPEN.",
+        `Draw a ${weightedGrid.rows}×${weightedGrid.cols} grid with zero-based (row, column) coordinates. Mark Start ${formatCell(weightedGrid.start)} and Goal ${formatCell(weightedGrid.goal)}. There are no walls.`,
+        "Shade the mud rectangle in rows 1–3 and columns 1–5. Entering a mud cell costs 3. Entering any other cell costs 1.",
+        "Write the cost so far g, Manhattan distance h, and f = g + h in each discovered cell. For h, add the absolute row and column differences from the goal.",
+        "Check all of Open and pop the cell with the lowest f. Break ties by smaller h, then by row and column.",
       ],
-      rows: compactRows(
-        astarTrace.steps,
-        (s) => `exp=${s.metrics.expanded}, open=${s.open.length}, cost=${s.metrics.pathCost}`,
-      ),
-      finalAnswer: `Optimal path cost=${astarTrace.result.pathCost} (expanded ${astarTrace.result.expanded} nodes)`,
+      rows: traceRows(astarTrace.steps, astarSnapshot),
+      finalAnswer: `Optimal path cost=${astarTrace.result.pathCost} via ${astarTrace.result.path.map(formatCell).join(" → ")} (expanded ${astarTrace.result.expanded} nodes)`,
       commonMistakes: [
         "Ignoring accumulated cost g(n) (which turns A* into Greedy Best-First!).",
       ],
@@ -271,11 +344,9 @@ function buildPenAndPaperCatalog(): PenAndPaperExample[] {
       drawingInstructions: [
         "Draw MAX triangle A on top, MIN inverted triangles B, C, D below, and 9 leaf boxes.",
         "Write running α, β next to each node and strike dashed ✕ across pruned edges.",
+        "When a row names more than one node, read its α and β values in the same order. Pruned lists the leaves skipped so far.",
       ],
-      rows: compactRows(
-        abTrace.steps,
-        (s) => `eval=${s.evaluatedLeaves.length}, pruned=${s.prunedLeaves.length}`,
-      ),
+      rows: traceRows(abTrace.steps, alphaBetaSnapshot),
       finalAnswer: `Root = ${abTrace.result.rootValue} (${abTrace.result.prunedLeaves} leaves pruned, identical to Minimax!)`,
       commonMistakes: [
         "Assuming pruning alters the root score or updating α at MIN nodes.",

@@ -22,6 +22,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Ver
 
 ### Fixed
 
+- Pen & Paper shows every trace step, labels grouped Knapsack rows, and includes the BFS queue and A* scores (#270).
 - Merge Sort and Insertion Sort highlight the values that they compare. Both hold values outside the array while they overwrite it, and the bars showed whatever was left in the slots. The held values now appear below the bars, and old values are marked `OLD` (#263).
 - **Greedy Fails**, **Greedy Detour Trap**, and **Short-vs-Early Trap** now show what their names say. Before, taking the best value per weight, Greedy Best-First, and taking the shortest activity first each found the best answer there (#264).
 - The descriptions of the Australia, Hub & Rim, and Clustered Hubs presets, and the worked examples of IDA* and Random-Restart, match what the labs show (#264).
