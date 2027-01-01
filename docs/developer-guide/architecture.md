@@ -54,7 +54,7 @@ educator/
 ├── tests/                 # Vitest + React Testing Library + WCAG contrast tests
 ├── AGENTS.md              # Next.js generated agent guidance
 ├── LICENSE                # Apache License 2.0
-├── NOTICE                 # Copyright 2026 BrightMinds Academy
+├── NOTICE                 # Copyright 2026 Codestuary Labs
 ├── next.config.ts         # Turbopack, cacheComponents, partialPrefetching
 ├── package.json           # Scripts, Bun pin, Apache-2.0 metadata
 ├── playwright.config.ts   # Browser test configuration
@@ -92,4 +92,4 @@ flowchart LR
   Merge --> Release["Release PR (merge commit): development -> staging"]
 ```
 
-The rules for branches, versions, and releases are in [CONTRIBUTING](https://github.com/abinkjohny/educator/blob/development/.github/CONTRIBUTING.md#branch-strategy).
+The rules for branches, versions, and releases are in [CONTRIBUTING](https://github.com/codestuary-labs/educator/blob/development/.github/CONTRIBUTING.md#branch-strategy).

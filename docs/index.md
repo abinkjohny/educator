@@ -11,6 +11,6 @@ Welcome to the official documentation for **educator**, an open-source interacti
 
 ## Quick Links
 
-- [GitHub Repository](https://github.com/abinkjohny/educator)
-- [Issue Tracker](https://github.com/abinkjohny/educator/issues)
-- [Milestones](https://github.com/abinkjohny/educator/milestones)
+- [GitHub Repository](https://github.com/codestuary-labs/educator)
+- [Issue Tracker](https://github.com/codestuary-labs/educator/issues)
+- [Milestones](https://github.com/codestuary-labs/educator/milestones)

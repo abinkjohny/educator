@@ -12,7 +12,7 @@ export function SiteFooter() {
     <footer className="bg-background">
       <div className="flex w-full flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-10 xl:px-12">
         <p className="text-xs text-muted">
-          Copyright 2026 BrightMinds Academy · Licensed under Apache License
+          Copyright 2026 Codestuary Labs · Licensed under Apache License
           2.0.
         </p>
 
