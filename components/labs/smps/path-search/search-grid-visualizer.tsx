@@ -23,6 +23,7 @@ export interface SearchGridVisualizerProps {
   editTool: GridEditTool;
   onCellClick: (cell: GridCoord) => void;
   showScores?: boolean;
+  note?: string;
   className?: string;
 }
 
@@ -32,6 +33,7 @@ export function SearchGridVisualizer({
   editTool,
   onCellClick,
   showScores = false,
+  note,
   className,
 }: SearchGridVisualizerProps) {
   const wallSet = new Set(grid.walls);
@@ -179,6 +181,7 @@ export function SearchGridVisualizer({
           ))}
         </div>
       </ScrollArea>
+      {note ? <p className="text-xs text-foreground-secondary">{note}</p> : null}
     </div>
   );
 }

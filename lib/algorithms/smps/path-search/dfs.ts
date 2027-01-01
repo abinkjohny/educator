@@ -99,15 +99,15 @@ export const DFS_METADATA: SmpsAlgorithmMetadata = {
             return list(reversed(path))
         for nbr in reversed(grid.neighbors(curr)):
             if nbr not in visited:
-                came_from.setdefault(nbr, curr)
+                came_from[nbr] = curr  # the latest push wins
                 stack.append(nbr)
     return []`,
   workedExample: {
     title: "Wandering before hitting Goal",
     inputLabel: "Open Field preset",
     summary:
-      "DFS dives straight North toward the border and snakes back along the top edge instead of walking straight East to Goal.",
-    finalAnswer: "Finds Goal (non-optimal winding path)",
+      "Start is at (2,1) and Goal at (2,6), five moves to the right. DFS tries up first, so it climbs to the top edge and follows it to the right. It then goes down to the bottom edge, one column left, and back up to Goal.",
+    finalAnswer: "Finds Goal in 17 moves. The shortest path has 5.",
   },
   practiceQuestions: [
     {
@@ -231,10 +231,10 @@ export const dfsDefinition: AlgorithmDefinition<
       for (const nbr of nbrs) {
         const k = coordKey(nbr);
         if (visited.has(k)) continue;
-        if (!cameFrom.has(k) && !sameCoord(nbr, grid.start)) {
-          cameFrom.set(k, curr);
-          scores.set(k, { g: currDepth + 1, h: 0, f: currDepth + 1 });
-        }
+        // A cell can be on the stack more than once. The latest push is popped
+        // first, so it decides the parent.
+        cameFrom.set(k, curr);
+        scores.set(k, { g: currDepth + 1, h: 0, f: currDepth + 1 });
         stack.push(nbr);
       }
 

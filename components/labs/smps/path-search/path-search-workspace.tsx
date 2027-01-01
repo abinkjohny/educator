@@ -23,6 +23,7 @@ import {
 import { Select } from "@/components/ui/select";
 import {
   HEURISTIC_LIST,
+  NEIGHBOR_ORDER,
   PATH_SEARCH_ALGORITHMS,
   SEARCH_GRID_PRESETS,
   getHeuristicMeta,
@@ -44,6 +45,9 @@ const PATH_SEARCH_NAV: readonly AlgorithmNavItem[] = PATH_SEARCH_ALGORITHMS.map(
   name: metadata.name,
   href: `/smps/path-search/${metadata.slug}`,
 }));
+
+/** The other algorithms pick the next cell by score, so the order doesn't show in their result. */
+const SHOWS_NEIGHBOR_ORDER: readonly SearchAlgorithmSlug[] = ["bfs", "dfs", "db-dfs", "dfid", "ida-star"];
 
 const TRACE_COLUMNS: readonly TraceTableColumn<SearchState>[] = [
   {
@@ -354,6 +358,11 @@ export function PathSearchWorkspace({ slug }: PathSearchWorkspaceProps) {
             editTool={editTool}
             onCellClick={handleCellClick}
             showScores={showScores}
+            note={
+              SHOWS_NEIGHBOR_ORDER.includes(metadata.slug)
+                ? `Neighbors are tried in this order: ${NEIGHBOR_ORDER}.`
+                : undefined
+            }
           />
         }
         comparison={
