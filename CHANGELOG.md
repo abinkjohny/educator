@@ -19,6 +19,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Ver
 - A note above the revision matrix explains *complete*, *optimal*, and `N/A` (#266).
 - The Master Theorem solver warns when `d` is almost, but not exactly, the critical exponent, and says which value gives Case 2 (#267).
 - The project is published by **Codestuary Labs**, and the repository moved to [codestuary-labs/educator](https://github.com/codestuary-labs/educator). The app and the docs use the new name and address (#311).
+- BFS, DFS, DB-DFS, DFID, and IDA* say below the grid in which order they try neighbors (#268).
 
 ### Fixed
 
@@ -33,6 +34,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Ver
 - Formulas in the Master Theorem steps are no longer cut off on phones 320 pixels wide (#267).
 - The quiz and flashcard about N-Queens give the right reason why 3×3 has no solution. A queen there doesn't attack every other square (#267).
 - The classic game tree is called 2-ply, not 3-ply: one MAX move, then one MIN reply (#267).
+- DFS shows the path that it took. Before, it could show a shortcut to a cell that it had reached the long way round (#268).
 
 ## [1.10.0] - 2026-12-31 (Pre-release)
 
