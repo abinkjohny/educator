@@ -42,6 +42,16 @@ describe("SMPS Path Search workspace", () => {
     expect(within(raceTable).getAllByRole("row")).toHaveLength(10);
   });
 
+  it("states the neighbor order only where it decides the path", () => {
+    const { unmount } = renderWorkspace("dfs");
+    const note = "Neighbors are tried in this order: up, right, down, left.";
+    expect(screen.getByText(note)).toBeInTheDocument();
+    unmount();
+
+    renderWorkspace("astar");
+    expect(screen.queryByText(note)).not.toBeInTheDocument();
+  });
+
   it("supports wall editing, presets, unreachable state, and Everyday/Exam toggle", async () => {
     const user = userEvent.setup();
     renderWorkspace("bfs");

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   HEURISTIC_LIST,
+  NEIGHBOR_ORDER,
   PATH_SEARCH_ALGORITHMS,
   PATH_SEARCH_SLUGS,
   SEARCH_GRID_PRESETS,
@@ -8,17 +9,24 @@ import {
   bfsDefinition,
   computeHeuristic,
   computePathCost,
+  coordKey,
   dbDfsDefinition,
+  dfsDefinition,
   dfidDefinition,
   dijkstraDefinition,
+  getNeighbors,
   getPathSearchBySlug,
   idaStarDefinition,
   isValidPath,
   moveMarkerCell,
+  sameCoord,
   toggleWallCell,
   toggleWeightCell,
   weightedAstarDefinition,
+  type GridCoord,
+  type SearchGrid,
 } from "@/lib/algorithms/smps/path-search";
+import { createSeededRng } from "@/lib/engine/rng";
 import { validateTraceInvariants } from "@/lib/engine/testing";
 
 describe("SMPS grid helpers, heuristics, and registry", () => {
@@ -171,5 +179,79 @@ describe("Optimality, weighted costs, cutoffs, and w-admissibility", () => {
       expect(res.found).toBe(true);
       expect(res.pathCost).toBeLessThanOrEqual(w * optimal);
     }
+  });
+});
+
+/** Textbook DFS. Returns the path and the cells in the order of their first visit. */
+function recursiveDfs(grid: SearchGrid) {
+  const visited: string[] = [];
+  const visit = (cell: GridCoord): string[] => {
+    visited.push(coordKey(cell));
+    if (sameCoord(cell, grid.goal)) return [coordKey(cell)];
+    for (const next of getNeighbors(grid, cell)) {
+      if (visited.includes(coordKey(next))) continue;
+      const rest = visit(next);
+      if (rest.length > 0) return [coordKey(cell), ...rest];
+    }
+    return [];
+  };
+  return { path: visit(grid.start), visited };
+}
+
+describe("DFS shows the tree that it explored", () => {
+  const empty = (rows: number, cols: number, start: GridCoord, goal: GridCoord): SearchGrid => ({
+    rows, cols, start, goal, walls: [], weights: {},
+  });
+
+  it("goes the long way round when Goal is directly below Start", () => {
+    const { path } = dfsDefinition.run({
+      grid: empty(3, 3, { row: 0, col: 0 }, { row: 1, col: 0 }),
+    }).result;
+    expect(path.map(coordKey)).toEqual(["0,0", "0,1", "0,2", "1,2", "2,2", "2,1", "1,1", "1,0"]);
+  });
+
+  it("matches recursive DFS in path, visiting order, and depth on 500 random grids", () => {
+    const rng = createSeededRng(268);
+    let found = 0;
+    for (let i = 0; i < 500; i += 1) {
+      const rows = rng.nextInt(2, 7);
+      const cols = rng.nextInt(2, 7);
+      const start = { row: rng.nextInt(0, rows - 1), col: rng.nextInt(0, cols - 1) };
+      const goal = { row: (start.row + rng.nextInt(1, rows - 1)) % rows, col: rng.nextInt(0, cols - 1) };
+      const grid = { ...empty(rows, cols, start, goal), walls: [] as string[] };
+      for (let cell = 0; cell < rows * cols; cell += 1) {
+        const coord = { row: Math.floor(cell / cols), col: cell % cols };
+        const isMarker = sameCoord(coord, start) || sameCoord(coord, goal);
+        if (rng.next() < 0.2 && !isMarker) grid.walls.push(coordKey(coord));
+      }
+
+      const expected = recursiveDfs(grid);
+      const { steps, result } = dfsDefinition.run({ grid });
+      const { closed, scores } = steps[steps.length - 1].state;
+      const path = result.path.map(coordKey);
+      expect(path).toEqual(expected.path);
+      const goalKey = result.found ? [coordKey(goal)] : [];
+      expect([...closed.map(coordKey), ...goalKey]).toEqual(expected.visited);
+      path.forEach((key, depth) => expect(scores[key].g).toBe(depth));
+      if (result.found) found += 1;
+    }
+    expect(found).toBeGreaterThan(400);
+  });
+
+  it("states the numbers of the worked example", () => {
+    const { grid } = SEARCH_GRID_PRESETS.find(({ id }) => id === "open-field")!;
+    const { summary, finalAnswer } = dfsDefinition.metadata.workedExample;
+    const { path } = dfsDefinition.run({ grid }).result;
+    expect(finalAnswer).toBe(
+      `Finds Goal in ${path.length - 1} moves. The shortest path has ${bfsDefinition.run({ grid }).result.pathLength}.`,
+    );
+    expect(summary).toContain(`Start is at (${coordKey(grid.start)}) and Goal at (${coordKey(grid.goal)})`);
+  });
+
+  it("names the neighbor order that the search uses", () => {
+    const center = { row: 1, col: 1 };
+    const names: Record<string, string> = { "0,1": "up", "1,2": "right", "2,1": "down", "1,0": "left" };
+    const order = getNeighbors(empty(3, 3, center, { row: 0, col: 0 }), center);
+    expect(order.map((cell) => names[coordKey(cell)]).join(", ")).toBe(NEIGHBOR_ORDER);
   });
 });

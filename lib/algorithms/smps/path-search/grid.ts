@@ -11,6 +11,9 @@ export const DIRECTIONS_4: readonly GridCoord[] = [
   { row: 0, col: -1 },
 ] as const;
 
+/** The same order in words, for learners. */
+export const NEIGHBOR_ORDER = "up, right, down, left";
+
 export function coordKey(c: GridCoord): string {
   return `${c.row},${c.col}`;
 }
