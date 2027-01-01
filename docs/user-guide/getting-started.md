@@ -17,4 +17,4 @@ All core learning features are designed to work without requiring an account or 
 
 ## Following Progress
 
-Track active development in the [GitHub Milestones](https://github.com/abinkjohny/educator/milestones).
+Track active development in the [GitHub Milestones](https://github.com/codestuary-labs/educator/milestones).

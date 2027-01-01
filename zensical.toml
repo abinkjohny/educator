@@ -1,10 +1,10 @@
 [project]
 site_name = "educator"
 site_description = "Open-source interactive Computer Science learning and examination preparation platform."
-site_author = "BrightMinds Academy"
-repo_url = "https://github.com/abinkjohny/educator"
-repo_name = "abinkjohny/educator"
-copyright = "Copyright &copy; 2026 BrightMinds Academy"
+site_author = "Codestuary Labs"
+repo_url = "https://github.com/codestuary-labs/educator"
+repo_name = "codestuary-labs/educator"
+copyright = "Copyright &copy; 2026 Codestuary Labs"
 
 docs_dir = "docs"
 site_dir = "site"

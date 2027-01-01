@@ -9,12 +9,12 @@ Thanks for exploring **educator**. Here is where to go depending on what you nee
 
 ## Bug Reports
 
-- Search existing [Issues](https://github.com/abinkjohny/educator/issues) first.
+- Search existing [Issues](https://github.com/codestuary-labs/educator/issues) first.
 - Open a new issue using the **Bug Report** template (`.github/ISSUE_TEMPLATE/bug_report.yml`), including steps to reproduce, browser/OS, appearance mode, and learning mode.
 
 ## Feature Requests & Educational Content
 
-- Check [Milestones](https://github.com/abinkjohny/educator/milestones) to see what is already planned (M0–M12).
+- Check [Milestones](https://github.com/codestuary-labs/educator/milestones) to see what is already planned (M0–M12).
 - Open an issue using the **Feature / Engineering Task**, **Educational Content**, or **Documentation** template.
 
 ## Security Issues

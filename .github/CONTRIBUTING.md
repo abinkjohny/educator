@@ -9,7 +9,7 @@ Thank you for your interest in contributing to **educator**. The project follows
 - **uv** (optional, for local Zensical docs builds)
 
 ```bash
-git clone https://github.com/abinkjohny/educator.git
+git clone https://github.com/codestuary-labs/educator.git
 cd educator
 bun install --frozen-lockfile
 ```
@@ -42,7 +42,7 @@ See [docs/developer-guide/architecture.md](../docs/developer-guide/architecture.
 
 ## Issue-First Workflow
 
-1. Check [GitHub Issues](https://github.com/abinkjohny/educator/issues) and [Milestones](https://github.com/abinkjohny/educator/milestones) before starting work.
+1. Check [GitHub Issues](https://github.com/codestuary-labs/educator/issues) and [Milestones](https://github.com/codestuary-labs/educator/milestones) before starting work.
 2. Open or pick up an issue using the structured templates in `.github/ISSUE_TEMPLATE/`.
 3. Verify parent issue links, dependencies, acceptance criteria, testing, and documentation expectations.
 4. Keep feature work scoped to one issue (or a small closely linked set).

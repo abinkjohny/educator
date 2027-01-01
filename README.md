@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/abinkjohny/educator/releases/tag/v1.10.0"><img src="https://img.shields.io/badge/pre--release-v1.10.0-0d9488?style=flat-square" alt="Latest pre-release v1.10.0" /></a>
+  <a href="https://github.com/codestuary-labs/educator/releases/tag/v1.10.0"><img src="https://img.shields.io/badge/pre--release-v1.10.0-0d9488?style=flat-square" alt="Latest pre-release v1.10.0" /></a>
   <a href="#purpose"><img src="https://img.shields.io/badge/mode-Everyday%20%2B%20Exam-4b5563?style=flat-square" alt="Dual mode: Everyday and Exam" /></a>
   <a href="#usage"><img src="https://img.shields.io/badge/guest--first-no%20sign--in-111827?style=flat-square" alt="Guest-first, no sign-in required" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-0f62fe?style=flat-square" alt="Apache-2.0 License" /></a>
@@ -46,26 +46,26 @@ educator has completed **M0 — Repository Governance & Foundation**, **M1 — D
 
 | Milestone | Scope | Status |
 |---|---|---|
-| M0 | Repository governance, licensing, templates, CI, Zensical docs foundation | Completed ([`#1`](https://github.com/abinkjohny/educator/issues/1)) |
-| M1 | Design system, semantic tokens, Light / Dark / System theme architecture | Completed ([`#16`](https://github.com/abinkjohny/educator/issues/16)) |
-| M2 | Public homepage and responsive application shell | Completed ([`#30`](https://github.com/abinkjohny/educator/issues/30)) |
-| M3 | Reusable learning and algorithm execution engine | Completed ([`#31`](https://github.com/abinkjohny/educator/issues/31)) |
-| M4 | DSA Learning Lab (sorting and binary search) | Completed ([`#32`](https://github.com/abinkjohny/educator/issues/32)) |
-| M5 | DAA Learning Lab (asymptotics, paradigms, Master Theorem) | Completed ([`#33`](https://github.com/abinkjohny/educator/issues/33)) |
-| M6 | SMPS Path Search Lab (9 search algorithms) | Completed ([`#34`](https://github.com/abinkjohny/educator/issues/34)) |
-| M7 | SMPS Optimization Lab (TSP and local/stochastic search) | Completed ([`#35`](https://github.com/abinkjohny/educator/issues/35)) |
-| M8 | Advanced SMPS Lab (Minimax, Alpha-Beta, AO*, Planning, CSP) | Completed ([`#36`](https://github.com/abinkjohny/educator/issues/36)) |
-| M9 | Safe Virtual Linux Terminal simulator | Completed ([`#37`](https://github.com/abinkjohny/educator/issues/37)) |
-| M10 | Exam & Interview Prep (Pen & Paper, quizzes, flashcards, matrix, glossary) | Completed ([`#38`](https://github.com/abinkjohny/educator/issues/38)) |
-| M10.1 | Repairs to playback, the shell editor, keyboard use, phone layout, and accessibility, with browser tests | Completed ([`#243`](https://github.com/abinkjohny/educator/issues/243)) |
-| M10.2 | App shell and navigation (typed links, page titles, breadcrumbs, mobile menu) | Completed ([`#244`](https://github.com/abinkjohny/educator/issues/244)) |
-| M10.3 | Teaching accuracy (examples, presets, visuals, beginner foundations) | Next ([`#245`](https://github.com/abinkjohny/educator/issues/245)) |
-| M11 | Guest-first local persistence (and deferred optional WorkOS boundary) | Planned ([`#39`](https://github.com/abinkjohny/educator/issues/39)) |
-| M12 | Documentation, QA audit, and public release readiness | Planned ([`#40`](https://github.com/abinkjohny/educator/issues/40)) |
+| M0 | Repository governance, licensing, templates, CI, Zensical docs foundation | Completed ([`#1`](https://github.com/codestuary-labs/educator/issues/1)) |
+| M1 | Design system, semantic tokens, Light / Dark / System theme architecture | Completed ([`#16`](https://github.com/codestuary-labs/educator/issues/16)) |
+| M2 | Public homepage and responsive application shell | Completed ([`#30`](https://github.com/codestuary-labs/educator/issues/30)) |
+| M3 | Reusable learning and algorithm execution engine | Completed ([`#31`](https://github.com/codestuary-labs/educator/issues/31)) |
+| M4 | DSA Learning Lab (sorting and binary search) | Completed ([`#32`](https://github.com/codestuary-labs/educator/issues/32)) |
+| M5 | DAA Learning Lab (asymptotics, paradigms, Master Theorem) | Completed ([`#33`](https://github.com/codestuary-labs/educator/issues/33)) |
+| M6 | SMPS Path Search Lab (9 search algorithms) | Completed ([`#34`](https://github.com/codestuary-labs/educator/issues/34)) |
+| M7 | SMPS Optimization Lab (TSP and local/stochastic search) | Completed ([`#35`](https://github.com/codestuary-labs/educator/issues/35)) |
+| M8 | Advanced SMPS Lab (Minimax, Alpha-Beta, AO*, Planning, CSP) | Completed ([`#36`](https://github.com/codestuary-labs/educator/issues/36)) |
+| M9 | Safe Virtual Linux Terminal simulator | Completed ([`#37`](https://github.com/codestuary-labs/educator/issues/37)) |
+| M10 | Exam & Interview Prep (Pen & Paper, quizzes, flashcards, matrix, glossary) | Completed ([`#38`](https://github.com/codestuary-labs/educator/issues/38)) |
+| M10.1 | Repairs to playback, the shell editor, keyboard use, phone layout, and accessibility, with browser tests | Completed ([`#243`](https://github.com/codestuary-labs/educator/issues/243)) |
+| M10.2 | App shell and navigation (typed links, page titles, breadcrumbs, mobile menu) | Completed ([`#244`](https://github.com/codestuary-labs/educator/issues/244)) |
+| M10.3 | Teaching accuracy (examples, presets, visuals, beginner foundations) | Next ([`#245`](https://github.com/codestuary-labs/educator/issues/245)) |
+| M11 | Guest-first local persistence (and deferred optional WorkOS boundary) | Planned ([`#39`](https://github.com/codestuary-labs/educator/issues/39)) |
+| M12 | Documentation, QA audit, and public release readiness | Planned ([`#40`](https://github.com/codestuary-labs/educator/issues/40)) |
 
 ## Screenshots
 
-There are no product screenshots yet. They will be added before v2.0.0 ([`#233`](https://github.com/abinkjohny/educator/issues/233)).
+There are no product screenshots yet. They will be added before v2.0.0 ([`#233`](https://github.com/codestuary-labs/educator/issues/233)).
 
 ## Technology Stack
 
@@ -95,7 +95,7 @@ There are no product screenshots yet. They will be added before v2.0.0 ([`#233`]
 Prerequisites: [Bun](https://bun.sh/) `1.3.14` (or compatible) and Git.
 
 ```bash
-git clone https://github.com/abinkjohny/educator.git
+git clone https://github.com/codestuary-labs/educator.git
 cd educator
 bun install --frozen-lockfile
 ```
@@ -147,10 +147,10 @@ educator uses an **issue-first, PR-based** workflow:
 - **Commit style:** Conventional Commits (`<type>(<scope>): <description>`) with `Refs #N` / `Closes #N`
 - **Rules** for branches, merging, versions, and closing issues are in [CONTRIBUTING.md](.github/CONTRIBUTING.md#branch-strategy)
 
-Track open work in [GitHub Issues](https://github.com/abinkjohny/educator/issues) and [Milestones](https://github.com/abinkjohny/educator/milestones). See [CONTRIBUTING.md](.github/CONTRIBUTING.md), [CODE_OF_CONDUCT.md](.github/CODE_OF_CONDUCT.md), [SUPPORT.md](.github/SUPPORT.md), [SECURITY.md](.github/SECURITY.md), and [CHANGELOG.md](CHANGELOG.md).
+Track open work in [GitHub Issues](https://github.com/codestuary-labs/educator/issues) and [Milestones](https://github.com/codestuary-labs/educator/milestones). See [CONTRIBUTING.md](.github/CONTRIBUTING.md), [CODE_OF_CONDUCT.md](.github/CODE_OF_CONDUCT.md), [SUPPORT.md](.github/SUPPORT.md), [SECURITY.md](.github/SECURITY.md), and [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 
-Copyright 2026 BrightMinds Academy.
+Copyright 2026 Codestuary Labs.
 
 Licensed under the **Apache License, Version 2.0**. See [LICENSE](LICENSE) and [NOTICE](NOTICE) for details.

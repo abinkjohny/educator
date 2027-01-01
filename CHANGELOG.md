@@ -18,6 +18,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Ver
 - The Tabu Search lab lists forbidden directions instead of visited cells, and says for how many more moves each one stays forbidden (#265).
 - A note above the revision matrix explains *complete*, *optimal*, and `N/A` (#266).
 - The Master Theorem solver warns when `d` is almost, but not exactly, the critical exponent, and says which value gives Case 2 (#267).
+- The project is published by **Codestuary Labs**, and the repository moved to [codestuary-labs/educator](https://github.com/codestuary-labs/educator). The app and the docs use the new name and address (#311).
 
 ### Fixed
 
@@ -239,7 +240,7 @@ First versioned release delivering repository governance (M0), design system and
 
 - Preserved initial Next.js `16.5.3`, React `19.3.1`, TypeScript `5`, Tailwind CSS `4.3.3`, and Bun `1.3.14` scaffold (`5494f98`).
 - Ignored local reference prototype in `.gitignore`, moved `educator_icon.svg` and `educator_logo.svg` to `public/brand/`, and recorded `lucide-react` and `zustand` dependencies (PR `#41`, closes `#2`).
-- Added route-aware `typecheck` script (`next typegen && tsc --noEmit`), verbatim Apache License 2.0 (`LICENSE`), `NOTICE` (`Copyright 2026 BrightMinds Academy`), and `"license": "Apache-2.0"` metadata in `package.json` (PR `#42`, closes `#3`, `#4`).
+- Added route-aware `typecheck` script (`next typegen && tsc --noEmit`), verbatim Apache License 2.0 (`LICENSE`), `NOTICE`, and `"license": "Apache-2.0"` metadata in `package.json` (PR `#42`, closes `#3`, `#4`).
 - Replaced template `README.md` with Educator overview, added structured `.github/ISSUE_TEMPLATE/` forms and `.github/PULL_REQUEST_TEMPLATE.md`, and configured repository topics (PR `#43`, closes `#5`, `#7`, `#9`).
 - Added `.github/workflows/ci.yml` quality gates workflow (`Quality Gates`: frozen install, typecheck, lint, build, `bun audit --audit-level=high`) (PR `#44`, closes `#10`).
 - Added Zensical documentation foundation (`zensical.toml`, initial User Guide and Developer Guide in `docs/`) and strict CI `Docs Build` job (PR `#45`, closes `#11`).

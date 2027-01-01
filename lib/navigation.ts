@@ -47,7 +47,7 @@ export interface AppNavItem {
   status: "ready" | "planned";
 }
 
-export const GITHUB_REPO_URL = "https://github.com/abinkjohny/educator";
+export const GITHUB_REPO_URL = "https://github.com/codestuary-labs/educator";
 export const GITHUB_ISSUES_URL = `${GITHUB_REPO_URL}/issues`;
 export const GITHUB_CONTRIBUTING_URL = `${GITHUB_REPO_URL}/blob/development/.github/CONTRIBUTING.md`;
 export const GITHUB_LICENSE_URL = `${GITHUB_REPO_URL}/blob/development/LICENSE`;

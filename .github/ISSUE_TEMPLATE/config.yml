@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
   - name: Support & How to Get Help
-    url: https://github.com/abinkjohny/educator/blob/development/.github/SUPPORT.md
+    url: https://github.com/codestuary-labs/educator/blob/development/.github/SUPPORT.md
     about: Check setup guidance, bug reporting tips, and security disclosure rules before opening an issue.
   - name: Milestones & Roadmap
-    url: https://github.com/abinkjohny/educator/milestones
+    url: https://github.com/codestuary-labs/educator/milestones
     about: Review active milestones and planned epics to avoid duplicate issues.
