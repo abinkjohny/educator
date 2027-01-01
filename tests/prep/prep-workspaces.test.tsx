@@ -74,6 +74,18 @@ describe("M10 Exam & Interview Preparation workspaces", () => {
     expect(screen.getByRole("cell", { name: "23" })).toBeInTheDocument();
   });
 
+  it("reveals the bounds alongside all 14 Alpha-Beta steps", async () => {
+    const user = userEvent.setup();
+    wrap(<PenAndPaperWorkspace />);
+    await user.click(screen.getByRole("button", { name: /Alpha-Beta Pruning/ }));
+    await user.click(screen.getByRole("button", { name: "Reveal all" }));
+
+    const table = within(screen.getByRole("table"));
+    expect(table.getAllByRole("row")).toHaveLength(15);
+    expect(table.getAllByRole("columnheader").map((cell) => cell.textContent))
+      .toEqual(["Step", "Action", "Node", "α", "β", "Pruned", "Note"]);
+  });
+
   it("filters Quizzes, scores answers, and renders Revision Matrix & Python Templates", async () => {
     const user = userEvent.setup();
     wrap(<PracticeWorkspace />);

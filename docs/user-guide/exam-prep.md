@@ -10,7 +10,11 @@ The **Exam & Interview Preparation Suite** (M10) unites four dedicated study wor
 
 The **Step** column follows the original execution. For **0/1 Knapsack**, one row shows all capacities for one item. For example, steps 2–8 fill the first item’s row for capacities 0 through 6. Read the values from left to right.
 
-For **BFS** and **A\***, draw the Tiny Exam Grid using the coordinates in the instructions. In BFS, read the queue from front to back and mark each cell visited when it enters the queue. In A*, compare the current cell’s cost so far (g), estimated cost to the goal (h), and total (f = g + h) with the scores in the open list.
+For **BFS**, draw the Tiny Exam Grid. Read the queue from front to back and mark each cell visited when it enters the queue.
+
+For **A\***, draw Weighted Terrain Trap. Entering a mud cell costs 3 and entering any other cell costs 1. Compare the cost so far (g), estimated cost to the goal (h), and total (f = g + h) for the cells in the open list.
+
+For **Alpha-Beta**, start with α = -∞ and β = +∞ at the root. Track how the bounds change as each child returns a value. Cross out the remaining children when α ≥ β.
 
 ## Practice Quizzes, Revision Matrix & Python Templates (`/practice`)
 

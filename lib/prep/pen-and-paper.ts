@@ -12,6 +12,7 @@ import {
 } from "@/lib/algorithms/dsa";
 import {
   alphaBetaDefinition,
+  type AdversarialState,
   getGameTreePresetById,
   minimaxDefinition,
 } from "@/lib/algorithms/smps/advanced/adversarial";
@@ -29,13 +30,14 @@ type ExamStep<TState> = { label: string; state: TState; explanation: { exam: str
 
 function traceRows<TState>(
   steps: readonly ExamStep<TState>[],
-  formatSnapshot: (state: TState) => PenAndPaperRow["snapshot"],
+  formatSnapshot: (state: TState, previous?: TState) => PenAndPaperRow["snapshot"],
+  formatNote?: (state: TState) => string | undefined,
 ): PenAndPaperRow[] {
   return steps.map((step, idx) => ({
     stepNumber: idx + 1,
     action: step.label,
-    snapshot: formatSnapshot(step.state),
-    note: step.explanation.exam,
+    snapshot: formatSnapshot(step.state, steps[idx - 1]?.state),
+    note: formatNote?.(step.state) ?? step.explanation.exam,
   }));
 }
 
@@ -65,6 +67,14 @@ function formatCell(cell: GridCoord): string {
   return `(${coordKey(cell)})`;
 }
 
+function bfsNote({ current, open, outcome, scores }: SearchState): string | undefined {
+  if (outcome !== "searching") return undefined;
+  if (!current) return "Put Start in Queue and mark Start in Visited (depth 0).";
+
+  const depth = scores[coordKey(current)].g;
+  return `Pop ${formatCell(current)} at depth ${depth}. Queue size=${open.length}, Visited size=${Object.keys(scores).length}.`;
+}
+
 function astarSnapshot({ current, open, scores }: SearchState): PenAndPaperRow["snapshot"] {
   const currentScore = current ? scores[coordKey(current)] : undefined;
   return {
@@ -76,6 +86,31 @@ function astarSnapshot({ current, open, scores }: SearchState): PenAndPaperRow["
       const { g, h, f } = scores[coordKey(cell)];
       return `${formatCell(cell)} (g=${g}, h=${h}, f=${f})`;
     }).join(", ") || "—",
+  };
+}
+
+function formatBound(value: number): string {
+  if (value === -Infinity) return "-∞";
+  if (value === Infinity) return "+∞";
+  return value.toString();
+}
+
+function alphaBetaSnapshot(
+  state: AdversarialState,
+  previous?: AdversarialState,
+): PenAndPaperRow["snapshot"] {
+  const { activeNodeId, nodeBounds, prunedLeaves } = state;
+  const changedNodes = Object.keys(nodeBounds).filter((id) => {
+    const prior = previous?.nodeBounds[id];
+    const { alpha, beta } = nodeBounds[id];
+    return id !== activeNodeId && prior && (prior.alpha !== alpha || prior.beta !== beta);
+  });
+  const nodes = activeNodeId ? [activeNodeId, ...changedNodes] : changedNodes;
+  return {
+    Node: nodes.join(", ") || "—",
+    α: nodes.map((id) => formatBound(nodeBounds[id].alpha)).join(", ") || "—",
+    β: nodes.map((id) => formatBound(nodeBounds[id].beta)).join(", ") || "—",
+    Pruned: prunedLeaves.join(", ") || "—",
   };
 }
 
@@ -103,10 +138,10 @@ function buildPenAndPaperCatalog(): PenAndPaperExample[] {
   });
 
   const examGrid = SEARCH_GRID_PRESETS.find(({ id }) => id === "tiny-exam")!.grid;
-  const gridInstructions = `Draw a ${examGrid.rows}×${examGrid.cols} grid with zero-based (row, column) coordinates. Mark Start ${formatCell(examGrid.start)}, Goal ${formatCell(examGrid.goal)}, and walls at ${examGrid.walls.map((key) => `(${key})`).join(", ")}. Each move costs 1.`;
+  const weightedGrid = SEARCH_GRID_PRESETS.find(({ id }) => id === "weighted-trap")!.grid;
   const bfsTrace = bfsDefinition.run({ grid: examGrid });
   const astarTrace = astarDefinition.run({
-    grid: examGrid,
+    grid: weightedGrid,
     options: { heuristic: "manhattan" },
   });
 
@@ -182,7 +217,10 @@ function buildPenAndPaperCatalog(): PenAndPaperExample[] {
       ],
       rows: traceRows(
         insertionTrace.steps,
-        (s) => `[${s.array.join(", ")}] (writes=${s.metrics.writes})`,
+        (s) => {
+          const key = s.held?.find(({ name, used }) => name === "Key" && used === 0)?.values[0];
+          return `[${s.array.join(", ")}] (${key === undefined ? "" : `key=${key}, `}writes=${s.metrics.writes})`;
+        },
       ),
       finalAnswer: `[${insertionTrace.result.sorted.join(", ")}]`,
       commonMistakes: [
@@ -253,7 +291,7 @@ function buildPenAndPaperCatalog(): PenAndPaperExample[] {
       problemStatement:
         "Trace BFS from Start to Goal on Tiny Exam Grid.",
       drawingInstructions: [
-        gridInstructions,
+        `Draw a ${examGrid.rows}×${examGrid.cols} grid with zero-based (row, column) coordinates. Mark Start ${formatCell(examGrid.start)}, Goal ${formatCell(examGrid.goal)}, and walls at ${examGrid.walls.map((key) => `(${key})`).join(", ")}. Each move costs 1.`,
         "Record the current cell and the FIFO queue from front to back. Mark cells visited as soon as they enter the queue.",
         "Check neighbors in north, east, south, west order.",
       ],
@@ -261,7 +299,7 @@ function buildPenAndPaperCatalog(): PenAndPaperExample[] {
         Current: s.current ? formatCell(s.current) : "—",
         Queue: s.open.map(formatCell).join(", ") || "—",
         Visited: Object.keys(s.scores).map((key) => `(${key})`).join(", ") || "—",
-      })),
+      }), bfsNote),
       finalAnswer: `BFS path hops=${bfsTrace.result.pathLength}, cost=${bfsTrace.result.pathCost}`,
       commonMistakes: [
         "Assuming BFS always returns the lowest-cost path on weighted graphs.",
@@ -278,9 +316,10 @@ function buildPenAndPaperCatalog(): PenAndPaperExample[] {
       analogy:
         "Using your car odometer (g) plus a straight-line GPS estimate (h) to pick the next turn.",
       problemStatement:
-        "Find a lowest-cost route on Tiny Exam Grid using the Manhattan heuristic.",
+        "Find a lowest-cost route on Weighted Terrain Trap using the Manhattan heuristic.",
       drawingInstructions: [
-        gridInstructions,
+        `Draw a ${weightedGrid.rows}×${weightedGrid.cols} grid with zero-based (row, column) coordinates. Mark Start ${formatCell(weightedGrid.start)} and Goal ${formatCell(weightedGrid.goal)}. There are no walls.`,
+        "Shade the mud rectangle in rows 1–3 and columns 1–5. Entering a mud cell costs 3. Entering any other cell costs 1.",
         "Write the cost so far g, Manhattan distance h, and f = g + h in each discovered cell. For h, add the absolute row and column differences from the goal.",
         "Check all of Open and pop the cell with the lowest f. Break ties by smaller h, then by row and column.",
       ],
@@ -305,11 +344,9 @@ function buildPenAndPaperCatalog(): PenAndPaperExample[] {
       drawingInstructions: [
         "Draw MAX triangle A on top, MIN inverted triangles B, C, D below, and 9 leaf boxes.",
         "Write running α, β next to each node and strike dashed ✕ across pruned edges.",
+        "When a row names more than one node, read its α and β values in the same order. Pruned lists the leaves skipped so far.",
       ],
-      rows: traceRows(
-        abTrace.steps,
-        (s) => `eval=${s.evaluatedLeaves.length}, pruned=${s.prunedLeaves.length}`,
-      ),
+      rows: traceRows(abTrace.steps, alphaBetaSnapshot),
       finalAnswer: `Root = ${abTrace.result.rootValue} (${abTrace.result.prunedLeaves} leaves pruned, identical to Minimax!)`,
       commonMistakes: [
         "Assuming pruning alters the root score or updating α at MIN nodes.",
